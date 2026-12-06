@@ -9,12 +9,20 @@ import {
   suggestions,
 } from "./core/completion";
 import { docsUrl } from "./core/docs";
+import { exampleSuggestions } from "./core/snippets";
+import {
+  foldingSpans,
+  outline,
+  OutlineSymbol,
+  SymbolType,
+} from "./core/outline";
 import type { SchemaStore } from "./core/schemaStore";
 import {
   completionContext,
   keysAtPath,
   looksLikeManifest,
   parseManifests,
+  Span,
   targetAtOffset,
 } from "./core/yamlDoc";
 import { ManifestDiagnostics, withoutStatus } from "./diagnostics";
@@ -66,15 +74,21 @@ export class CompletionProvider implements vscode.CompletionItemProvider {
         ? keysAtPath(manifest.doc, context.parentPath)
         : [];
     const wordRange = document.getWordRangeAtPosition(position, /[\w./-]+/);
+    const example = kind ? await this.schemas.example(kind) : undefined;
 
-    return suggestions(context, schema, existing, kinds).map((suggestion) => {
+    return [
+      ...suggestions(context, schema, existing, kinds),
+      ...(kind ? exampleSuggestions(example, kind, context, existing) : []),
+    ].map((suggestion) => {
       const item = new vscode.CompletionItem(
         suggestion.label,
         suggestion.kind === "property"
           ? vscode.CompletionItemKind.Property
           : suggestion.kind === "kind"
             ? vscode.CompletionItemKind.Class
-            : vscode.CompletionItemKind.EnumMember,
+            : suggestion.kind === "snippet"
+              ? vscode.CompletionItemKind.Snippet
+              : vscode.CompletionItemKind.EnumMember,
       );
       item.insertText = new vscode.SnippetString(suggestion.insertText);
       if (wordRange) item.range = wordRange;
@@ -279,7 +293,22 @@ export class ManifestCodeLensProvider implements vscode.CodeLensProvider {
           command: "smarter.apply",
           arguments: [document.uri, manifest.span.start],
         }),
+        new vscode.CodeLens(range, {
+          title: `$(diff) Compare`,
+          tooltip: `Compare with the resource on ${host}`,
+          command: "smarter.compareWithPlatform",
+          arguments: [document.uri, manifest.span.start],
+        }),
       );
+      if (manifest.kind === "LLMClient") {
+        lenses.push(
+          new vscode.CodeLens(range, {
+            title: "$(comment-discussion) Chat",
+            tooltip: `Chat with the LLMClient on ${host}`,
+            command: "smarter.chat",
+          }),
+        );
+      }
       if (manifest.kind) {
         lenses.push(
           new vscode.CodeLens(range, {
@@ -291,5 +320,60 @@ export class ManifestCodeLensProvider implements vscode.CodeLensProvider {
       }
     }
     return lenses;
+  }
+}
+
+const SYMBOL_KIND: Record<SymbolType, vscode.SymbolKind> = {
+  manifest: vscode.SymbolKind.Class,
+  mapping: vscode.SymbolKind.Object,
+  list: vscode.SymbolKind.Array,
+  string: vscode.SymbolKind.String,
+  number: vscode.SymbolKind.Number,
+  boolean: vscode.SymbolKind.Boolean,
+  null: vscode.SymbolKind.Null,
+};
+
+/** The Outline view, breadcrumbs and Go to Symbol: each manifest by its name, with its keys. */
+export class ManifestSymbolProvider implements vscode.DocumentSymbolProvider {
+  provideDocumentSymbols(
+    document: vscode.TextDocument,
+  ): vscode.DocumentSymbol[] | undefined {
+    if (!ManifestDiagnostics.isManifest(document)) return undefined;
+    const range = (span: Span) =>
+      new vscode.Range(
+        document.positionAt(span.start),
+        document.positionAt(span.end),
+      );
+    const convert = (symbol: OutlineSymbol): vscode.DocumentSymbol => {
+      const result = new vscode.DocumentSymbol(
+        symbol.name,
+        symbol.detail,
+        SYMBOL_KIND[symbol.type],
+        range(symbol.span),
+        range(symbol.selection),
+      );
+      result.children = symbol.children.map(convert);
+      return result;
+    };
+    return outline(document.getText()).map(convert);
+  }
+}
+
+/**
+ * Folding of each manifest of a file, and of each mapping and list. Other YAML is left to VS Code's
+ * indentation folding: returning nothing for it keeps that.
+ */
+export class ManifestFoldingProvider implements vscode.FoldingRangeProvider {
+  provideFoldingRanges(
+    document: vscode.TextDocument,
+  ): vscode.FoldingRange[] | undefined {
+    if (!ManifestDiagnostics.isManifest(document)) return undefined;
+    const ranges: vscode.FoldingRange[] = [];
+    for (const span of foldingSpans(document.getText())) {
+      const start = document.positionAt(span.start).line;
+      const end = document.positionAt(span.end).line;
+      if (end > start) ranges.push(new vscode.FoldingRange(start, end));
+    }
+    return ranges;
   }
 }

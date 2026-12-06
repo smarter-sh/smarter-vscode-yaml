@@ -22,7 +22,11 @@
     "json schema"
   ],
   "activationEvents": [
-    "onLanguage:yaml"
+    "onLanguage:yaml",
+    "onLanguageModelTool:smarter_validateManifest",
+    "onLanguageModelTool:smarter_getKind",
+    "onLanguageModelTool:smarter_listResources",
+    "onLanguageModelTool:smarter_describeResource"
   ],
   "main": "./dist/extension.js",
   "contributes": {
@@ -44,6 +48,12 @@
         "title": "Apply Manifest",
         "category": "Smarter",
         "icon": "$(cloud-upload)"
+      },
+      {
+        "command": "smarter.compareWithPlatform",
+        "title": "Compare with Platform",
+        "category": "Smarter",
+        "icon": "$(diff)"
       },
       {
         "command": "smarter.deploy",
@@ -86,7 +96,8 @@
       {
         "command": "smarter.selectPlatform",
         "title": "Select Platform...",
-        "category": "Smarter"
+        "category": "Smarter",
+        "icon": "$(server-environment)"
       },
       {
         "command": "smarter.whoami",
@@ -97,6 +108,53 @@
         "command": "smarter.reloadSchemas",
         "title": "Reload Schemas",
         "category": "Smarter"
+      },
+      {
+        "command": "smarter.resources.refresh",
+        "title": "Refresh",
+        "category": "Smarter",
+        "icon": "$(refresh)"
+      },
+      {
+        "command": "smarter.resources.open",
+        "title": "Open Manifest",
+        "category": "Smarter",
+        "icon": "$(go-to-file)"
+      },
+      {
+        "command": "smarter.resources.copyName",
+        "title": "Copy Name",
+        "category": "Smarter"
+      },
+      {
+        "command": "smarter.showLogs",
+        "title": "Show Resource Logs",
+        "category": "Smarter",
+        "icon": "$(output)"
+      },
+      {
+        "command": "smarter.chat",
+        "title": "Chat with LLMClient...",
+        "category": "Smarter",
+        "icon": "$(comment-discussion)"
+      },
+      {
+        "command": "smarter.showStatus",
+        "title": "Show Platform Status",
+        "category": "Smarter",
+        "icon": "$(pulse)"
+      },
+      {
+        "command": "smarter.showJournal",
+        "title": "Show Journal...",
+        "category": "Smarter",
+        "icon": "$(history)"
+      },
+      {
+        "command": "smarter.getStarted",
+        "title": "Get Started",
+        "category": "Smarter",
+        "icon": "$(rocket)"
       }
     ],
     "menus": {
@@ -107,6 +165,10 @@
         },
         {
           "command": "smarter.apply",
+          "when": "smarter.isManifest"
+        },
+        {
+          "command": "smarter.compareWithPlatform",
           "when": "smarter.isManifest"
         },
         {
@@ -123,6 +185,18 @@
         },
         {
           "command": "smarter.openDocs",
+          "when": "smarter.isManifest"
+        },
+        {
+          "command": "smarter.resources.open",
+          "when": "false"
+        },
+        {
+          "command": "smarter.resources.copyName",
+          "when": "false"
+        },
+        {
+          "command": "smarter.showLogs",
           "when": "smarter.isManifest"
         }
       ],
@@ -145,14 +219,24 @@
           "group": "smarter@2"
         },
         {
-          "command": "smarter.deploy",
+          "command": "smarter.compareWithPlatform",
           "when": "smarter.isManifest",
           "group": "smarter@3"
         },
         {
-          "command": "smarter.undeploy",
+          "command": "smarter.deploy",
           "when": "smarter.isManifest",
           "group": "smarter@4"
+        },
+        {
+          "command": "smarter.undeploy",
+          "when": "smarter.isManifest",
+          "group": "smarter@5"
+        },
+        {
+          "command": "smarter.showLogs",
+          "when": "smarter.isManifest",
+          "group": "smarter@6"
         }
       ],
       "explorer/context": [
@@ -160,6 +244,70 @@
           "command": "smarter.newManifest",
           "when": "explorerResourceIsFolder",
           "group": "navigation@9"
+        }
+      ],
+      "view/title": [
+        {
+          "command": "smarter.resources.refresh",
+          "when": "view == smarter.resources",
+          "group": "navigation@1"
+        },
+        {
+          "command": "smarter.selectPlatform",
+          "when": "view == smarter.resources",
+          "group": "navigation@2"
+        },
+        {
+          "command": "smarter.showStatus",
+          "when": "view == smarter.resources",
+          "group": "1_platform@1"
+        },
+        {
+          "command": "smarter.showJournal",
+          "when": "view == smarter.resources",
+          "group": "1_platform@2"
+        }
+      ],
+      "view/item/context": [
+        {
+          "command": "smarter.resources.open",
+          "when": "view == smarter.resources && viewItem =~ /^smarterResource/",
+          "group": "inline@1"
+        },
+        {
+          "command": "smarter.resources.open",
+          "when": "view == smarter.resources && viewItem =~ /^smarterResource/",
+          "group": "1_open@1"
+        },
+        {
+          "command": "smarter.resources.copyName",
+          "when": "view == smarter.resources && viewItem =~ /^smarterResource/",
+          "group": "1_open@2"
+        },
+        {
+          "command": "smarter.showLogs",
+          "when": "view == smarter.resources && viewItem =~ /^smarterResource/",
+          "group": "1_open@3"
+        },
+        {
+          "command": "smarter.chat",
+          "when": "view == smarter.resources && viewItem =~ /\\bkind:LLMClient\\b/",
+          "group": "1_open@4"
+        },
+        {
+          "command": "smarter.deploy",
+          "when": "view == smarter.resources && viewItem =~ /\\bdeployable\\b/",
+          "group": "2_platform@1"
+        },
+        {
+          "command": "smarter.undeploy",
+          "when": "view == smarter.resources && viewItem =~ /\\bdeployable\\b/",
+          "group": "2_platform@2"
+        },
+        {
+          "command": "smarter.delete",
+          "when": "view == smarter.resources && viewItem =~ /^smarterResource/",
+          "group": "3_delete@1"
         }
       ]
     },
@@ -191,6 +339,11 @@
           "default": false,
           "markdownDescription": "When saving a manifest, also validate it on the platform, with the cli api's `validate` command. This is the validation that `apply` does, so it finds errors that the JSON Schema can't, e.g. a field that depends on another. Needs an API key."
         },
+        "smarterYaml.compareBeforeApply": {
+          "type": "boolean",
+          "default": true,
+          "markdownDescription": "Before **Smarter: Apply Manifest**, read the resource from the platform (the cli api's `describe`) and list the fields that applying would change in the confirmation, with a **Show Changes** button that opens a diff. Turn it off to skip the extra request."
+        },
         "smarterYaml.unknownKeys": {
           "type": "string",
           "enum": [
@@ -201,10 +354,15 @@
           "default": "warning",
           "markdownDescription": "How to report a key that the kind's schema doesn't declare, which is usually a misspelling. The platform ignores most unknown keys, so the manifest still applies, without the setting you meant."
         },
+        "smarterYaml.checkReferences": {
+          "type": "boolean",
+          "default": true,
+          "markdownDescription": "Warn about a name that refers to another resource, e.g. an ApiPlugin's `spec.connection` or an LLMClient's `spec.guardrails`, when no manifest in the workspace defines it and the platform doesn't have it. The platform's names are read with your API key, and nothing is reported without one."
+        },
         "smarterYaml.codeLens": {
           "type": "boolean",
           "default": true,
-          "description": "Show Validate, Apply and Docs links above a manifest's kind."
+          "description": "Show Validate, Apply, Compare and Docs links above a manifest's kind."
         },
         "smarterYaml.requestTimeout": {
           "type": "number",
@@ -213,7 +371,226 @@
           "description": "Timeout of a request to the platform, in milliseconds."
         }
       }
-    }
+    },
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "smarter",
+          "title": "Smarter",
+          "icon": "images/activitybar.svg"
+        }
+      ]
+    },
+    "views": {
+      "smarter": [
+        {
+          "id": "smarter.resources",
+          "name": "Resources",
+          "icon": "images/activitybar.svg",
+          "contextualTitle": "Smarter"
+        }
+      ]
+    },
+    "viewsWelcome": [
+      {
+        "view": "smarter.resources",
+        "contents": "Browse the resources of your Smarter platform. They are read with your API key for the platform.\n[Set API Key](command:smarter.setApiKey)\n[Select Platform](command:smarter.selectPlatform)"
+      }
+    ],
+    "walkthroughs": [
+      {
+        "id": "smarter.gettingStarted",
+        "title": "Get Started with Smarter Manifest",
+        "description": "Write, validate and apply Smarter manifests, and work with your Smarter platform, from VS Code.",
+        "steps": [
+          {
+            "id": "platform",
+            "title": "Choose your platform",
+            "description": "The extension talks to one Smarter installation at a time, shown in the status bar.\n[Select Platform](command:smarter.selectPlatform)",
+            "media": {
+              "markdown": "walkthrough/platform.md"
+            },
+            "completionEvents": [
+              "onCommand:smarter.selectPlatform",
+              "onSettingChanged:smarterYaml.rootUrl"
+            ]
+          },
+          {
+            "id": "apiKey",
+            "title": "Set your API key",
+            "description": "An API key of the platform lets you validate, apply and browse resources. The smarter cli's key is used if you have one.\n[Set API Key](command:smarter.setApiKey)",
+            "media": {
+              "markdown": "walkthrough/api-key.md"
+            },
+            "completionEvents": [
+              "onCommand:smarter.setApiKey"
+            ]
+          },
+          {
+            "id": "newManifest",
+            "title": "Create a manifest",
+            "description": "Start from the platform's example of any kind. Validation, completion and help work as you type.\n[New Manifest](command:smarter.newManifest)",
+            "media": {
+              "markdown": "walkthrough/new-manifest.md"
+            },
+            "completionEvents": [
+              "onCommand:smarter.newManifest"
+            ]
+          },
+          {
+            "id": "validate",
+            "title": "Validate on your platform",
+            "description": "The platform's own validation finds what a schema can't, without saving anything.\n[Validate Manifest](command:smarter.validateOnServer)",
+            "media": {
+              "markdown": "walkthrough/validate.md"
+            },
+            "completionEvents": [
+              "onCommand:smarter.validateOnServer"
+            ]
+          },
+          {
+            "id": "apply",
+            "title": "Compare and apply",
+            "description": "See what applying changes, then create or update the resource.\n[Compare with Platform](command:smarter.compareWithPlatform)\n[Apply Manifest](command:smarter.apply)",
+            "media": {
+              "markdown": "walkthrough/apply.md"
+            },
+            "completionEvents": [
+              "onCommand:smarter.apply",
+              "onCommand:smarter.compareWithPlatform"
+            ]
+          },
+          {
+            "id": "resources",
+            "title": "Browse your resources",
+            "description": "The Smarter view lists your platform's resources, with their logs, chat, deploy and delete.\n[Open the Smarter View](command:workbench.view.extension.smarter)",
+            "media": {
+              "markdown": "walkthrough/resources.md"
+            },
+            "completionEvents": [
+              "onView:smarter.resources"
+            ]
+          }
+        ]
+      }
+    ],
+    "languageModelTools": [
+      {
+        "name": "smarter_validateManifest",
+        "toolReferenceName": "smarterValidate",
+        "displayName": "Validate Smarter Manifest",
+        "icon": "$(check)",
+        "userDescription": "Validate a Smarter manifest against its kind's schema, and optionally on your Smarter platform.",
+        "modelDescription": "Validate a Smarter manifest: a YAML file whose apiVersion is smarter.sh/v1, declaring a resource of a kind such as LLMClient, ApiPlugin, Secret or Guardrail. Returns each problem with its line and column: syntax errors, wrong types, missing required keys, values outside their allowed set, unknown or misspelled keys. Use it after writing or changing a manifest, and fix every error it reports. Give either the manifest's YAML text or its file path; with neither, the active editor's file is validated. Set onPlatform to also run the Smarter platform's own validation, which apply runs, and which finds what a JSON Schema can't; it needs the user's API key. Validation never changes anything.",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "manifest": {
+              "type": "string",
+              "description": "The manifest's YAML text. One file may hold several manifests separated by ---."
+            },
+            "file": {
+              "type": "string",
+              "description": "The manifest's file: a path relative to the workspace, an absolute path, or a uri."
+            },
+            "onPlatform": {
+              "type": "boolean",
+              "description": "Also validate on the Smarter platform, as apply would. Default false."
+            }
+          }
+        },
+        "canBeReferencedInPrompt": true,
+        "tags": [
+          "smarter",
+          "yaml",
+          "manifest"
+        ]
+      },
+      {
+        "name": "smarter_getKind",
+        "toolReferenceName": "smarterKind",
+        "displayName": "Get Smarter Kind",
+        "icon": "$(symbol-class)",
+        "userDescription": "List the kinds of Smarter manifests, or read one kind's description, example and schema.",
+        "modelDescription": "Look up the kinds of Smarter manifests (apiVersion: smarter.sh/v1). Without a kind, returns every kind with a one-line description. With a kind, returns its description, its documentation url and a complete example manifest, the best starting point for writing one; set includeSchema to also get its full JSON Schema, which can be long (up to 50 KB). The schemas come from the user's Smarter platform when it can be reached, else from the extension.",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "type": "string",
+              "description": "A kind, e.g. LLMClient, ApiPlugin, SqlConnection, Secret. Omit to list the kinds."
+            },
+            "includeSchema": {
+              "type": "boolean",
+              "description": "Also return the kind's JSON Schema. Default false."
+            }
+          }
+        },
+        "canBeReferencedInPrompt": true,
+        "tags": [
+          "smarter",
+          "yaml",
+          "manifest"
+        ]
+      },
+      {
+        "name": "smarter_listResources",
+        "toolReferenceName": "smarterResources",
+        "displayName": "List Smarter Resources",
+        "icon": "$(list-tree)",
+        "userDescription": "List the resources of a kind on your Smarter platform.",
+        "modelDescription": "List the resources of one kind on the user's Smarter platform, with each one's name, description and whether it is deployed. Use it to find the exact name of a resource that a manifest refers to, e.g. the Secret in a connection's credentials, the ApiConnection of an ApiPlugin, or an LLMClient's plugins and guardrails. It needs the user's API key, and only reads.",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "type": "string",
+              "description": "The kind, e.g. Secret, ApiConnection, LLMClient."
+            }
+          },
+          "required": [
+            "kind"
+          ]
+        },
+        "canBeReferencedInPrompt": true,
+        "tags": [
+          "smarter",
+          "yaml",
+          "manifest"
+        ]
+      },
+      {
+        "name": "smarter_describeResource",
+        "toolReferenceName": "smarterDescribe",
+        "displayName": "Describe Smarter Resource",
+        "icon": "$(file-code)",
+        "userDescription": "Read the manifest of a resource on your Smarter platform.",
+        "modelDescription": "Read the manifest of one resource on the user's Smarter platform, as YAML: the resource as it is now, to compare with a local manifest, or to start a manifest from. Secret values are masked. It needs the user's API key, and only reads.",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "type": "string",
+              "description": "The kind, e.g. LLMClient."
+            },
+            "name": {
+              "type": "string",
+              "description": "The resource's name, its metadata.name."
+            }
+          },
+          "required": [
+            "kind",
+            "name"
+          ]
+        },
+        "canBeReferencedInPrompt": true,
+        "tags": [
+          "smarter",
+          "yaml",
+          "manifest"
+        ]
+      }
+    ]
   },
   "repository": {
     "type": "git",

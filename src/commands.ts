@@ -1,14 +1,22 @@
 /** The extension's commands. */
 import * as vscode from "vscode";
 
-import { SmarterApi } from "./core/api";
+import { SmarterApi, SmarterApiError } from "./core/api";
+import {
+  alignKeys,
+  changeSummary,
+  ManifestChange,
+  manifestChanges,
+} from "./core/compare";
 import { cleanDescription } from "./core/schema";
 import { docsUrl } from "./core/docs";
+import { isResourceRef } from "./core/resources";
 import type { SchemaStore } from "./core/schemaStore";
 import { isRecord, ManifestDocument, parseManifests } from "./core/yamlDoc";
 import { ManifestDiagnostics } from "./diagnostics";
 import { log } from "./log";
 import type { Platform } from "./platform";
+import type { PlatformDocuments } from "./platformDocuments";
 import { manifestYaml } from "./providers";
 import { DEFAULT_ROOT_URL, settings } from "./settings";
 
@@ -22,8 +30,37 @@ type Deps = {
   platform: Platform;
   schemas: SchemaStore;
   diagnostics: ManifestDiagnostics;
+  documents: PlatformDocuments;
   refresh: () => void;
 };
+
+/** How a manifest compares with its resource on the platform. */
+type Comparison =
+  | { state: "new" }
+  | { state: "exists"; remote: unknown; changes: ManifestChange[] }
+  | { state: "unknown"; reason: string };
+
+/** Read the manifest's resource from the platform, and compare it with the manifest. */
+async function compareWith(
+  api: SmarterApi,
+  target: Target,
+): Promise<Comparison> {
+  try {
+    const remote: unknown = await api.describe(target.kind, target.name);
+    return {
+      state: "exists",
+      remote,
+      changes: manifestChanges(target.manifest.value, remote),
+    };
+  } catch (error) {
+    if (error instanceof SmarterApiError && error.status === 404)
+      return { state: "new" };
+    return {
+      state: "unknown",
+      reason: error instanceof Error ? error.message : String(error),
+    };
+  }
+}
 
 /** The manifest that a command acts on: the one at an offset, or at the cursor, or the only one. */
 type Target = {
@@ -40,7 +77,7 @@ async function documentFor(
   return vscode.window.activeTextEditor?.document;
 }
 
-async function targetFor(
+export async function targetFor(
   uri?: vscode.Uri,
   offset?: number,
 ): Promise<Target | undefined> {
@@ -83,11 +120,34 @@ async function targetFor(
   return { document, manifest, kind: manifest.kind, name };
 }
 
-function progress<T>(title: string, task: () => Promise<T>): Thenable<T> {
+export function progress<T>(
+  title: string,
+  task: () => Promise<T>,
+): Thenable<T> {
   return vscode.window.withProgress(
     { location: vscode.ProgressLocation.Notification, title },
     task,
   );
+}
+
+/**
+ * The resource that a command from the Smarter Resources view acts on: the argument of an item's
+ * own command ({kind, name}), or the view item that a context menu passes.
+ */
+export function resourceRefOf(
+  arg: unknown,
+): { kind: string; name: string } | undefined {
+  if (isResourceRef(arg)) return arg;
+  if (
+    typeof arg === "object" &&
+    arg !== null &&
+    (arg as { type?: unknown }).type === "resource" &&
+    isResourceRef((arg as { row?: unknown }).row)
+  ) {
+    const { kind, name } = (arg as { row: { kind: string; name: string } }).row;
+    return { kind, name };
+  }
+  return undefined;
 }
 
 /** Open a manifest in a new, unsaved YAML editor. */
@@ -100,7 +160,47 @@ async function openManifest(yaml: string): Promise<void> {
 }
 
 export function registerCommands(deps: Deps): vscode.Disposable[] {
-  const { platform, schemas, diagnostics } = deps;
+  const { platform, schemas, diagnostics, documents } = deps;
+
+  /** Open a diff editor: the platform's manifest on the left, the manifest on the right. */
+  const showDiff = async (target: Target, remote: unknown) => {
+    const host = platform.host;
+    const left = documents.set(
+      [host, target.kind, target.name],
+      manifestYaml(alignKeys(remote, target.manifest.value)),
+    );
+    // a file of one manifest is diffed as itself, so that it can be edited in the diff editor.
+    const manifests = parseManifests(target.document.getText()).filter(
+      (m) => m.isManifest,
+    );
+    const right =
+      manifests.length === 1
+        ? target.document.uri
+        : documents.set(
+            ["local", target.kind, target.name],
+            target.document
+              .getText()
+              .slice(target.manifest.span.start, target.manifest.span.end),
+          );
+    await vscode.commands.executeCommand(
+      "vscode.diff",
+      left,
+      right,
+      `${target.kind} '${target.name}': ${host} \u2194 manifest`,
+    );
+  };
+
+  /** Read a resource's manifest from the platform, and open it in a new editor. */
+  const openFromPlatform = async (
+    api: SmarterApi,
+    kind: string,
+    name: string,
+  ) => {
+    const manifest = await progress(`Reading ${kind} '${name}'...`, () =>
+      api.describe(kind, name),
+    );
+    await openManifest(manifestYaml(manifest));
+  };
 
   const pickKind = async (placeHolder: string): Promise<string | undefined> => {
     const items = await Promise.all(
@@ -132,8 +232,11 @@ export function registerCommands(deps: Deps): vscode.Disposable[] {
     ) => Promise<{ message?: string }>,
     confirm?: (kind: string, name: string) => string,
   ) => {
-    return async (uri?: vscode.Uri) => {
-      const target = await targetFor(uri);
+    // from an editor or the explorer, a file's uri; from the Smarter Resources view, a resource.
+    return async (arg?: unknown) => {
+      const target =
+        resourceRefOf(arg) ??
+        (await targetFor(arg instanceof vscode.Uri ? arg : undefined));
       if (!target) return;
       const api = await platform.api();
       if (!api) return;
@@ -156,6 +259,7 @@ export function registerCommands(deps: Deps): vscode.Disposable[] {
         void vscode.window.showInformationMessage(
           result.message ?? `${verb} ${target.kind} '${target.name}': done.`,
         );
+        deps.refresh();
       } catch (error) {
         await platform.reportError(
           `${verb} ${target.kind} '${target.name}'`,
@@ -219,28 +323,75 @@ export function registerCommands(deps: Deps): vscode.Disposable[] {
     ),
 
     vscode.commands.registerCommand(
+      "smarter.compareWithPlatform",
+      async (uri?: vscode.Uri, offset?: number) => {
+        const target = await targetFor(uri, offset);
+        if (!target) return;
+        const api = await platform.api();
+        if (!api) return;
+        const comparison = await progress(
+          `Reading ${target.kind} '${target.name}' from ${platform.host}...`,
+          () => compareWith(api, target),
+        );
+        if (comparison.state === "new") {
+          void vscode.window.showInformationMessage(
+            `${platform.host} has no ${target.kind} '${target.name}' yet: applying the manifest creates it.`,
+          );
+        } else if (comparison.state === "unknown") {
+          await platform.reportError(
+            `Reading ${target.kind} '${target.name}'`,
+            new Error(comparison.reason),
+          );
+        } else {
+          await showDiff(target, comparison.remote);
+        }
+      },
+    ),
+
+    vscode.commands.registerCommand(
       "smarter.apply",
       async (uri?: vscode.Uri, offset?: number) => {
         const target = await targetFor(uri, offset);
         if (!target) return;
+        const api = await platform.api();
+        if (!api) return;
         const errors = vscode.languages
           .getDiagnostics(target.document.uri)
           .filter((d) => d.severity === vscode.DiagnosticSeverity.Error);
         const question = errors.length
           ? `The manifest has ${errors.length} error(s). Apply ${target.kind} '${target.name}' to ${platform.host} anyway?`
           : `Apply ${target.kind} '${target.name}' to ${platform.host}?`;
+        const comparison: Comparison | undefined = settings.compareBeforeApply()
+          ? await progress(
+              `Comparing ${target.kind} '${target.name}' with ${platform.host}...`,
+              () => compareWith(api, target),
+            )
+          : undefined;
+        let detail =
+          "This creates the resource, or updates it to match the manifest.";
+        if (comparison?.state === "new")
+          detail = `${platform.host} has no ${target.kind} '${target.name}': this creates it.`;
+        else if (comparison?.state === "unknown")
+          detail = `${detail}\n\nCouldn't compare it with ${platform.host}: ${comparison.reason}`;
+        else if (comparison?.state === "exists")
+          detail = comparison.changes.some((c) => c.change !== "removed")
+            ? `This updates the resource:\n\n${changeSummary(comparison.changes)}`
+            : `The manifest matches the resource on ${platform.host}.${comparison.changes.length ? `\n\n${changeSummary(comparison.changes)}` : ""}`;
+        const showChanges =
+          comparison?.state === "exists" && comparison.changes.length
+            ? ["Show Changes"]
+            : [];
         const answer = await vscode.window.showWarningMessage(
           question,
-          {
-            modal: true,
-            detail:
-              "This creates the resource, or updates it to match the manifest.",
-          },
+          { modal: true, detail },
           "Apply",
+          ...showChanges,
         );
+        if (answer === "Show Changes" && comparison?.state === "exists") {
+          await showDiff(target, comparison.remote);
+          return;
+        }
         if (answer !== "Apply") return;
-        const api = await platform.api();
-        if (!api) return;
         try {
           const result = await progress(
             `Applying ${target.kind} '${target.name}' to ${platform.host}...`,
@@ -255,6 +406,7 @@ export function registerCommands(deps: Deps): vscode.Disposable[] {
             `apply ${target.kind} ${target.name} on ${api.rootUrl}: ${result.message ?? "ok"}`,
           );
           diagnostics.platform.delete(target.document.uri);
+          deps.refresh();
           void vscode.window.showInformationMessage(
             result.message ??
               `Applied ${target.kind} '${target.name}' to ${platform.host}.`,
@@ -315,14 +467,41 @@ export function registerCommands(deps: Deps): vscode.Disposable[] {
           placeHolder: `The ${kind} to open`,
         });
         if (!name) return;
-        const manifest = await progress(`Reading ${kind} '${name}'...`, () =>
-          api.describe(kind, name),
-        );
-        await openManifest(manifestYaml(manifest));
+        await openFromPlatform(api, kind, name);
       } catch (error) {
         await platform.reportError(`Reading the ${kind} resources`, error);
       }
     }),
+
+    vscode.commands.registerCommand(
+      "smarter.resources.open",
+      async (arg?: unknown) => {
+        const ref = resourceRefOf(arg);
+        if (!ref) return;
+        const api = await platform.api();
+        if (!api) return;
+        try {
+          await openFromPlatform(api, ref.kind, ref.name);
+        } catch (error) {
+          await platform.reportError(
+            `Reading ${ref.kind} '${ref.name}'`,
+            error,
+          );
+        }
+      },
+    ),
+
+    vscode.commands.registerCommand(
+      "smarter.resources.copyName",
+      async (arg?: unknown) => {
+        const ref = resourceRefOf(arg);
+        if (ref) await vscode.env.clipboard.writeText(ref.name);
+      },
+    ),
+
+    vscode.commands.registerCommand("smarter.resources.refresh", () =>
+      deps.refresh(),
+    ),
 
     vscode.commands.registerCommand(
       "smarter.openDocs",
@@ -442,6 +621,14 @@ export function registerCommands(deps: Deps): vscode.Disposable[] {
         await platform.reportError("whoami", error);
       }
     }),
+
+    vscode.commands.registerCommand("smarter.getStarted", () =>
+      vscode.commands.executeCommand(
+        "workbench.action.openWalkthrough",
+        "Querium.smarter-manifest#smarter.gettingStarted",
+        false,
+      ),
+    ),
 
     vscode.commands.registerCommand("smarter.reloadSchemas", () => {
       schemas.clear();

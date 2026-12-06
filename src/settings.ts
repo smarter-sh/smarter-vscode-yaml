@@ -26,6 +26,12 @@ export const settings = {
   unknownKeys(): Severity | "off" {
     return config().get<Severity | "off">("unknownKeys") ?? "warning";
   },
+  compareBeforeApply(): boolean {
+    return config().get<boolean>("compareBeforeApply") ?? true;
+  },
+  checkReferences(): boolean {
+    return config().get<boolean>("checkReferences") ?? true;
+  },
   codeLens(): boolean {
     return config().get<boolean>("codeLens") ?? true;
   },

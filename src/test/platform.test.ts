@@ -71,6 +71,46 @@ describe("SmarterApi", () => {
     );
   });
 
+  it("prompts an LLMClient with its uid, and continues a session", async () => {
+    const calls: Call[] = [];
+    const api = new SmarterApi({
+      rootUrl: "https://example.com",
+      fetch: fakeFetch(200, { data: { request: {}, response: {} } }, calls),
+    });
+    await api.prompt("support bot", "hi", { uid: "m1", newSession: true });
+    await api.prompt("support bot", "again", { uid: "m1", sessionKey: "s1" });
+    assert.equal(
+      calls[0].url,
+      "https://example.com/api/v1/cli/prompt/support%20bot/?uid=m1&new_session=true",
+    );
+    assert.deepEqual(JSON.parse(String(calls[0].init.body)), {
+      prompt: "hi",
+      messages: null,
+      session_key: null,
+    });
+    assert.equal(
+      calls[1].url,
+      "https://example.com/api/v1/cli/prompt/support%20bot/?uid=m1",
+    );
+    assert.equal(JSON.parse(String(calls[1].init.body)).session_key, "s1");
+  });
+
+  it("reads the journal with GET, from the REST api", async () => {
+    const calls: Call[] = [];
+    const api = new SmarterApi({
+      rootUrl: "https://example.com",
+      fetch: fakeFetch(200, { objects: [], pagination: {} }, calls),
+    });
+    await api.journal({ pageSize: 50, search: "apply" });
+    await api.journalEntry("k1");
+    assert.equal(calls[0].init.method, "GET");
+    assert.equal(
+      calls[0].url,
+      "https://example.com/api/v1/journal/?page_size=50&search=apply",
+    );
+    assert.equal(calls[1].url, "https://example.com/api/v1/journal/k1/");
+  });
+
   it("passes a resource's name as a query parameter", () => {
     const api = new SmarterApi({ rootUrl: "https://example.com" });
     assert.equal(
@@ -232,7 +272,9 @@ describe("helpers", () => {
 
 describe("contract", () => {
   it("bundles a schema and an example of every kind in the OpenAPI document", () => {
-    const openapi = JSON.parse(readFileSync(path.resolve(SAM_DIR, "../openapi.json"), "utf8"));
+    const openapi = JSON.parse(
+      readFileSync(path.resolve(SAM_DIR, "../openapi.json"), "utf8"),
+    );
     const kinds = [...openapi.components.schemas.SAMKind.enum].sort();
     assert.deepEqual(KINDS, kinds, "run scripts/sync-contracts.sh");
     for (const kind of kinds) {

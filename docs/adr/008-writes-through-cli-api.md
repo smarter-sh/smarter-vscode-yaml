@@ -12,8 +12,8 @@ The platform has two ways to change a resource: the brokered cli api (`/api/v1/c
 
 ## Decision
 
-- The extension changes resources only through the cli api, exactly as the smarter cli does, and reads them with `get` and `describe`.
-- Apply, undeploy and delete ask for confirmation in a modal dialog that names the kind, the resource and the platform. Apply warns when the manifest has errors.
+- The extension changes resources only through the cli api, exactly as the smarter cli does, and reads them with `get` and `describe`. It also reads `logs`, `status`, `prompt`'s chat completions and the journal (`GET /api/v1/journal/`), which change no resource (ADR-024).
+- Apply, undeploy and delete ask for confirmation in a modal dialog that names the kind, the resource and the platform. Apply warns when the manifest has errors, and lists the fields that it changes (ADR-020).
 - Deploy runs only when the user runs the command. No test or probe deploys.
 - Nothing is written to a platform automatically: validation on save calls `validate`, which saves nothing.
 
@@ -35,3 +35,4 @@ The platform has two ways to change a resource: the brokered cli api (`/api/v1/c
 - [ADR-000: Introduction](000-intro.md)
 - [ADR-009: Api Keys](009-api-keys.md)
 - [ADR-017: Security](017-security.md)
+- [ADR-020: Compare a Manifest with the Platform Before Applying It](020-compare-before-apply.md)

@@ -24,7 +24,7 @@ the same things in the browser.
 | ------------------------------- | ------------------------------------------------------------------------------------------ |
 | `src/extension.ts`              | `activate()`: creates the services and registers everything with VS Code                   |
 | `src/core/`                     | **No `vscode` import.** Everything that can be unit tested in Node (ADR-005)               |
-| `src/core/yamlDoc.ts`           | Parsing (PyYAML parity), offsets ↔ paths, the completion context                           |
+| `src/core/yamlDoc.ts`           | Parsing (PyYAML parity), offsets ↔ paths, the completion context                          |
 | `src/core/schema.ts`            | Navigating a kind's JSON Schema: `$ref`, `anyOf`, properties at a path, hover markdown     |
 | `src/core/validate.ts`          | `validateText()`: Ajv 2020 errors grouped into `Problem`s, unknown keys, quick fix data    |
 | `src/core/completion.ts`        | Key and value suggestions, as snippet text                                                 |
@@ -110,7 +110,8 @@ and add an ADR when you make a new decision of that size.
 - **Api keys** live in VS Code's SecretStorage, one per platform url, with the
   smarter cli's config file as the fallback. Never in settings (ADR-009).
 - **One bundle** (ADR-011): esbuild writes `dist/extension.js`, and the package
-  holds only it, `contract/sam/`, the icon and the docs.
+  holds only it, `contract/sam/`, the icons, the walkthrough's pages and the
+  docs.
 
 ## Patterns
 

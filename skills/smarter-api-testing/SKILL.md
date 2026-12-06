@@ -22,14 +22,22 @@ throwaway resources that you created.
 ```console
 docker exec smarter-api bash -c 'cd /home/smarter_user/smarter && python manage.py shell -c "
 from smarter.lib.drf.models import SmarterAuthToken
-from smarter.apps.account.utils import smarter_cached_objects as s
-from smarter.apps.account.models import UserProfile
-u = s.smarter_admin
-up = UserProfile.objects.filter(user=u).first()
-_, key = SmarterAuthToken.objects.create(user=u, user_profile=up, name=\"vscode_probe\", description=\"DELETE ME\", is_active=True)
+from smarter.apps.account.caching import smarter_cached_objects as s
+_, key = SmarterAuthToken.objects.create(user=s.smarter_admin, user_profile=s.smarter_admin_user_profile, name=\"vscode_probe\", description=\"DELETE ME\", is_active=True)
 print(\"KEY=\" + key)
-"' 2>/dev/null | grep '^KEY=' | cut -d= -f2 > "$SCRATCHPAD/key.txt"
+"' > "$SCRATCHPAD/key-out.txt" 2>&1
+grep '^KEY=' "$SCRATCHPAD/key-out.txt" | cut -d= -f2 > "$SCRATCHPAD/key.txt"
+wc -c < "$SCRATCHPAD/key.txt"   # 65: a key and its newline
+grep -E '^[A-Za-z]*(Error|Exception)|Traceback' "$SCRATCHPAD/key-out.txt"
+rm "$SCRATCHPAD/key-out.txt"
 ```
+
+A key file of 0 bytes means the shell failed: the last `grep` shows why, e.g.
+an `ImportError` after the platform moved a module. The shell's output is kept
+in a file rather than thrown away, so that the error can be read without
+printing the key. `smarter_cached_objects` lives in
+`smarter/apps/account/caching.py` in `../smarter`; look there first if the
+import fails again.
 
 Keep the key in your scratchpad, never in the repository, and never print it.
 Don't use the key in the user's `~/.smarter/config.yaml`: it's theirs, and it

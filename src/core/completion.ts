@@ -17,7 +17,7 @@ import { CompletionContext, PathSegment, SMARTER_API_VERSION } from "./yamlDoc";
 
 export type Suggestion = {
   label: string;
-  kind: "property" | "value" | "kind";
+  kind: "property" | "value" | "kind" | "snippet";
   /** Snippet text. */
   insertText: string;
   detail?: string;
