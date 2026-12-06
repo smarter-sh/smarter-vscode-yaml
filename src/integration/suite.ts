@@ -142,6 +142,29 @@ test("shows code lenses above the manifest", async () => {
   assert.ok(commands.includes("smarter.compareWithPlatform"));
 });
 
+test("outlines and folds the manifest", async () => {
+  const symbols = await vscode.commands.executeCommand<vscode.DocumentSymbol[]>(
+    "vscode.executeDocumentSymbolProvider",
+    document.uri,
+  );
+  const manifest = symbols.find((s) => s.name === "example_budget");
+  assert.ok(manifest, symbols.map((s) => s.name).join(", "));
+  assert.equal(manifest.detail, "Budget");
+  assert.deepEqual(
+    manifest.children.map((c) => c.name),
+    ["apiVersion", "kind", "metadata", "spec"],
+  );
+  const ranges = await vscode.commands.executeCommand<vscode.FoldingRange[]>(
+    "vscode.executeFoldingRangeProvider",
+    document.uri,
+  );
+  const lines = document.getText().split("\n");
+  assert.ok(
+    ranges.some((r) => lines[r.start] === "metadata:"),
+    JSON.stringify(ranges),
+  );
+});
+
 test("contributes the Smarter Resources view", async () => {
   const extension = vscode.extensions.getExtension("Querium.smarter-manifest")!;
   const views = (

@@ -17,6 +17,8 @@ import {
   CompletionProvider,
   HoverProvider,
   ManifestCodeLensProvider,
+  ManifestFoldingProvider,
+  ManifestSymbolProvider,
   QuickFixProvider,
   SELECTOR,
 } from "./providers";
@@ -85,6 +87,15 @@ export function activate(context: vscode.ExtensionContext): void {
       },
     ),
     vscode.languages.registerCodeLensProvider(SELECTOR, codeLenses),
+    vscode.languages.registerDocumentSymbolProvider(
+      SELECTOR,
+      new ManifestSymbolProvider(),
+      { label: "Smarter" },
+    ),
+    vscode.languages.registerFoldingRangeProvider(
+      SELECTOR,
+      new ManifestFoldingProvider(),
+    ),
     ...registerCommands({
       platform,
       schemas,

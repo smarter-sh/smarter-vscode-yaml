@@ -36,6 +36,10 @@ Each manifest is validated against its kind's JSON Schema, which the platform ge
 
 YAML is read the way the platform reads it (YAML 1.1, as PyYAML does), so `postalCode: 02139` is a string here too, and a date such as `2026-12-31` is accepted where Pydantic accepts it. A file can hold several manifests, separated by `---`.
 
+### Outline and folding
+
+The Outline view, the breadcrumbs above the editor and **Go to Symbol in Editor** (`Ctrl+Shift+O`, `Cmd+Shift+O` on macOS) show each manifest of a file by its name and kind, with its keys below it. Each manifest of a multi-document file folds on its own, as does every mapping and list.
+
 ### Links between manifests
 
 Manifests refer to each other by name: an ApiPlugin's `spec.connection` names an ApiConnection, an LLMClient's `spec.guardrails` and `spec.plugins` name Guardrails and plugins, and many kinds name the Secret that holds a credential. On such a name, or on a manifest's `metadata.name`:
