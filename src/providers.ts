@@ -279,6 +279,12 @@ export class ManifestCodeLensProvider implements vscode.CodeLensProvider {
           command: "smarter.apply",
           arguments: [document.uri, manifest.span.start],
         }),
+        new vscode.CodeLens(range, {
+          title: `$(diff) Compare`,
+          tooltip: `Compare with the resource on ${host}`,
+          command: "smarter.compareWithPlatform",
+          arguments: [document.uri, manifest.span.start],
+        }),
       );
       if (manifest.kind) {
         lenses.push(

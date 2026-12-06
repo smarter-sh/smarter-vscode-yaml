@@ -54,7 +54,8 @@ With an API key, the extension runs the Smarter cli api's commands for the manif
 | Command (Command Palette, `Smarter:`) | What it does                                                                                                                                                             |
 | ------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | **Validate Manifest on Platform**     | Validates the manifest with the platform's own validation, as `apply` would, without saving it. Finds what a JSON Schema can't, such as a field that depends on another. |
-| **Apply Manifest**                    | Creates the resource, or updates it to match the manifest, after you confirm.                                                                                            |
+| **Apply Manifest**                    | Creates the resource, or updates it to match the manifest, after you confirm. The confirmation lists the fields that applying changes, with **Show Changes** for a diff. |
+| **Compare with Platform**             | Opens a diff of the resource as the platform has it and the manifest in the editor.                                                                                      |
 | **Deploy / Undeploy Resource**        | Deploys or undeploys the manifest's resource, for the kinds that deploy.                                                                                                 |
 | **Delete Resource**                   | Deletes the manifest's resource, after you confirm.                                                                                                                      |
 | **Open Resource from Platform...**    | Picks a kind and a resource, and opens its manifest in a new editor.                                                                                                     |
@@ -65,7 +66,7 @@ With an API key, the extension runs the Smarter cli api's commands for the manif
 | **Show Account (whoami)**             | Shows the user and account of the API key.                                                                                                                               |
 | **Reload Schemas**                    | Reads the schemas again, e.g. after the platform is upgraded.                                                                                                            |
 
-Validate, Apply and the kind's docs are also links above each manifest, and the status bar shows which platform the extension talks to.
+Validate, Apply, Compare and the kind's docs are also links above each manifest, and the status bar shows which platform the extension talks to.
 
 ### API keys
 
@@ -73,14 +74,15 @@ API keys are kept in VS Code's secret storage (your operating system's keychain)
 
 ## Settings
 
-| Setting                      | Default                  | Description                                                                                                                                                    |
-| ---------------------------- | ------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `smarterYaml.rootUrl`        | `https://ubc.smarter.sh` | The Smarter installation's url, e.g. `http://localhost:9357` for a local development platform.                                                                 |
-| `smarterYaml.schemaSource`   | `platform`               | `platform` reads each kind's schema from the platform, so it matches the version you apply to, and falls back to the bundled schemas. `bundled` works offline. |
-| `smarterYaml.validateOnSave` | `false`                  | Also validate on the platform when you save a manifest. Needs an API key.                                                                                      |
-| `smarterYaml.unknownKeys`    | `warning`                | How to report a key that the schema doesn't declare: `warning`, `information` or `off`.                                                                        |
-| `smarterYaml.codeLens`       | `true`                   | Show the Validate, Apply and docs links above each manifest.                                                                                                   |
-| `smarterYaml.requestTimeout` | `10000`                  | Timeout of a request to the platform, in milliseconds.                                                                                                         |
+| Setting                          | Default                  | Description                                                                                                                                                    |
+| -------------------------------- | ------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `smarterYaml.rootUrl`            | `https://ubc.smarter.sh` | The Smarter installation's url, e.g. `http://localhost:9357` for a local development platform.                                                                 |
+| `smarterYaml.schemaSource`       | `platform`               | `platform` reads each kind's schema from the platform, so it matches the version you apply to, and falls back to the bundled schemas. `bundled` works offline. |
+| `smarterYaml.validateOnSave`     | `false`                  | Also validate on the platform when you save a manifest. Needs an API key.                                                                                      |
+| `smarterYaml.compareBeforeApply` | `true`                   | Before Apply, read the resource from the platform and list the fields that applying changes.                                                                   |
+| `smarterYaml.unknownKeys`        | `warning`                | How to report a key that the schema doesn't declare: `warning`, `information` or `off`.                                                                        |
+| `smarterYaml.codeLens`           | `true`                   | Show the Validate, Apply, Compare and docs links above each manifest.                                                                                          |
+| `smarterYaml.requestTimeout`     | `10000`                  | Timeout of a request to the platform, in milliseconds.                                                                                                         |
 
 The extension's log is in the **Output** panel, under **Smarter**.
 

@@ -38,3 +38,4 @@ See: [Michael Nygard's ADRs](https://cognitect.com/blog/2011/11/15/documenting-a
 - [ADR-017: Security](017-security.md)
 - [ADR-018: Supported VS Code Versions](018-vscode-versions.md)
 - [ADR-019: Error Handling](019-error-handling.md)
+- [ADR-020: Compare a Manifest with the Platform Before Applying It](020-compare-before-apply.md)

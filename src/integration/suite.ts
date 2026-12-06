@@ -54,6 +54,7 @@ test("activates on a YAML file and registers its commands", async () => {
   for (const command of [
     "smarter.newManifest",
     "smarter.apply",
+    "smarter.compareWithPlatform",
     "smarter.validateOnServer",
     "smarter.setApiKey",
   ]) {
@@ -136,6 +137,7 @@ test("shows code lenses above the manifest", async () => {
   const commands = lenses.map((lens) => lens.command?.command);
   assert.ok(commands.includes("smarter.validateOnServer"));
   assert.ok(commands.includes("smarter.apply"));
+  assert.ok(commands.includes("smarter.compareWithPlatform"));
 });
 
 test("ignores YAML that isn't a manifest", async () => {

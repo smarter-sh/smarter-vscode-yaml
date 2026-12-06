@@ -46,6 +46,12 @@
         "icon": "$(cloud-upload)"
       },
       {
+        "command": "smarter.compareWithPlatform",
+        "title": "Compare with Platform",
+        "category": "Smarter",
+        "icon": "$(diff)"
+      },
+      {
         "command": "smarter.deploy",
         "title": "Deploy Resource",
         "category": "Smarter"
@@ -110,6 +116,10 @@
           "when": "smarter.isManifest"
         },
         {
+          "command": "smarter.compareWithPlatform",
+          "when": "smarter.isManifest"
+        },
+        {
           "command": "smarter.deploy",
           "when": "smarter.isManifest"
         },
@@ -145,14 +155,19 @@
           "group": "smarter@2"
         },
         {
-          "command": "smarter.deploy",
+          "command": "smarter.compareWithPlatform",
           "when": "smarter.isManifest",
           "group": "smarter@3"
         },
         {
-          "command": "smarter.undeploy",
+          "command": "smarter.deploy",
           "when": "smarter.isManifest",
           "group": "smarter@4"
+        },
+        {
+          "command": "smarter.undeploy",
+          "when": "smarter.isManifest",
+          "group": "smarter@5"
         }
       ],
       "explorer/context": [
@@ -191,6 +206,11 @@
           "default": false,
           "markdownDescription": "When saving a manifest, also validate it on the platform, with the cli api's `validate` command. This is the validation that `apply` does, so it finds errors that the JSON Schema can't, e.g. a field that depends on another. Needs an API key."
         },
+        "smarterYaml.compareBeforeApply": {
+          "type": "boolean",
+          "default": true,
+          "markdownDescription": "Before **Smarter: Apply Manifest**, read the resource from the platform (the cli api's `describe`) and list the fields that applying would change in the confirmation, with a **Show Changes** button that opens a diff. Turn it off to skip the extra request."
+        },
         "smarterYaml.unknownKeys": {
           "type": "string",
           "enum": [
@@ -204,7 +224,7 @@
         "smarterYaml.codeLens": {
           "type": "boolean",
           "default": true,
-          "description": "Show Validate, Apply and Docs links above a manifest's kind."
+          "description": "Show Validate, Apply, Compare and Docs links above a manifest's kind."
         },
         "smarterYaml.requestTimeout": {
           "type": "number",
