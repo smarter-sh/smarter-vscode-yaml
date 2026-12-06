@@ -57,6 +57,8 @@ test("activates on a YAML file and registers its commands", async () => {
     "smarter.compareWithPlatform",
     "smarter.validateOnServer",
     "smarter.setApiKey",
+    "smarter.resources.open",
+    "smarter.resources.refresh",
   ]) {
     assert.ok(commands.includes(command), command);
   }
@@ -138,6 +140,18 @@ test("shows code lenses above the manifest", async () => {
   assert.ok(commands.includes("smarter.validateOnServer"));
   assert.ok(commands.includes("smarter.apply"));
   assert.ok(commands.includes("smarter.compareWithPlatform"));
+});
+
+test("contributes the Smarter Resources view", async () => {
+  const extension = vscode.extensions.getExtension("Querium.smarter-manifest")!;
+  const views = (
+    extension.packageJSON as {
+      contributes: { views: Record<string, Array<{ id: string }>> };
+    }
+  ).contributes.views;
+  assert.ok(views.smarter.some((view) => view.id === "smarter.resources"));
+  // refreshing must not prompt or throw, with or without an api key.
+  await vscode.commands.executeCommand("smarter.resources.refresh");
 });
 
 test("ignores YAML that isn't a manifest", async () => {

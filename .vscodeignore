@@ -4,6 +4,7 @@
 !dist/extension.js
 !contract/sam/**
 !images/logo.png
+!images/activitybar.svg
 !package.json
 !README.md
 !CHANGELOG.md

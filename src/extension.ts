@@ -11,6 +11,7 @@ import { ManifestDiagnostics } from "./diagnostics";
 import { log } from "./log";
 import { Platform } from "./platform";
 import { PlatformDocuments, SCHEME } from "./platformDocuments";
+import { ResourcesView } from "./resourcesView";
 import {
   CompletionProvider,
   HoverProvider,
@@ -38,6 +39,7 @@ export function activate(context: vscode.ExtensionContext): void {
   const diagnostics = new ManifestDiagnostics(schemas);
   const codeLenses = new ManifestCodeLensProvider(() => platform.host);
   const documents = new PlatformDocuments();
+  const resources = new ResourcesView(platform);
 
   // the smarter.isManifest context key shows the manifest commands in menus.
   const updateActiveEditor = (editor = vscode.window.activeTextEditor) => {
@@ -56,6 +58,7 @@ export function activate(context: vscode.ExtensionContext): void {
     platform,
     diagnostics,
     documents,
+    resources,
     vscode.workspace.registerTextDocumentContentProvider(SCHEME, documents),
     vscode.languages.registerCompletionItemProvider(
       SELECTOR,
@@ -81,7 +84,10 @@ export function activate(context: vscode.ExtensionContext): void {
       schemas,
       diagnostics,
       documents,
-      refresh: () => codeLenses.refresh(),
+      refresh: () => {
+        codeLenses.refresh();
+        resources.refresh();
+      },
     }),
 
     vscode.workspace.onDidOpenTextDocument((document) =>
@@ -126,6 +132,7 @@ export function activate(context: vscode.ExtensionContext): void {
       log.info(`Platform: ${platform.rootUrl}`);
       void platform.refreshAccount();
       codeLenses.refresh();
+      resources.refresh();
     }),
   );
 

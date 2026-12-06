@@ -10,6 +10,7 @@ import {
 } from "./core/compare";
 import { cleanDescription } from "./core/schema";
 import { docsUrl } from "./core/docs";
+import { isResourceRef } from "./core/resources";
 import type { SchemaStore } from "./core/schemaStore";
 import { isRecord, ManifestDocument, parseManifests } from "./core/yamlDoc";
 import { ManifestDiagnostics } from "./diagnostics";
@@ -126,6 +127,26 @@ function progress<T>(title: string, task: () => Promise<T>): Thenable<T> {
   );
 }
 
+/**
+ * The resource that a command from the Smarter Resources view acts on: the argument of an item's
+ * own command ({kind, name}), or the view item that a context menu passes.
+ */
+function resourceRefOf(
+  arg: unknown,
+): { kind: string; name: string } | undefined {
+  if (isResourceRef(arg)) return arg;
+  if (
+    typeof arg === "object" &&
+    arg !== null &&
+    (arg as { type?: unknown }).type === "resource" &&
+    isResourceRef((arg as { row?: unknown }).row)
+  ) {
+    const { kind, name } = (arg as { row: { kind: string; name: string } }).row;
+    return { kind, name };
+  }
+  return undefined;
+}
+
 /** Open a manifest in a new, unsaved YAML editor. */
 async function openManifest(yaml: string): Promise<void> {
   const document = await vscode.workspace.openTextDocument({
@@ -166,6 +187,18 @@ export function registerCommands(deps: Deps): vscode.Disposable[] {
     );
   };
 
+  /** Read a resource's manifest from the platform, and open it in a new editor. */
+  const openFromPlatform = async (
+    api: SmarterApi,
+    kind: string,
+    name: string,
+  ) => {
+    const manifest = await progress(`Reading ${kind} '${name}'...`, () =>
+      api.describe(kind, name),
+    );
+    await openManifest(manifestYaml(manifest));
+  };
+
   const pickKind = async (placeHolder: string): Promise<string | undefined> => {
     const items = await Promise.all(
       (await schemas.kinds()).map(async (kind) => {
@@ -196,8 +229,11 @@ export function registerCommands(deps: Deps): vscode.Disposable[] {
     ) => Promise<{ message?: string }>,
     confirm?: (kind: string, name: string) => string,
   ) => {
-    return async (uri?: vscode.Uri) => {
-      const target = await targetFor(uri);
+    // from an editor or the explorer, a file's uri; from the Smarter Resources view, a resource.
+    return async (arg?: unknown) => {
+      const target =
+        resourceRefOf(arg) ??
+        (await targetFor(arg instanceof vscode.Uri ? arg : undefined));
       if (!target) return;
       const api = await platform.api();
       if (!api) return;
@@ -220,6 +256,7 @@ export function registerCommands(deps: Deps): vscode.Disposable[] {
         void vscode.window.showInformationMessage(
           result.message ?? `${verb} ${target.kind} '${target.name}': done.`,
         );
+        deps.refresh();
       } catch (error) {
         await platform.reportError(
           `${verb} ${target.kind} '${target.name}'`,
@@ -366,6 +403,7 @@ export function registerCommands(deps: Deps): vscode.Disposable[] {
             `apply ${target.kind} ${target.name} on ${api.rootUrl}: ${result.message ?? "ok"}`,
           );
           diagnostics.platform.delete(target.document.uri);
+          deps.refresh();
           void vscode.window.showInformationMessage(
             result.message ??
               `Applied ${target.kind} '${target.name}' to ${platform.host}.`,
@@ -426,14 +464,41 @@ export function registerCommands(deps: Deps): vscode.Disposable[] {
           placeHolder: `The ${kind} to open`,
         });
         if (!name) return;
-        const manifest = await progress(`Reading ${kind} '${name}'...`, () =>
-          api.describe(kind, name),
-        );
-        await openManifest(manifestYaml(manifest));
+        await openFromPlatform(api, kind, name);
       } catch (error) {
         await platform.reportError(`Reading the ${kind} resources`, error);
       }
     }),
+
+    vscode.commands.registerCommand(
+      "smarter.resources.open",
+      async (arg?: unknown) => {
+        const ref = resourceRefOf(arg);
+        if (!ref) return;
+        const api = await platform.api();
+        if (!api) return;
+        try {
+          await openFromPlatform(api, ref.kind, ref.name);
+        } catch (error) {
+          await platform.reportError(
+            `Reading ${ref.kind} '${ref.name}'`,
+            error,
+          );
+        }
+      },
+    ),
+
+    vscode.commands.registerCommand(
+      "smarter.resources.copyName",
+      async (arg?: unknown) => {
+        const ref = resourceRefOf(arg);
+        if (ref) await vscode.env.clipboard.writeText(ref.name);
+      },
+    ),
+
+    vscode.commands.registerCommand("smarter.resources.refresh", () =>
+      deps.refresh(),
+    ),
 
     vscode.commands.registerCommand(
       "smarter.openDocs",

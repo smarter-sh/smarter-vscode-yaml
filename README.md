@@ -68,6 +68,10 @@ With an API key, the extension runs the Smarter cli api's commands for the manif
 
 Validate, Apply, Compare and the kind's docs are also links above each manifest, and the status bar shows which platform the extension talks to.
 
+### Smarter Resources
+
+The **Smarter** view in the activity bar lists the platform's resources by kind, read with your API key when you expand a kind. Click a resource to open its manifest in a new editor. Its context menu copies its name, deploys or undeploys it (for the kinds that deploy) and deletes it, after you confirm. A deployed resource shows a cloud icon. The view's toolbar refreshes it and switches platforms.
+
 ### API keys
 
 API keys are kept in VS Code's secret storage (your operating system's keychain), one per platform. If you use the [smarter cli](https://github.com/smarter-sh/smarter-cli), you don't need to enter one: the extension uses the key that `smarter configure` saved in `~/.smarter/config.yaml` for the platform's environment (`local` for `http://localhost:9357`, `prod` otherwise, or `alpha`, `beta` and `next` for urls that start with them).

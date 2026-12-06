@@ -92,6 +92,16 @@ export class Platform implements vscode.Disposable {
     });
   }
 
+  /** A client of the platform with a given api key, for a caller that never prompts. */
+  quietApi(key: string): SmarterApi {
+    return new SmarterApi({
+      rootUrl: this.rootUrl,
+      apiKey: key,
+      timeout: settings.requestTimeout(),
+      userAgent: this.userAgent,
+    });
+  }
+
   /**
    * A client of the platform with its api key. Without a key, offer to set one, and return
    * undefined if none is set.
