@@ -77,6 +77,7 @@ With an API key, the extension runs the Smarter cli api's commands for the manif
 | **Show Platform Status**              | Opens the platform's version, infrastructure and compute.                                                                                                                |
 | **Show Journal...**                   | Lists your account's 50 newest api requests, and opens one with its request and response.                                                                                |
 | **Open Resource from Platform...**    | Picks a kind and a resource, and opens its manifest in a new editor.                                                                                                     |
+| **Get Started**                       | Opens a walkthrough of the extension: choosing a platform, the API key, a first manifest, validating, comparing, applying and the Smarter view.                          |
 | **New Manifest...**                   | Opens a new manifest of any kind, from the platform's example.                                                                                                           |
 | **Open Documentation for This Kind**  | Opens the kind's page on [docs.smarter.sh](https://docs.smarter.sh).                                                                                                     |
 | **Select Platform...**                | Switches between production, a local development platform, or any other url.                                                                                             |
@@ -95,6 +96,8 @@ A chat sends each message to the platform's `prompt` api, which keeps the conver
 ### API keys
 
 API keys are kept in VS Code's secret storage (your operating system's keychain), one per platform. If you use the [smarter cli](https://github.com/smarter-sh/smarter-cli), you don't need to enter one: the extension uses the key that `smarter configure` saved in `~/.smarter/config.yaml` for the platform's environment (`local` for `http://localhost:9357`, `prod` otherwise, or `alpha`, `beta` and `next` for urls that start with them).
+
+New to the extension? Run **Smarter: Get Started**, or open it from **Help > Welcome**, for a walkthrough of each step from a first manifest to the platform.
 
 ## Settings
 

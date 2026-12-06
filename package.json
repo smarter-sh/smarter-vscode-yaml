@@ -145,6 +145,12 @@
         "title": "Show Journal...",
         "category": "Smarter",
         "icon": "$(history)"
+      },
+      {
+        "command": "smarter.getStarted",
+        "title": "Get Started",
+        "category": "Smarter",
+        "icon": "$(rocket)"
       }
     ],
     "menus": {
@@ -385,6 +391,83 @@
       {
         "view": "smarter.resources",
         "contents": "Browse the resources of your Smarter platform. They are read with your API key for the platform.\n[Set API Key](command:smarter.setApiKey)\n[Select Platform](command:smarter.selectPlatform)"
+      }
+    ],
+    "walkthroughs": [
+      {
+        "id": "smarter.gettingStarted",
+        "title": "Get Started with Smarter Manifest",
+        "description": "Write, validate and apply Smarter manifests, and work with your Smarter platform, from VS Code.",
+        "steps": [
+          {
+            "id": "platform",
+            "title": "Choose your platform",
+            "description": "The extension talks to one Smarter installation at a time, shown in the status bar.\n[Select Platform](command:smarter.selectPlatform)",
+            "media": {
+              "markdown": "walkthrough/platform.md"
+            },
+            "completionEvents": [
+              "onCommand:smarter.selectPlatform",
+              "onSettingChanged:smarterYaml.rootUrl"
+            ]
+          },
+          {
+            "id": "apiKey",
+            "title": "Set your API key",
+            "description": "An API key of the platform lets you validate, apply and browse resources. The smarter cli's key is used if you have one.\n[Set API Key](command:smarter.setApiKey)",
+            "media": {
+              "markdown": "walkthrough/api-key.md"
+            },
+            "completionEvents": [
+              "onCommand:smarter.setApiKey"
+            ]
+          },
+          {
+            "id": "newManifest",
+            "title": "Create a manifest",
+            "description": "Start from the platform's example of any kind. Validation, completion and help work as you type.\n[New Manifest](command:smarter.newManifest)",
+            "media": {
+              "markdown": "walkthrough/new-manifest.md"
+            },
+            "completionEvents": [
+              "onCommand:smarter.newManifest"
+            ]
+          },
+          {
+            "id": "validate",
+            "title": "Validate on your platform",
+            "description": "The platform's own validation finds what a schema can't, without saving anything.\n[Validate Manifest](command:smarter.validateOnServer)",
+            "media": {
+              "markdown": "walkthrough/validate.md"
+            },
+            "completionEvents": [
+              "onCommand:smarter.validateOnServer"
+            ]
+          },
+          {
+            "id": "apply",
+            "title": "Compare and apply",
+            "description": "See what applying changes, then create or update the resource.\n[Compare with Platform](command:smarter.compareWithPlatform)\n[Apply Manifest](command:smarter.apply)",
+            "media": {
+              "markdown": "walkthrough/apply.md"
+            },
+            "completionEvents": [
+              "onCommand:smarter.apply",
+              "onCommand:smarter.compareWithPlatform"
+            ]
+          },
+          {
+            "id": "resources",
+            "title": "Browse your resources",
+            "description": "The Smarter view lists your platform's resources, with their logs, chat, deploy and delete.\n[Open the Smarter View](command:workbench.view.extension.smarter)",
+            "media": {
+              "markdown": "walkthrough/resources.md"
+            },
+            "completionEvents": [
+              "onView:smarter.resources"
+            ]
+          }
+        ]
       }
     ]
   },

@@ -11,7 +11,7 @@ The extension was compiled with `tsc` and shipped with its `node_modules`, so th
 ## Decision
 
 - esbuild bundles `src/extension.ts` and its dependencies into `dist/extension.js` (`esbuild.mjs`), minified for a release, with `vscode` external.
-- `.vscodeignore` excludes everything but the bundle, `contract/sam/`, the icon and the docs. The package is about 230 KB.
+- `.vscodeignore` excludes everything but the bundle, `contract/sam/`, the icons (the Marketplace logo and the activity bar's), the walkthrough's pages (`walkthrough/*.md`) and the docs. The package is about 240 KB.
 - `tsc` only typechecks (`npm run build` runs it first). Tests compile separately into `out/` (`tsconfig.test.json`).
 
 ## Alternatives Considered

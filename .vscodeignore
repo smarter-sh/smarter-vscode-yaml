@@ -5,6 +5,7 @@
 !contract/sam/**
 !images/logo.png
 !images/activitybar.svg
+!walkthrough/*.md
 !package.json
 !README.md
 !CHANGELOG.md

@@ -622,6 +622,14 @@ export function registerCommands(deps: Deps): vscode.Disposable[] {
       }
     }),
 
+    vscode.commands.registerCommand("smarter.getStarted", () =>
+      vscode.commands.executeCommand(
+        "workbench.action.openWalkthrough",
+        "Querium.smarter-manifest#smarter.gettingStarted",
+        false,
+      ),
+    ),
+
     vscode.commands.registerCommand("smarter.reloadSchemas", () => {
       schemas.clear();
       diagnostics.revalidateAll();

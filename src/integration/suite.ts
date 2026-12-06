@@ -63,6 +63,7 @@ test("activates on a YAML file and registers its commands", async () => {
     "smarter.showStatus",
     "smarter.chat",
     "smarter.showJournal",
+    "smarter.getStarted",
   ]) {
     assert.ok(commands.includes(command), command);
   }
@@ -255,6 +256,32 @@ test("links a reference to the manifest that defines it", async () => {
   } finally {
     await config.update("rootUrl", undefined, true);
   }
+});
+
+test("contributes a walkthrough, with a page for each step", async () => {
+  const extension = vscode.extensions.getExtension("Querium.smarter-manifest")!;
+  const json = extension.packageJSON as {
+    contributes: {
+      walkthroughs: Array<{
+        id: string;
+        steps: Array<{ id: string; media: { markdown: string } }>;
+      }>;
+    };
+  };
+  const walkthrough = json.contributes.walkthroughs.find(
+    (w) => w.id === "smarter.gettingStarted",
+  );
+  assert.ok(walkthrough);
+  assert.equal(walkthrough.steps.length, 6);
+  for (const step of walkthrough.steps) {
+    const page = vscode.Uri.joinPath(
+      extension.extensionUri,
+      step.media.markdown,
+    );
+    const bytes = await vscode.workspace.fs.readFile(page);
+    assert.match(new TextDecoder().decode(bytes), /^# /, step.id);
+  }
+  await vscode.commands.executeCommand("smarter.getStarted");
 });
 
 test("ignores YAML that isn't a manifest", async () => {
