@@ -94,6 +94,19 @@ The **Smarter** view in the activity bar lists the platform's resources by kind,
 
 A chat sends each message to the platform's `prompt` api, which keeps the conversation under VS Code's anonymous machine id, and costs an LLM request on the platform's provider account, as a chat in the web console does.
 
+### AI assistants
+
+The extension gives AI assistants in VS Code, such as GitHub Copilot in agent mode, tools to write correct manifests. In a chat, an assistant can use them by itself, or you can name one with `#`:
+
+| Tool                | What the assistant gets                                                                                                 |
+| ------------------- | ----------------------------------------------------------------------------------------------------------------------- |
+| `#smarterValidate`  | The problems of a manifest, with their lines, from its kind's schema and, if asked, from the platform's own validation. |
+| `#smarterKind`      | The kinds, or a kind's description, documentation and example manifest, and its JSON Schema if asked.                   |
+| `#smarterResources` | The names of a kind's resources on your platform, e.g. the Secrets and connections that a manifest refers to.           |
+| `#smarterDescribe`  | The manifest of a resource on your platform, with its secret values masked.                                             |
+
+The tools only read: applying, deploying and deleting stay with you. A tool that reads from your platform asks you first, and what it reads is sent to the assistant's model.
+
 ### API keys
 
 API keys are kept in VS Code's secret storage (your operating system's keychain), one per platform. If you use the [smarter cli](https://github.com/smarter-sh/smarter-cli), you don't need to enter one: the extension uses the key that `smarter configure` saved in `~/.smarter/config.yaml` for the platform's environment (`local` for `http://localhost:9357`, `prod` otherwise, or `alpha`, `beta` and `next` for urls that start with them).

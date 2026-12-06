@@ -22,7 +22,11 @@
     "json schema"
   ],
   "activationEvents": [
-    "onLanguage:yaml"
+    "onLanguage:yaml",
+    "onLanguageModelTool:smarter_validateManifest",
+    "onLanguageModelTool:smarter_getKind",
+    "onLanguageModelTool:smarter_listResources",
+    "onLanguageModelTool:smarter_describeResource"
   ],
   "main": "./dist/extension.js",
   "contributes": {
@@ -467,6 +471,123 @@
               "onView:smarter.resources"
             ]
           }
+        ]
+      }
+    ],
+    "languageModelTools": [
+      {
+        "name": "smarter_validateManifest",
+        "toolReferenceName": "smarterValidate",
+        "displayName": "Validate Smarter Manifest",
+        "icon": "$(check)",
+        "userDescription": "Validate a Smarter manifest against its kind's schema, and optionally on your Smarter platform.",
+        "modelDescription": "Validate a Smarter manifest: a YAML file whose apiVersion is smarter.sh/v1, declaring a resource of a kind such as LLMClient, ApiPlugin, Secret or Guardrail. Returns each problem with its line and column: syntax errors, wrong types, missing required keys, values outside their allowed set, unknown or misspelled keys. Use it after writing or changing a manifest, and fix every error it reports. Give either the manifest's YAML text or its file path; with neither, the active editor's file is validated. Set onPlatform to also run the Smarter platform's own validation, which apply runs, and which finds what a JSON Schema can't; it needs the user's API key. Validation never changes anything.",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "manifest": {
+              "type": "string",
+              "description": "The manifest's YAML text. One file may hold several manifests separated by ---."
+            },
+            "file": {
+              "type": "string",
+              "description": "The manifest's file: a path relative to the workspace, an absolute path, or a uri."
+            },
+            "onPlatform": {
+              "type": "boolean",
+              "description": "Also validate on the Smarter platform, as apply would. Default false."
+            }
+          }
+        },
+        "canBeReferencedInPrompt": true,
+        "tags": [
+          "smarter",
+          "yaml",
+          "manifest"
+        ]
+      },
+      {
+        "name": "smarter_getKind",
+        "toolReferenceName": "smarterKind",
+        "displayName": "Get Smarter Kind",
+        "icon": "$(symbol-class)",
+        "userDescription": "List the kinds of Smarter manifests, or read one kind's description, example and schema.",
+        "modelDescription": "Look up the kinds of Smarter manifests (apiVersion: smarter.sh/v1). Without a kind, returns every kind with a one-line description. With a kind, returns its description, its documentation url and a complete example manifest, the best starting point for writing one; set includeSchema to also get its full JSON Schema, which can be long (up to 50 KB). The schemas come from the user's Smarter platform when it can be reached, else from the extension.",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "type": "string",
+              "description": "A kind, e.g. LLMClient, ApiPlugin, SqlConnection, Secret. Omit to list the kinds."
+            },
+            "includeSchema": {
+              "type": "boolean",
+              "description": "Also return the kind's JSON Schema. Default false."
+            }
+          }
+        },
+        "canBeReferencedInPrompt": true,
+        "tags": [
+          "smarter",
+          "yaml",
+          "manifest"
+        ]
+      },
+      {
+        "name": "smarter_listResources",
+        "toolReferenceName": "smarterResources",
+        "displayName": "List Smarter Resources",
+        "icon": "$(list-tree)",
+        "userDescription": "List the resources of a kind on your Smarter platform.",
+        "modelDescription": "List the resources of one kind on the user's Smarter platform, with each one's name, description and whether it is deployed. Use it to find the exact name of a resource that a manifest refers to, e.g. the Secret in a connection's credentials, the ApiConnection of an ApiPlugin, or an LLMClient's plugins and guardrails. It needs the user's API key, and only reads.",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "type": "string",
+              "description": "The kind, e.g. Secret, ApiConnection, LLMClient."
+            }
+          },
+          "required": [
+            "kind"
+          ]
+        },
+        "canBeReferencedInPrompt": true,
+        "tags": [
+          "smarter",
+          "yaml",
+          "manifest"
+        ]
+      },
+      {
+        "name": "smarter_describeResource",
+        "toolReferenceName": "smarterDescribe",
+        "displayName": "Describe Smarter Resource",
+        "icon": "$(file-code)",
+        "userDescription": "Read the manifest of a resource on your Smarter platform.",
+        "modelDescription": "Read the manifest of one resource on the user's Smarter platform, as YAML: the resource as it is now, to compare with a local manifest, or to start a manifest from. Secret values are masked. It needs the user's API key, and only reads.",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "type": "string",
+              "description": "The kind, e.g. LLMClient."
+            },
+            "name": {
+              "type": "string",
+              "description": "The resource's name, its metadata.name."
+            }
+          },
+          "required": [
+            "kind",
+            "name"
+          ]
+        },
+        "canBeReferencedInPrompt": true,
+        "tags": [
+          "smarter",
+          "yaml",
+          "manifest"
         ]
       }
     ]

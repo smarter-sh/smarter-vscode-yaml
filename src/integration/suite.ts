@@ -326,6 +326,35 @@ test("contributes a walkthrough, with a page for each step", async () => {
   await vscode.commands.executeCommand("smarter.getStarted");
 });
 
+test("offers tools to AI assistants", async () => {
+  const names = vscode.lm.tools.map((tool) => tool.name);
+  for (const name of [
+    "smarter_validateManifest",
+    "smarter_getKind",
+    "smarter_listResources",
+    "smarter_describeResource",
+  ])
+    assert.ok(names.includes(name), `${name} in ${names.join(", ")}`);
+  const text = async (name: string, input: object) => {
+    const output = await vscode.lm.invokeTool(name, {
+      input,
+      toolInvocationToken: undefined,
+    });
+    return output.content
+      .map((part) =>
+        part instanceof vscode.LanguageModelTextPart ? part.value : "",
+      )
+      .join("");
+  };
+  const report = await text("smarter_validateManifest", { manifest: MANIFEST });
+  assert.match(report, /line 5, column 3: warning: Unknown key 'descripton'/);
+  assert.match(report, /line 9, column \d+: error: .*\[schema-enum\]/);
+  const kind = await text("smarter_getKind", { kind: "secret" });
+  assert.match(kind, /^# Secret/);
+  assert.match(kind, /kind: Secret/);
+  assert.match(await text("smarter_getKind", {}), /- LLMClient/);
+});
+
 test("ignores YAML that isn't a manifest", async () => {
   const other = await vscode.workspace.openTextDocument({
     language: "yaml",

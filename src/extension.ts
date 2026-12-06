@@ -24,6 +24,7 @@ import {
   SELECTOR,
 } from "./providers";
 import { settings } from "./settings";
+import { registerTools } from "./tools";
 
 export function activate(context: vscode.ExtensionContext): void {
   const version =
@@ -110,6 +111,7 @@ export function activate(context: vscode.ExtensionContext): void {
     }),
 
     ...registerPlatformCommands({ platform, documents }),
+    ...registerTools({ platform, schemas }),
 
     vscode.workspace.onDidOpenTextDocument((document) => {
       diagnostics.schedule(document);
