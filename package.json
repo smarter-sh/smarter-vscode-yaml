@@ -291,6 +291,11 @@
           "default": "warning",
           "markdownDescription": "How to report a key that the kind's schema doesn't declare, which is usually a misspelling. The platform ignores most unknown keys, so the manifest still applies, without the setting you meant."
         },
+        "smarterYaml.checkReferences": {
+          "type": "boolean",
+          "default": true,
+          "markdownDescription": "Warn about a name that refers to another resource, e.g. an ApiPlugin's `spec.connection` or an LLMClient's `spec.guardrails`, when no manifest in the workspace defines it and the platform doesn't have it. The platform's names are read with your API key, and nothing is reported without one."
+        },
         "smarterYaml.codeLens": {
           "type": "boolean",
           "default": true,

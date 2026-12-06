@@ -154,6 +154,64 @@ test("contributes the Smarter Resources view", async () => {
   await vscode.commands.executeCommand("smarter.resources.refresh");
 });
 
+test("links a reference to the manifest that defines it", async () => {
+  // a platform that can't be reached, so that no test reads a real one.
+  const config = vscode.workspace.getConfiguration("smarterYaml");
+  await config.update("rootUrl", "http://127.0.0.1:9", true);
+  try {
+    const guardrail = await vscode.workspace.openTextDocument({
+      language: "yaml",
+      content:
+        "apiVersion: smarter.sh/v1\nkind: Guardrail\nmetadata:\n  name: pii_check\n",
+    });
+    const client = await vscode.workspace.openTextDocument({
+      language: "yaml",
+      content:
+        "apiVersion: smarter.sh/v1\nkind: LLMClient\nmetadata:\n  name: support\nspec:\n  guardrails:\n    - pii_check\n",
+    });
+    const at = client.positionAt(client.getText().lastIndexOf("pii_check") + 2);
+    // the documents are indexed shortly after they open.
+    const locations = await (async () => {
+      for (let i = 0; i < 50; i++) {
+        const found = await vscode.commands.executeCommand<
+          Array<vscode.Location | vscode.LocationLink>
+        >("vscode.executeDefinitionProvider", client.uri, at);
+        if (found.length) return found;
+        await new Promise((resolve) => setTimeout(resolve, 100));
+      }
+      return [];
+    })();
+    assert.equal(locations.length, 1);
+    const location = locations[0];
+    const uri = "uri" in location ? location.uri : location.targetUri;
+    const range = "range" in location ? location.range : location.targetRange;
+    assert.equal(uri.toString(), guardrail.uri.toString());
+    assert.equal(guardrail.getText(range), "pii_check");
+
+    const references = await vscode.commands.executeCommand<vscode.Location[]>(
+      "vscode.executeReferenceProvider",
+      guardrail.uri,
+      range.start,
+    );
+    assert.deepEqual(
+      references.map((r) => r.uri.toString()).sort(),
+      [client.uri.toString(), guardrail.uri.toString()].sort(),
+    );
+
+    const edit = await vscode.commands.executeCommand<vscode.WorkspaceEdit>(
+      "vscode.executeDocumentRenameProvider",
+      guardrail.uri,
+      range.start,
+      "pii_guard",
+    );
+    assert.ok(await vscode.workspace.applyEdit(edit));
+    assert.match(guardrail.getText(), /name: pii_guard$/m);
+    assert.match(client.getText(), /- pii_guard$/m);
+  } finally {
+    await config.update("rootUrl", undefined, true);
+  }
+});
+
 test("ignores YAML that isn't a manifest", async () => {
   const other = await vscode.workspace.openTextDocument({
     language: "yaml",

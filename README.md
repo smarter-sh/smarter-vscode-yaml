@@ -36,6 +36,16 @@ Each manifest is validated against its kind's JSON Schema, which the platform ge
 
 YAML is read the way the platform reads it (YAML 1.1, as PyYAML does), so `postalCode: 02139` is a string here too, and a date such as `2026-12-31` is accepted where Pydantic accepts it. A file can hold several manifests, separated by `---`.
 
+### Links between manifests
+
+Manifests refer to each other by name: an ApiPlugin's `spec.connection` names an ApiConnection, an LLMClient's `spec.guardrails` and `spec.plugins` name Guardrails and plugins, and many kinds name the Secret that holds a credential. On such a name, or on a manifest's `metadata.name`:
+
+- **Go to Definition** (`F12`) opens the manifest in your workspace that defines it, or, if none does, the platform's manifest of the resource, read-only.
+- **Find All References** (`Shift+F12`) lists every manifest in the workspace that names it.
+- **Rename Symbol** (`F2`) renames the resource and every reference to it in the workspace. On the platform, applying the renamed manifest creates a new resource: delete the old one yourself.
+
+A name that no manifest in the workspace defines, and that the platform doesn't have, is a warning: `No Secret named 'openai_key' in the workspace or on ubc.smarter.sh.` The platform's names are read with your API key. Without one, the extension can't tell, and says nothing.
+
 ### Quick fixes
 
 Press `Ctrl+.` (`Cmd+.` on macOS) on a problem to fix it: rename a misspelled key or kind, pick one of a value's allowed choices, or add a missing required key.
@@ -84,6 +94,7 @@ API keys are kept in VS Code's secret storage (your operating system's keychain)
 | `smarterYaml.schemaSource`       | `platform`               | `platform` reads each kind's schema from the platform, so it matches the version you apply to, and falls back to the bundled schemas. `bundled` works offline. |
 | `smarterYaml.validateOnSave`     | `false`                  | Also validate on the platform when you save a manifest. Needs an API key.                                                                                      |
 | `smarterYaml.compareBeforeApply` | `true`                   | Before Apply, read the resource from the platform and list the fields that applying changes.                                                                   |
+| `smarterYaml.checkReferences`    | `true`                   | Warn about a name that refers to a resource that neither the workspace nor the platform has. Needs an API key.                                                 |
 | `smarterYaml.unknownKeys`        | `warning`                | How to report a key that the schema doesn't declare: `warning`, `information` or `off`.                                                                        |
 | `smarterYaml.codeLens`           | `true`                   | Show the Validate, Apply, Compare and docs links above each manifest.                                                                                          |
 | `smarterYaml.requestTimeout`     | `10000`                  | Timeout of a request to the platform, in milliseconds.                                                                                                         |

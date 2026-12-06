@@ -11,6 +11,7 @@ import { ManifestDiagnostics } from "./diagnostics";
 import { log } from "./log";
 import { Platform } from "./platform";
 import { PlatformDocuments, SCHEME } from "./platformDocuments";
+import { ManifestReferences } from "./references";
 import { ResourcesView } from "./resourcesView";
 import {
   CompletionProvider,
@@ -40,6 +41,7 @@ export function activate(context: vscode.ExtensionContext): void {
   const codeLenses = new ManifestCodeLensProvider(() => platform.host);
   const documents = new PlatformDocuments();
   const resources = new ResourcesView(platform);
+  const references = new ManifestReferences(schemas, platform, documents);
 
   // the smarter.isManifest context key shows the manifest commands in menus.
   const updateActiveEditor = (editor = vscode.window.activeTextEditor) => {
@@ -59,6 +61,10 @@ export function activate(context: vscode.ExtensionContext): void {
     diagnostics,
     documents,
     resources,
+    references,
+    vscode.languages.registerDefinitionProvider(SELECTOR, references),
+    vscode.languages.registerReferenceProvider(SELECTOR, references),
+    vscode.languages.registerRenameProvider(SELECTOR, references),
     vscode.workspace.registerTextDocumentContentProvider(SCHEME, documents),
     vscode.languages.registerCompletionItemProvider(
       SELECTOR,
@@ -87,21 +93,26 @@ export function activate(context: vscode.ExtensionContext): void {
       refresh: () => {
         codeLenses.refresh();
         resources.refresh();
+        references.refreshPlatform();
       },
     }),
 
-    vscode.workspace.onDidOpenTextDocument((document) =>
-      diagnostics.schedule(document),
-    ),
+    vscode.workspace.onDidOpenTextDocument((document) => {
+      diagnostics.schedule(document);
+      if (ManifestDiagnostics.isManifest(document))
+        references.changed(document);
+    }),
     vscode.workspace.onDidChangeTextDocument((event) => {
       if (event.contentChanges.length === 0) return;
       diagnostics.changed(event.document);
+      references.changed(event.document);
       if (event.document === vscode.window.activeTextEditor?.document)
         updateActiveEditor();
     }),
-    vscode.workspace.onDidCloseTextDocument((document) =>
-      diagnostics.clear(document.uri),
-    ),
+    vscode.workspace.onDidCloseTextDocument((document) => {
+      diagnostics.clear(document.uri);
+      references.closed(document);
+    }),
     vscode.workspace.onDidSaveTextDocument(async (document) => {
       if (
         !settings.validateOnSave() ||
@@ -126,6 +137,7 @@ export function activate(context: vscode.ExtensionContext): void {
         schemas.clear();
         diagnostics.revalidateAll();
         codeLenses.refresh();
+        references.reset();
       }
     }),
     platform.onDidChange(() => {
@@ -133,12 +145,14 @@ export function activate(context: vscode.ExtensionContext): void {
       void platform.refreshAccount();
       codeLenses.refresh();
       resources.refresh();
+      references.refreshPlatform();
     }),
   );
 
   updateActiveEditor();
   diagnostics.revalidateAll();
   void platform.refreshAccount();
+  void references.scanWorkspace();
 }
 
 export function deactivate(): void {

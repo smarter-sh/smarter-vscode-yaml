@@ -40,3 +40,4 @@ See: [Michael Nygard's ADRs](https://cognitect.com/blog/2011/11/15/documenting-a
 - [ADR-019: Error Handling](019-error-handling.md)
 - [ADR-020: Compare a Manifest with the Platform Before Applying It](020-compare-before-apply.md)
 - [ADR-021: A View of the Platform's Resources](021-resources-view.md)
+- [ADR-022: References Between Manifests](022-references-between-manifests.md)

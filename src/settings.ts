@@ -29,6 +29,9 @@ export const settings = {
   compareBeforeApply(): boolean {
     return config().get<boolean>("compareBeforeApply") ?? true;
   },
+  checkReferences(): boolean {
+    return config().get<boolean>("checkReferences") ?? true;
+  },
   codeLens(): boolean {
     return config().get<boolean>("codeLens") ?? true;
   },
