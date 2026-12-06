@@ -59,6 +59,7 @@ Press `Ctrl+.` (`Cmd+.` on macOS) on a problem to fix it: rename a misspelled ke
 - Completion of the keys that the mapping at the cursor may have, required keys first, laid out for their type: a nested mapping opens on the next line, and a key with a fixed set of values offers them as choices.
 - Completion of values: `kind`, `apiVersion`, enums and booleans.
 - Hover over a key for its type, whether it is required, its description and default. Hover over the kind for a link to its documentation.
+- Whole blocks from the kind's example manifest: completing a key also offers, e.g., `apiData (example)` or `prompt (example)`, the key with the example's block, each value a tab stop to fill in. After `- ` in a list of mappings, such as an ApiPlugin's parameters, it offers a new item from the example.
 - In an empty YAML file, type `smarter` to insert the example manifest of any kind.
 
 ### Work with your Smarter installation

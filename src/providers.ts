@@ -9,6 +9,7 @@ import {
   suggestions,
 } from "./core/completion";
 import { docsUrl } from "./core/docs";
+import { exampleSuggestions } from "./core/snippets";
 import {
   foldingSpans,
   outline,
@@ -73,15 +74,21 @@ export class CompletionProvider implements vscode.CompletionItemProvider {
         ? keysAtPath(manifest.doc, context.parentPath)
         : [];
     const wordRange = document.getWordRangeAtPosition(position, /[\w./-]+/);
+    const example = kind ? await this.schemas.example(kind) : undefined;
 
-    return suggestions(context, schema, existing, kinds).map((suggestion) => {
+    return [
+      ...suggestions(context, schema, existing, kinds),
+      ...(kind ? exampleSuggestions(example, kind, context, existing) : []),
+    ].map((suggestion) => {
       const item = new vscode.CompletionItem(
         suggestion.label,
         suggestion.kind === "property"
           ? vscode.CompletionItemKind.Property
           : suggestion.kind === "kind"
             ? vscode.CompletionItemKind.Class
-            : vscode.CompletionItemKind.EnumMember,
+            : suggestion.kind === "snippet"
+              ? vscode.CompletionItemKind.Snippet
+              : vscode.CompletionItemKind.EnumMember,
       );
       item.insertText = new vscode.SnippetString(suggestion.insertText);
       if (wordRange) item.range = wordRange;

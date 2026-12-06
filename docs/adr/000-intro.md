@@ -43,3 +43,4 @@ See: [Michael Nygard's ADRs](https://cognitect.com/blog/2011/11/15/documenting-a
 - [ADR-022: References Between Manifests](022-references-between-manifests.md)
 - [ADR-023: Outline and Folding of Manifests](023-outline-and-folding.md)
 - [ADR-024: Logs, Status, Chat and the Journal](024-logs-status-chat-journal.md)
+- [ADR-025: Snippets from the Example Manifests](025-example-snippets.md)

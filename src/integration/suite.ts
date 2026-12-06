@@ -170,6 +170,48 @@ test("outlines and folds the manifest", async () => {
   );
 });
 
+test("inserts an example block, and a list item, indented as YAML", async () => {
+  const text =
+    "apiVersion: smarter.sh/v1\nkind: ApiPlugin\nmetadata:\n  name: weather\nspec:\n  apiData:\n    parameters:\n      - \n  \n";
+  const plugin = await vscode.workspace.openTextDocument({
+    language: "yaml",
+    content: text,
+  });
+  const editor = await vscode.window.showTextDocument(plugin);
+  const complete = async (position: vscode.Position, label: string) => {
+    const list = await vscode.commands.executeCommand<vscode.CompletionList>(
+      "vscode.executeCompletionItemProvider",
+      plugin.uri,
+      position,
+    );
+    const item = list.items.find(
+      (i) => (typeof i.label === "string" ? i.label : i.label.label) === label,
+    );
+    assert.ok(
+      item,
+      `${label} in ${list.items.map((i) => String(typeof i.label === "string" ? i.label : i.label.label)).join(", ")}`,
+    );
+    assert.ok(item.insertText instanceof vscode.SnippetString);
+    assert.ok(await editor.insertSnippet(item.insertText, position));
+  };
+  // a new parameter, after the dash.
+  await complete(new vscode.Position(7, 8), "parameters item (example)");
+  // the prompt block, in spec, on the line indented by two.
+  const blank = plugin.getText().split("\n").lastIndexOf("  ");
+  await complete(new vscode.Position(blank, 2), "prompt (example)");
+  const { parse } = await import("yaml");
+  const value = parse(plugin.getText()) as {
+    spec: {
+      apiData: { parameters: Array<Record<string, unknown>> };
+      prompt: Record<string, unknown>;
+    };
+  };
+  assert.equal(value.spec.apiData.parameters.length, 1);
+  assert.equal(typeof value.spec.apiData.parameters[0].name, "string");
+  assert.equal(typeof value.spec.apiData.parameters[0].type, "string");
+  assert.equal(typeof value.spec.prompt.provider, "string");
+});
+
 test("offers a chat above an LLMClient", async () => {
   const client = await vscode.workspace.openTextDocument({
     language: "yaml",
