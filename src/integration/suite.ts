@@ -59,6 +59,10 @@ test("activates on a YAML file and registers its commands", async () => {
     "smarter.setApiKey",
     "smarter.resources.open",
     "smarter.resources.refresh",
+    "smarter.showLogs",
+    "smarter.showStatus",
+    "smarter.chat",
+    "smarter.showJournal",
   ]) {
     assert.ok(commands.includes(command), command);
   }
@@ -163,6 +167,24 @@ test("outlines and folds the manifest", async () => {
     ranges.some((r) => lines[r.start] === "metadata:"),
     JSON.stringify(ranges),
   );
+});
+
+test("offers a chat above an LLMClient", async () => {
+  const client = await vscode.workspace.openTextDocument({
+    language: "yaml",
+    content:
+      "apiVersion: smarter.sh/v1\nkind: LLMClient\nmetadata:\n  name: support\n",
+  });
+  const lenses = await vscode.commands.executeCommand<vscode.CodeLens[]>(
+    "vscode.executeCodeLensProvider",
+    client.uri,
+  );
+  assert.ok(lenses.some((lens) => lens.command?.command === "smarter.chat"));
+  const budget = await vscode.commands.executeCommand<vscode.CodeLens[]>(
+    "vscode.executeCodeLensProvider",
+    document.uri,
+  );
+  assert.ok(!budget.some((lens) => lens.command?.command === "smarter.chat"));
 });
 
 test("contributes the Smarter Resources view", async () => {

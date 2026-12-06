@@ -72,6 +72,10 @@ With an API key, the extension runs the Smarter cli api's commands for the manif
 | **Compare with Platform**             | Opens a diff of the resource as the platform has it and the manifest in the editor.                                                                                      |
 | **Deploy / Undeploy Resource**        | Deploys or undeploys the manifest's resource, for the kinds that deploy.                                                                                                 |
 | **Delete Resource**                   | Deletes the manifest's resource, after you confirm.                                                                                                                      |
+| **Show Resource Logs**                | Opens the logs of the manifest's resource, for the kinds that have them, e.g. an LLMHost.                                                                                |
+| **Chat with LLMClient...**            | Chats with an LLMClient: type each message in an input box, and read the conversation beside the editor.                                                                 |
+| **Show Platform Status**              | Opens the platform's version, infrastructure and compute.                                                                                                                |
+| **Show Journal...**                   | Lists your account's 50 newest api requests, and opens one with its request and response.                                                                                |
 | **Open Resource from Platform...**    | Picks a kind and a resource, and opens its manifest in a new editor.                                                                                                     |
 | **New Manifest...**                   | Opens a new manifest of any kind, from the platform's example.                                                                                                           |
 | **Open Documentation for This Kind**  | Opens the kind's page on [docs.smarter.sh](https://docs.smarter.sh).                                                                                                     |
@@ -80,11 +84,13 @@ With an API key, the extension runs the Smarter cli api's commands for the manif
 | **Show Account (whoami)**             | Shows the user and account of the API key.                                                                                                                               |
 | **Reload Schemas**                    | Reads the schemas again, e.g. after the platform is upgraded.                                                                                                            |
 
-Validate, Apply, Compare and the kind's docs are also links above each manifest, and the status bar shows which platform the extension talks to.
+Validate, Apply, Compare, the kind's docs and, for an LLMClient, Chat are also links above each manifest, and the status bar shows which platform the extension talks to.
 
 ### Smarter Resources
 
-The **Smarter** view in the activity bar lists the platform's resources by kind, read with your API key when you expand a kind. Click a resource to open its manifest in a new editor. Its context menu copies its name, deploys or undeploys it (for the kinds that deploy) and deletes it, after you confirm. A deployed resource shows a cloud icon. The view's toolbar refreshes it and switches platforms.
+The **Smarter** view in the activity bar lists the platform's resources by kind, read with your API key when you expand a kind. Click a resource to open its manifest in a new editor. Its context menu copies its name, shows its logs, chats with an LLMClient, deploys or undeploys it (for the kinds that deploy) and deletes it, after you confirm. A deployed resource shows a cloud icon. The view's toolbar refreshes it, switches platforms, and shows the platform's status and journal.
+
+A chat sends each message to the platform's `prompt` api, which keeps the conversation under VS Code's anonymous machine id, and costs an LLM request on the platform's provider account, as a chat in the web console does.
 
 ### API keys
 

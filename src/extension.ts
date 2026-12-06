@@ -10,6 +10,7 @@ import { registerCommands } from "./commands";
 import { ManifestDiagnostics } from "./diagnostics";
 import { log } from "./log";
 import { Platform } from "./platform";
+import { registerPlatformCommands } from "./platformCommands";
 import { PlatformDocuments, SCHEME } from "./platformDocuments";
 import { ManifestReferences } from "./references";
 import { ResourcesView } from "./resourcesView";
@@ -107,6 +108,8 @@ export function activate(context: vscode.ExtensionContext): void {
         references.refreshPlatform();
       },
     }),
+
+    ...registerPlatformCommands({ platform, documents }),
 
     vscode.workspace.onDidOpenTextDocument((document) => {
       diagnostics.schedule(document);

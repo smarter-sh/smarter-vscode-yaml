@@ -293,6 +293,15 @@ export class ManifestCodeLensProvider implements vscode.CodeLensProvider {
           arguments: [document.uri, manifest.span.start],
         }),
       );
+      if (manifest.kind === "LLMClient") {
+        lenses.push(
+          new vscode.CodeLens(range, {
+            title: "$(comment-discussion) Chat",
+            tooltip: `Chat with the LLMClient on ${host}`,
+            command: "smarter.chat",
+          }),
+        );
+      }
       if (manifest.kind) {
         lenses.push(
           new vscode.CodeLens(range, {

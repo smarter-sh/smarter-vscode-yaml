@@ -80,9 +80,8 @@ export class ResourcesView
     item.iconPath = new vscode.ThemeIcon(
       row.deployed ? "cloud" : "symbol-file",
     );
-    item.contextValue = node.deployable
-      ? "smarterResource.deployable"
-      : "smarterResource";
+    // e.g. "smarterResource kind:LLMClient deployable", for the context menu's when clauses.
+    item.contextValue = `smarterResource kind:${row.kind}${node.deployable ? " deployable" : ""}`;
     item.command = {
       command: "smarter.resources.open",
       title: "Open Manifest",

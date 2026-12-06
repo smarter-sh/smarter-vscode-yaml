@@ -77,7 +77,7 @@ async function documentFor(
   return vscode.window.activeTextEditor?.document;
 }
 
-async function targetFor(
+export async function targetFor(
   uri?: vscode.Uri,
   offset?: number,
 ): Promise<Target | undefined> {
@@ -120,7 +120,10 @@ async function targetFor(
   return { document, manifest, kind: manifest.kind, name };
 }
 
-function progress<T>(title: string, task: () => Promise<T>): Thenable<T> {
+export function progress<T>(
+  title: string,
+  task: () => Promise<T>,
+): Thenable<T> {
   return vscode.window.withProgress(
     { location: vscode.ProgressLocation.Notification, title },
     task,
@@ -131,7 +134,7 @@ function progress<T>(title: string, task: () => Promise<T>): Thenable<T> {
  * The resource that a command from the Smarter Resources view acts on: the argument of an item's
  * own command ({kind, name}), or the view item that a context menu passes.
  */
-function resourceRefOf(
+export function resourceRefOf(
   arg: unknown,
 ): { kind: string; name: string } | undefined {
   if (isResourceRef(arg)) return arg;

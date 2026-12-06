@@ -23,6 +23,10 @@ export type CliGet = Schemas["CliApiGet"];
 export type CliApplied = Schemas["CliApiApplied"];
 export type CliVersion = Schemas["CliApiVersion"];
 export type JournalError = Schemas["SAMJournalApiErrorBody"];
+export type CliStatus = Schemas["CliApiStatus"];
+export type CliPrompt = Schemas["CliApiPrompt"];
+export type JournalPage = Schemas["SAMJournalApiPage"];
+export type JournalEntry = Schemas["SAMJournalApiEntry"];
 
 /** An error of a cli api request: the platform's journaled error, or a network failure. */
 export class SmarterApiError extends Error {
@@ -87,11 +91,28 @@ export class SmarterApi {
     return `${this.rootUrl}/api/v1/cli/${path}${search}`;
   }
 
+  /** The url of a REST resource of the api, e.g. restUrl("journal/", {page: "1"}). */
+  restUrl(path: string, query?: Record<string, string>): string {
+    const search =
+      query && Object.keys(query).length
+        ? `?${new URLSearchParams(query)}`
+        : "";
+    return `${this.rootUrl}/api/v1/${path}${search}`;
+  }
+
   /**
    * POST to a cli url. A string body is a YAML manifest, which the platform reads with PyYAML, as it
    * does the smarter cli's; anything else is sent as JSON.
    */
-  private async post<T>(url: string, body?: unknown): Promise<T> {
+  private post<T>(url: string, body?: unknown): Promise<T> {
+    return this.request<T>("POST", url, body);
+  }
+
+  private async request<T>(
+    method: "GET" | "POST",
+    url: string,
+    body?: unknown,
+  ): Promise<T> {
     const headers: Record<string, string> = { Accept: "application/json" };
     if (body !== undefined)
       headers["Content-Type"] =
@@ -101,7 +122,7 @@ export class SmarterApi {
     let response: Response;
     try {
       response = await this.fetchImpl(url, {
-        method: "POST",
+        method,
         headers,
         body:
           body === undefined
@@ -204,6 +225,62 @@ export class SmarterApi {
   /** The api key's user and account. */
   async whoami(): Promise<CliWhoami> {
     return (await this.post<Ok<"whoami">>(this.cliUrl("whoami"))).data;
+  }
+
+  /**
+   * A resource's logs. The contract types the response as a message only, but kinds that have logs,
+   * e.g. an LLMHost, return them as data.logs: see {@link logText}.
+   */
+  async logs(kind: string, name: string): Promise<Ok<"logs">> {
+    return this.post<Ok<"logs">>(this.cliUrl("logs", kind, { name }));
+  }
+
+  /** The platform's infrastructure and compute. */
+  async status(): Promise<CliStatus> {
+    return (await this.post<Ok<"status">>(this.cliUrl("status"))).data;
+  }
+
+  /**
+   * Send a message to an LLMClient, and return its request and chat completion. The platform keeps
+   * the chat session under the uid, so the next prompt continues it unless `newSession` is set.
+   */
+  async prompt(
+    llmclient: string,
+    prompt: string,
+    options: { uid: string; newSession?: boolean; sessionKey?: string },
+  ): Promise<CliPrompt> {
+    const query: Record<string, string> = { uid: options.uid };
+    if (options.newSession) query.new_session = "true";
+    const url = `${this.rootUrl}/api/v1/cli/prompt/${encodeURIComponent(llmclient)}/?${new URLSearchParams(query)}`;
+    // null is the platform's default for both: the session's own messages, and the uid's session.
+    const body: Schemas["CliApiPromptBody"] = {
+      prompt,
+      messages: null,
+      session_key: options.sessionKey ?? null,
+    };
+    return (await this.post<Ok<"prompt">>(url, body)).data;
+  }
+
+  /** A page of the journal of the api key's account: its api requests, newest first. */
+  async journal(
+    options: { page?: number; pageSize?: number; search?: string } = {},
+  ): Promise<JournalPage> {
+    const query: Record<string, string> = {};
+    if (options.page) query.page = String(options.page);
+    if (options.pageSize) query.page_size = String(options.pageSize);
+    if (options.search) query.search = options.search;
+    return this.request<Ok<"journal_list">>(
+      "GET",
+      this.restUrl("journal/", query),
+    );
+  }
+
+  /** A journal entry, with its request and response. */
+  async journalEntry(key: string): Promise<JournalEntry> {
+    return this.request<Ok<"journal_retrieve">>(
+      "GET",
+      this.restUrl(`journal/${encodeURIComponent(key)}/`),
+    );
   }
 
   /** The platform's version. */

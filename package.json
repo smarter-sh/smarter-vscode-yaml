@@ -121,6 +121,30 @@
         "command": "smarter.resources.copyName",
         "title": "Copy Name",
         "category": "Smarter"
+      },
+      {
+        "command": "smarter.showLogs",
+        "title": "Show Resource Logs",
+        "category": "Smarter",
+        "icon": "$(output)"
+      },
+      {
+        "command": "smarter.chat",
+        "title": "Chat with LLMClient...",
+        "category": "Smarter",
+        "icon": "$(comment-discussion)"
+      },
+      {
+        "command": "smarter.showStatus",
+        "title": "Show Platform Status",
+        "category": "Smarter",
+        "icon": "$(pulse)"
+      },
+      {
+        "command": "smarter.showJournal",
+        "title": "Show Journal...",
+        "category": "Smarter",
+        "icon": "$(history)"
       }
     ],
     "menus": {
@@ -160,6 +184,10 @@
         {
           "command": "smarter.resources.copyName",
           "when": "false"
+        },
+        {
+          "command": "smarter.showLogs",
+          "when": "smarter.isManifest"
         }
       ],
       "editor/title": [
@@ -194,6 +222,11 @@
           "command": "smarter.undeploy",
           "when": "smarter.isManifest",
           "group": "smarter@5"
+        },
+        {
+          "command": "smarter.showLogs",
+          "when": "smarter.isManifest",
+          "group": "smarter@6"
         }
       ],
       "explorer/context": [
@@ -213,6 +246,16 @@
           "command": "smarter.selectPlatform",
           "when": "view == smarter.resources",
           "group": "navigation@2"
+        },
+        {
+          "command": "smarter.showStatus",
+          "when": "view == smarter.resources",
+          "group": "1_platform@1"
+        },
+        {
+          "command": "smarter.showJournal",
+          "when": "view == smarter.resources",
+          "group": "1_platform@2"
         }
       ],
       "view/item/context": [
@@ -232,13 +275,23 @@
           "group": "1_open@2"
         },
         {
+          "command": "smarter.showLogs",
+          "when": "view == smarter.resources && viewItem =~ /^smarterResource/",
+          "group": "1_open@3"
+        },
+        {
+          "command": "smarter.chat",
+          "when": "view == smarter.resources && viewItem =~ /\\bkind:LLMClient\\b/",
+          "group": "1_open@4"
+        },
+        {
           "command": "smarter.deploy",
-          "when": "view == smarter.resources && viewItem == smarterResource.deployable",
+          "when": "view == smarter.resources && viewItem =~ /\\bdeployable\\b/",
           "group": "2_platform@1"
         },
         {
           "command": "smarter.undeploy",
-          "when": "view == smarter.resources && viewItem == smarterResource.deployable",
+          "when": "view == smarter.resources && viewItem =~ /\\bdeployable\\b/",
           "group": "2_platform@2"
         },
         {
