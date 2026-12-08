@@ -399,7 +399,7 @@ export interface paths {
         put?: never;
         /**
          * A resource's logs
-         * @description A resource's logs.
+         * @description A resource's logs, as text in data.logs, e.g. an LLMHost's or a Vectorstore's. A kind that keeps no logs, e.g. a Guardrail, answers with empty logs, and a kind whose logs are not implemented answers 501.
          */
         post: operations["logs"];
         delete?: never;
@@ -2866,6 +2866,31 @@ export interface components {
         /** @description The response of json-schema. */
         CliApiJsonSchemaResponse: components["schemas"]["SAMJournalApiEnvelope"] & {
             data: components["schemas"]["JsonSchema"];
+            /** @description A human-readable summary of the result. */
+            message?: string;
+        };
+        /**
+         * CliApiLogs
+         * @description The ``data`` of a ``logs`` response: a resource's logs.
+         *
+         *     A kind that keeps logs, e.g. an LLMHost or a Vectorstore, returns them in ``logs``. A kind that
+         *     keeps none, e.g. a Guardrail, returns an empty string. A kind whose logs are not implemented
+         *     answers 501. Brokers build it with
+         *     :meth:`smarter.lib.manifest.broker.AbstractBroker.json_response_logs`.
+         */
+        CliApiLogs: {
+            /**
+             * Logs
+             * @description The resource's logs, as text. Empty if it has none yet.
+             * @default
+             */
+            logs: string;
+        } & {
+            [key: string]: unknown;
+        };
+        /** @description The response of logs. */
+        CliApiLogsResponse: components["schemas"]["SAMJournalApiEnvelope"] & {
+            data: components["schemas"]["CliApiLogs"];
             /** @description A human-readable summary of the result. */
             message?: string;
         };
@@ -8860,7 +8885,7 @@ export interface components {
          * @description Smarter API Api Connection Manifest ApiConnection.spec.
          */
         SAMApiConnectionSpec: {
-            /** @description ApiConnection.spec.selector[obj]: the selector logic to use for the ApiConnection */
+            /** @description ApiConnection.spec.connection[obj]: the connection settings of the ApiConnection */
             connection: components["schemas"]["ApiConnection"];
         };
         /**
@@ -8893,11 +8918,11 @@ export interface components {
          * @description Smarter API Manifest ApiConnection.spec.
          */
         SAMApiPluginSpec: {
-            /** @description ApiPlugin.spec.selector[obj]: the ApiData to use for the ApiPlugin */
+            /** @description ApiPlugin.spec.apiData[obj]: the ApiData to use for the ApiPlugin */
             apiData: components["schemas"]["ApiData"];
             /**
              * Connection
-             * @description ApiPlugin.spec.selector[obj]: the name of an existing ApiConnection to use for the ApiPlugin
+             * @description ApiPlugin.spec.connection[str]: the name of an existing ApiConnection to use for the ApiPlugin
              */
             connection: string;
             /** @description Plugin.spec.prompt[obj]: the LLM prompt engineering to apply to the Plugin */
@@ -10056,7 +10081,7 @@ export interface components {
             mcpClients: string[] | null;
             /**
              * Plugins
-             * @description LLMClient.spec.searchTerms[list]. Optional. The Plugins to add to the LLMClient. Plugins are a proprietary extensibility model for tool calling and are not the same as OpenAI plugins. See https://docs.smarter.sh/smarter-resources/smarter-llmtool.html for more information.
+             * @description LLMClient.spec.plugins[list]. Optional. The names of existing plugins (Plugin, ApiPlugin, SqlPlugin, WebsearchPlugin, ImageSearchPlugin, SkillPlugin) whose tools the LLMClient offers the LLM. Example: ['image_search']. Each must be a plugin that you own, or that is shared with you. Plugins are a proprietary extensibility model for tool calling and are not the same as OpenAI plugins. See https://docs.smarter.sh/smarter-resources/smarter-llmtool.html for more information.
              * @default null
              */
             plugins: string[] | null;
@@ -12217,7 +12242,7 @@ export interface components {
          * @description Smarter API Api Connection Manifest ApiConnection.spec.
          */
         SAMProviderSpec: {
-            /** @description Provider.spec.selector[obj]: the spec for the Provider */
+            /** @description Provider.spec.provider[obj]: the spec for the Provider */
             provider: components["schemas"]["SAMProviderSpecProvider"];
         };
         /**
@@ -12896,7 +12921,7 @@ export interface components {
          * @description Smarter API Sql Connection Manifest Connection.spec.
          */
         SAMSqlConnectionSpec: {
-            /** @description SqlConnection.spec.selector[obj]: the selector logic to use for the SqlConnection */
+            /** @description SqlConnection.spec.connection[obj]: the connection settings of the SqlConnection */
             connection: components["schemas"]["Connection"];
         };
         /**
@@ -12931,14 +12956,14 @@ export interface components {
         SAMSqlPluginSpec: {
             /**
              * Connection
-             * @description SqlPlugin.spec.selector[obj]: the name of an existing SqlConnector to use for the SqlPlugin
+             * @description SqlPlugin.spec.connection[str]: the name of an existing SqlConnection to use for the SqlPlugin
              */
             connection: string;
             /** @description Plugin.spec.prompt[obj]: the LLM prompt engineering to apply to the Plugin */
             prompt: components["schemas"]["SAMPluginCommonSpecPrompt"];
             /** @description Plugin.spec.selector[obj]: the selector logic to use for the Plugin */
             selector: components["schemas"]["SAMPluginCommonSpecSelector"];
-            /** @description SqlPlugin.spec.selector[obj]: the SqlData to use for the SqlPlugin */
+            /** @description SqlPlugin.spec.sqlData[obj]: the SqlData to use for the SqlPlugin */
             sqlData: components["schemas"]["SqlData"];
         };
         /**
@@ -15746,7 +15771,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["CliApiMessageResponse"];
+                    "application/json": components["schemas"]["CliApiLogsResponse"];
                 };
             };
             /** @description An error, e.g. 400 for an invalid manifest, 401 or 403 without a valid api key, 404 for a resource that does not exist. */
