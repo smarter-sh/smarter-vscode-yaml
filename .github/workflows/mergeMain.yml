@@ -4,6 +4,8 @@
 # - After a release, merge main into alpha and beta, so that the next pull
 #   request from alpha starts from the release commit (CHANGELOG.md and the
 #   version files) instead of conflicting with it
+#   (.github/actions/merge-branch: a plain merge, which fails on a conflict
+#   in the code, for a person to merge by hand)
 #---------------------------------------------------------
 name: Merge to main
 
@@ -75,6 +77,8 @@ jobs:
 
   # After the release, not before: the release commit is what alpha and beta
   # must have, or the next pull request from alpha conflicts with it.
+  # A merge that conflicts fails its step: only main changes the release files,
+  # so a conflict is in the code, and a person must resolve it.
   merge-main:
     needs: semantic-release
     if: needs.semantic-release.outputs.new_release_published == 'true'
