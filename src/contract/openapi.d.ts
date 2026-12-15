@@ -1199,7 +1199,7 @@ export interface paths {
         put?: never;
         /**
          * A chat session's request to the LLM provider
-         * @description The chat session's conversation, as the request body that Smarter sends to the LLM provider's v1/chat/completions api: the model, temperature, token limit and tools of its latest prompt (or the LLMClient's, before its first prompt), and its system, user, assistant and tool messages, without Smarter's own messages, fields, api url or key. It can be sent with curl, or to the Prompt Passthrough api. Only a user who may read the LLMClient receives it, never a deployed LLMClient's own host.
+         * @description The chat session's conversation, as the request body that Smarter sends to the LLM provider's v1/chat/completions api: the model, temperature, token limit and tools of its latest prompt (or the LLMClient's, before its first prompt), and its system, user, assistant and tool messages, without Smarter's own messages, fields, api url or key. It can be sent with curl, or through an OpenAI-compatible Proxy. Only a user who may read the LLMClient receives it, never a deployed LLMClient's own host.
          */
         post: operations["llmclient_provider_request"];
         delete?: never;
@@ -2307,6 +2307,11 @@ export interface components {
              * @default null
              */
             updatedAt: string | null;
+            /**
+             * Usesharedresources
+             * @description Account.use_shared_resources: whether it may use what other accounts share.
+             */
+            useSharedResources: boolean;
             /**
              * Version
              * @description MetaDataModel.version, e.g. 1.0.0.
@@ -3465,19 +3470,19 @@ export interface components {
             sshKnownHosts: string | null;
             /**
              * Sslca
-             * @description The Certificate Authority (CA) certificate for verifying the server.
+             * @description The Certificate Authority (CA) certificate that verifies the server: PEM content, beginning with -----BEGIN, never a file path. Without it, the server is verified against the system's CAs.
              * @default null
              */
             sslCa: string | null;
             /**
              * Sslcert
-             * @description The SSL certificate for the connection, if required.
+             * @description The client's SSL certificate, if the server requires one: PEM content, beginning with -----BEGIN, never a file path.
              * @default null
              */
             sslCert: string | null;
             /**
              * Sslkey
-             * @description The SSL key for the connection, if required.
+             * @description The client certificate's key: PEM content, beginning with -----BEGIN, never a file path.
              * @default null
              */
             sslKey: string | null;
@@ -4100,6 +4105,12 @@ export interface components {
              */
             mode: "enforce" | "monitor";
             /**
+             * Proxy
+             * @description The name of the Proxy whose relayed request, or its answer, triggered it.
+             * @default null
+             */
+            proxy: string | null;
+            /**
              * Rationale
              * @description Why it triggered, for a person.
              * @default null
@@ -4521,7 +4532,7 @@ export interface components {
         JsonValue: unknown;
         /**
          * LLMClientApiCustomDomain
-         * @description A custom domain of an LLMClient: a :class:`smarter.apps.llmclient.models.LLMClientCustomDomain`.
+         * @description A custom domain of an LLMClient: a :class:`smarter.apps.customdomain.models.CustomDomain`.
          */
         LLMClientApiCustomDomain: {
             /**
@@ -8478,6 +8489,12 @@ export interface components {
              */
             allowedPaths: string[];
             /**
+             * Customurl
+             * @description The Proxy's url on its custom domain, e.g. https://openai.llm.example.com/, which works as the url does. None if it has no verified custom domain.
+             * @default null
+             */
+            customUrl: string | null;
+            /**
              * Description
              * @description MetaDataModel.description.
              * @default null
@@ -8820,6 +8837,12 @@ export interface components {
              * @default America/New_York
              */
             timezone: string;
+            /**
+             * Usesharedresources
+             * @description Account.spec.configuration.useSharedResources[bool]. Optional. Whether this Account, and every one under it, may use what accounts outside its own subtree share. The Smarter account's resources, e.g. its Providers, are always shared. Omitted means yes.
+             * @default true
+             */
+            useSharedResources: boolean;
         };
         /**
          * SAMAccountStatus
@@ -9080,7 +9103,7 @@ export interface components {
              * @description Budget.spec.resources.kind: the resource's manifest kind, e.g. LLMClient.
              * @default null
              */
-            kind: ("Account" | "User" | "ApiConnection" | "SqlConnection" | "LLMClient" | "LLMHost" | "LLMHostCompute" | "MCPClient" | "Orchestrator" | "Provider" | "Proxy" | "Vectorsearch" | "ApiPlugin" | "SkillPlugin" | "SqlPlugin" | "StaticPlugin" | "WebsearchPlugin" | "ImageSearchPlugin") | null;
+            kind: ("Account" | "User" | "ApiConnection" | "SqlConnection" | "LLMClient" | "LLMHost" | "LLMHostCompute" | "MCPClient" | "Orchestrator" | "Provider" | "Proxy" | "Vectorsearch" | "ApiPlugin" | "SkillPlugin" | "SqlPlugin" | "StaticPlugin" | "WebsearchPlugin" | "ImageSearchPlugin" | "SmarterAuthToken") | null;
             /**
              * Name
              * @description Budget.spec.resources.name: the resource's name. For an Account, its account number; for a User, the username.
@@ -9411,7 +9434,7 @@ export interface components {
             verificationMessage: string | null;
             /**
              * Verificationstatus
-             * @description CustomDomain.status.verificationStatus: Not Verified, Verifying, Verified or Failed. The domain is Verified when its NS records are delegated to its hosted zone, and its TLS certificate is issued. Read only.
+             * @description CustomDomain.status.verificationStatus: Not Verified, Verifying, Verified or Failed. The domain is Verified when its NS records are delegated to its hosted zone, and its certificate issuer is ready. Read only.
              * @default Not Verified
              */
             verificationStatus: string;
@@ -9767,7 +9790,7 @@ export interface components {
              * @description SAMJournal.command.
              * @enum {string}
              */
-            command: "apply" | "prompt" | "chat_config" | "delete" | "deploy" | "describe" | "get" | "journal" | "logs" | "example_manifest" | "status" | "json_schema" | "version" | "undeploy" | "validate" | "whoami" | "resources" | "documents";
+            command: "apply" | "prompt" | "chat_config" | "delete" | "deploy" | "describe" | "get" | "journal" | "logs" | "example_manifest" | "status" | "json_schema" | "version" | "undeploy" | "validate" | "whoami" | "resources" | "documents" | "passthrough";
             /**
              * Createdat
              * @description SAMJournal.created_at.
@@ -9814,7 +9837,7 @@ export interface components {
              * @description SAMJournal.command.
              * @enum {string}
              */
-            command: "apply" | "prompt" | "chat_config" | "delete" | "deploy" | "describe" | "get" | "journal" | "logs" | "example_manifest" | "status" | "json_schema" | "version" | "undeploy" | "validate" | "whoami" | "resources" | "documents";
+            command: "apply" | "prompt" | "chat_config" | "delete" | "deploy" | "describe" | "get" | "journal" | "logs" | "example_manifest" | "status" | "json_schema" | "version" | "undeploy" | "validate" | "whoami" | "resources" | "documents" | "passthrough";
             /**
              * Createdat
              * @description SAMJournal.created_at.
@@ -12499,6 +12522,18 @@ export interface components {
              */
             baseUrl: string | null;
             /**
+             * Customdomain
+             * @description Proxy.spec.customDomain[str]: the name of a CustomDomain of the owner's account, e.g. llm_example_com, on which the Proxy is also served once the domain is verified, at https://<name>.<domain>/, e.g. https://openai.llm.example.com/, whose root is the provider's base URL. Several Proxies may share a domain. Leave it out to serve the Proxy only at /api/v1/proxy/<name>/.
+             * @default null
+             */
+            customDomain: string | null;
+            /**
+             * Guardrails
+             * @description Proxy.spec.guardrails[list]. Optional. The names of the Guardrails that screen the requests that the Proxy relays, and the provider's answers. Example: ['pii_redaction_input']. Each must be a Guardrail that you own, or that is shared with you, such as Smarter's built-in guardrails. Input guardrails run on the caller's latest message before it is sent to the provider: a block is refused, in the provider API's own error format, and never reaches the provider. Output guardrails run on the answer before it is returned, streamed or not: a streamed answer is then read whole before any of it is returned. Only the conversation APIs are screened: chat/completions, completions, responses, messages and Gemini's generateContent.
+             * @default null
+             */
+            guardrails: string[] | null;
+            /**
              * Headers
              * @description Proxy.spec.headers[dict]: other HTTP headers that are added to every request, e.g. anthropic-version. They replace the caller's headers of the same name.
              */
@@ -12511,6 +12546,12 @@ export interface components {
              * @default true
              */
             isActive: boolean;
+            /**
+             * Journalbodies
+             * @description Proxy.spec.journalBodies[bool]: whether the journal entry of each forwarded request keeps the request's and the response's bodies, i.e. the prompts and the completions, with their credentials redacted. Set it to false to keep only the method, path, status and token usage.
+             * @default true
+             */
+            journalBodies: boolean;
             /**
              * Provider
              * @description Proxy.spec.provider[str]: the name of the Provider whose API the Proxy forwards to, e.g. openai. It must belong to, or be shared with, the manifest's owner.
@@ -12590,7 +12631,7 @@ export interface components {
             upstreamUrl: string | null;
             /**
              * Url
-             * @description Proxy.status.url: The URL of the Proxy's passthrough endpoint, to use as the base URL of the provider's SDK. Read only.
+             * @description Proxy.status.url: The URL of the Proxy's passthrough endpoint, to use as the base URL of the provider's SDK: https://<name>.<domain>/ once spec.customDomain is verified, else /api/v1/proxy/<name>/ on the platform. Read only.
              * @default null
              */
             url: string | null;

@@ -39,6 +39,8 @@ describe("referenceFields", () => {
       "Prompt.spec.llmclient -> LLMClient",
       "Provider.spec.provider.api_key -> Secret",
       "Proxy.spec.apiKey -> Secret",
+      "Proxy.spec.customDomain -> CustomDomain",
+      "Proxy.spec.guardrails -> Guardrail",
       "Proxy.spec.provider -> Provider",
       "SqlPlugin.spec.connection -> SqlConnection",
       "User.spec.config.passwordSecret -> Secret",
