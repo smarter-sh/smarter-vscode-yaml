@@ -1448,6 +1448,46 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/mcpclients/{id}/pins/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * An MCPClient's pinned tool definitions
+         * @description The definitions of the MCPClient's tools, and of its server's instructions, that Smarter has read, newest first, each approved, pending or rejected, with the approved definition that a pending one would replace. The LLM is offered only approved definitions. Requires an api key. The response includes only what the user may read: their account's resources, and the platform's built-in ones.
+         */
+        get: operations["mcpclient_pins"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/mcpclients/{id}/pins/{pin_id}/{decision}/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Approve or reject a definition of an MCPClient's tool
+         * @description Approve a definition, so that the LLM is offered the tool, or the instructions, in it, or reject it. Only the MCPClient's owner may decide, and the decision is journaled, with the command approve or reject.
+         */
+        post: operations["mcpclient_pin_decision"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/mcpclients/{id}/refresh/": {
         parameters: {
             query?: never;
@@ -3645,7 +3685,7 @@ export interface components {
             enabled: boolean;
             /**
              * Error
-             * @description The last error from loading the extension or running its lifecycle hooks.
+             * @description The last error from installing the extension.
              * @default
              */
             error: string;
@@ -3844,7 +3884,7 @@ export interface components {
             enabled: boolean;
             /**
              * Error
-             * @description The last error from loading the extension or running its lifecycle hooks.
+             * @description The last error from installing the extension.
              * @default
              */
             error: string;
@@ -3966,11 +4006,11 @@ export interface components {
         GuardrailApiEvaluateRequest: {
             /**
              * Stage
-             * @description Whether the text is the user's message (input) or the LLM's reply (output).
+             * @description Whether the text is the user's message (input), the LLM's reply (output), a tool's result (tool), the description of an MCP server's tool (definition) or an argument of a tool call (arguments).
              * @default input
              * @enum {string}
              */
-            stage: "input" | "output";
+            stage: "input" | "output" | "tool" | "definition" | "arguments";
             /**
              * Text
              * @description The text.
@@ -4018,7 +4058,7 @@ export interface components {
              * Stage
              * @enum {string}
              */
-            stage: "input" | "output";
+            stage: "input" | "output" | "tool" | "definition" | "arguments";
             /**
              * Text
              * @description The text after the Guardrail's action, e.g. redacted.
@@ -4131,10 +4171,10 @@ export interface components {
             severity: number;
             /**
              * Stage
-             * @description Where it triggered: the user's message, or the LLM's reply.
+             * @description Where it triggered: the user's message, the LLM's reply, a tool's result, an MCP definition or a tool call's arguments.
              * @enum {string}
              */
-            stage: "input" | "output" | "both";
+            stage: "input" | "output" | "tool" | "both" | "all" | "definition" | "arguments";
             /**
              * Strategy
              * @enum {string}
@@ -4319,7 +4359,7 @@ export interface components {
              * @description What the Guardrail checks: the user's message, the LLM's reply, or both.
              * @enum {string}
              */
-            stage: "input" | "output" | "both";
+            stage: "input" | "output" | "tool" | "both" | "all" | "definition" | "arguments";
             /**
              * Strategy
              * @description How the Guardrail detects it.
@@ -5878,6 +5918,12 @@ export interface components {
              */
             authType: "none" | "api_key" | "oauth2" | "bearer_token";
             /**
+             * Authorizeurl
+             * @description For an oauth2 MCPClient, the console url that authorizes it: it redirects the browser to the MCP server's authorization server, and back to the MCPClient's manifest page.
+             * @default null
+             */
+            authorizeUrl: string | null;
+            /**
              * Cachettl
              * @description Seconds to cache the server's catalog.
              */
@@ -5893,6 +5939,11 @@ export interface components {
              * @default null
              */
             command: string | null;
+            /**
+             * Confirmdestructive
+             * @description Whether the user is also asked before each call of a tool that isn't marked read-only.
+             */
+            confirmDestructive: boolean;
             /**
              * Createdat
              * @description TimestampedModel.created_at.
@@ -5973,6 +6024,13 @@ export interface components {
              * @description MetaDataModel.name, in snake_case.
              */
             name: string;
+            /** @description An oauth2 MCPClient's OAuth settings, and its authorization server once it is authorized. */
+            oauth?: components["schemas"]["MCPClientApiOAuth"];
+            /**
+             * Pintools
+             * @description Whether the LLM is offered only approved definitions of the tools and instructions.
+             */
+            pinTools: boolean;
             /**
              * Priority
              * @description The order of an LLMClient's MCPClients. Lower runs first.
@@ -5989,6 +6047,12 @@ export interface components {
              * @description Whether the MCPClient is configured completely.
              */
             ready: boolean;
+            /**
+             * Requireconfirmation
+             * @description Glob patterns of the tools that run only after the user allows each call.
+             * @default null
+             */
+            requireConfirmation: string[] | null;
             /**
              * Rfc1034Compliantname
              * @description The name, as a DNS label.
@@ -6036,6 +6100,11 @@ export interface components {
              */
             transport: ("stdio" | "sse" | "http") | null;
             /**
+             * Trustnextcatalog
+             * @description Whether the definitions of the next catalog read from the server are approved on sight: true for a new MCPClient, and after its connection settings change.
+             */
+            trustNextCatalog: boolean;
+            /**
              * Updatedat
              * @description TimestampedModel.updated_at.
              * @default null
@@ -6049,6 +6118,188 @@ export interface components {
              * @default null
              */
             version: string | null;
+        };
+        /**
+         * MCPClientApiOAuth
+         * @description An MCPClient's ``oauth`` field: its manifest's settings, and its authorization server once it is authorized.
+         *
+         *     It is stored as this model dumps it, and never holds a token: see :mod:`smarter.apps.mcpclient.oauth`.
+         */
+        MCPClientApiOAuth: {
+            config?: components["schemas"]["MCPClientApiOAuthConfig"];
+            /** @default null */
+            server: components["schemas"]["MCPClientApiOAuthServer"] | null;
+        };
+        /**
+         * MCPClientApiOAuthConfig
+         * @description An oauth2 MCPClient's OAuth settings, from its manifest's ``spec.config.oauth``.
+         */
+        MCPClientApiOAuthConfig: {
+            /**
+             * Clientid
+             * @description The client id that the authorization server issued to Smarter, for a server without Dynamic Client Registration. By default, Smarter registers itself.
+             * @default null
+             */
+            clientId: string | null;
+            /**
+             * Clientsecret
+             * @description The name of the Smarter Secret that holds the client secret of client_id, if it has one.
+             * @default null
+             */
+            clientSecret: string | null;
+            /**
+             * Scope
+             * @description The scopes to request, separated by spaces. By default, those the MCP server asks for.
+             * @default null
+             */
+            scope: string | null;
+        };
+        /**
+         * MCPClientApiOAuthServer
+         * @description What Smarter learned when an MCPClient was authorized: its authorization server, and its client there.
+         */
+        MCPClientApiOAuthServer: {
+            /**
+             * Authorizationendpoint
+             * @description The authorization server's authorization endpoint.
+             */
+            authorizationEndpoint: string;
+            /**
+             * Clientid
+             * @description Smarter's client id at the authorization server.
+             */
+            clientId: string;
+            /**
+             * Clientsecret
+             * @description The name of the Smarter Secret that holds the client secret, if the client has one.
+             * @default null
+             */
+            clientSecret: string | null;
+            /**
+             * Issparametersupported
+             * @description Whether the authorization server sends iss in its redirect (RFC 9207), which is then required.
+             * @default false
+             */
+            issParameterSupported: boolean;
+            /**
+             * Issuer
+             * @description The authorization server's issuer.
+             */
+            issuer: string;
+            /**
+             * Resource
+             * @description The resource that the tokens are bound to (RFC 8707).
+             */
+            resource: string;
+            /**
+             * Scope
+             * @description The scopes that were requested.
+             * @default null
+             */
+            scope: string | null;
+            /**
+             * Tokenendpoint
+             * @description The authorization server's token endpoint.
+             */
+            tokenEndpoint: string;
+            /**
+             * Tokenendpointauthmethod
+             * @description How Smarter authenticates at the token endpoint: none, client_secret_post or client_secret_basic.
+             * @default none
+             */
+            tokenEndpointAuthMethod: string;
+        };
+        /**
+         * MCPClientApiPin
+         * @description One definition of an MCP server's tool, or of its instructions, and whether the LLM may be offered it.
+         */
+        MCPClientApiPin: {
+            /**
+             * Createdat
+             * @description When Smarter first read the definition.
+             * @default null
+             */
+            createdAt: string | null;
+            /**
+             * Decidedat
+             * @description When it was approved or rejected.
+             * @default null
+             */
+            decidedAt: string | null;
+            /**
+             * Decidedby
+             * @description The username of who approved or rejected it, or null if it was approved on first sight.
+             * @default null
+             */
+            decidedBy: string | null;
+            /**
+             * Definition
+             * @description What the server said, as the LLM would read it.
+             */
+            definition: {
+                [key: string]: components["schemas"]["JsonValue"];
+            };
+            /**
+             * Fingerprint
+             * @description The SHA-256 of the definition's canonical JSON.
+             */
+            fingerprint: string;
+            /**
+             * Id
+             * @description The pin's id, which approve and reject take.
+             */
+            id: number;
+            /**
+             * Kind
+             * @description What the definition is of: a tool, or the instructions.
+             * @enum {string}
+             */
+            kind: "tool" | "instructions";
+            /**
+             * Name
+             * @description The tool's name, as the server reports it. Empty for instructions.
+             */
+            name: string;
+            /**
+             * Previousdefinition
+             * @description The newest other approved definition of the same tool or instructions, to compare with.
+             * @default null
+             */
+            previousDefinition: {
+                [key: string]: components["schemas"]["JsonValue"];
+            } | null;
+            /**
+             * State
+             * @description approved, pending (awaits a decision) or rejected.
+             * @enum {string}
+             */
+            state: "approved" | "pending" | "rejected";
+        };
+        /**
+         * MCPClientApiPins
+         * @description An MCPClient's pinned definitions: the approved ones, and those that await a decision or were rejected.
+         */
+        MCPClientApiPins: {
+            /**
+             * Name
+             * @description The MCPClient's name.
+             */
+            name: string;
+            /**
+             * Pending
+             * @description How many of the MCPClient's definitions await a decision.
+             */
+            pending: number;
+            /**
+             * Pintools
+             * @description Whether the LLM is offered only approved definitions. If false, nothing is pinned.
+             */
+            pinTools: boolean;
+            /**
+             * Pins
+             * @description The pins, newest first.
+             */
+            pins: components["schemas"]["MCPClientApiPin"][];
         };
         /**
          * MCPClientApiStatus
@@ -6293,7 +6544,7 @@ export interface components {
          *     smarter.apps.orchestrator.models.OrchestrationStrategy.
          * @enum {string}
          */
-        OrchestrationStrategy: "sequential" | "parallel" | "supervisor" | "router" | "voting" | "debate";
+        OrchestrationStrategy: "sequential" | "parallel" | "supervisor" | "router" | "semantic_router" | "voting" | "debate";
         /**
          * OrchestratorApiOrchestrator
          * @description An Orchestrator, a multi-agent workflow over LLMClients: a :class:`smarter.apps.orchestrator.models.Orchestrator`.
@@ -6370,7 +6621,7 @@ export interface components {
              * @description Orchestrator.strategy: how its LLMClients collaborate.
              * @enum {string}
              */
-            strategy: "sequential" | "parallel" | "supervisor" | "router" | "voting" | "debate";
+            strategy: "sequential" | "parallel" | "supervisor" | "router" | "semantic_router" | "voting" | "debate";
             /**
              * Tags
              * @description MetaDataModel.tags, by name.
@@ -7581,6 +7832,11 @@ export interface components {
          * @description The prompt api's request body: the chat thread, with only the roles that LLMs accept.
          */
         PromptChatApiPromptRequest: {
+            /**
+             * @description The answer to the tool call that the session's last prompt paused for. A prompt with an answer continues that prompt, and its messages are ignored. A prompt without one declines every call that waits.
+             * @default null
+             */
+            confirmation: components["schemas"]["PromptChatApiToolDecision"] | null;
             /** Messages */
             messages: components["schemas"]["PromptChatApiMessage"][];
             /**
@@ -7639,6 +7895,11 @@ export interface components {
              * @default null
              */
             completion: components["schemas"]["PromptChatApiCompletion"] | null;
+            /**
+             * @description The tool call that the prompt paused for, until the user allows or denies it. The prompt's completion is then the LLM's request for tools, and the session's next prompt answers it.
+             * @default null
+             */
+            confirmation: components["schemas"]["PromptChatApiToolConfirmation"] | null;
             /**
              * Contract
              * @default 2
@@ -7999,6 +8260,59 @@ export interface components {
              * @constant
              */
             type: "function";
+        } & {
+            [key: string]: unknown;
+        };
+        /**
+         * PromptChatApiToolConfirmation
+         * @description A tool call that waits for the user to allow or deny it, before it runs.
+         *
+         *     An MCPClient's ``requireConfirmation`` and ``confirmDestructive`` say which of its tools wait.
+         *     The client answers with :class:`PromptChatApiToolDecision`, in the session's next prompt.
+         */
+        PromptChatApiToolConfirmation: {
+            /**
+             * @description The arguments that the LLM called it with.
+             * @default null
+             */
+            arguments: components["schemas"]["JsonValue"];
+            /**
+             * Server
+             * @description The name of the MCPClient whose tool the LLM called.
+             */
+            server: string;
+            /**
+             * Tool
+             * @description The tool's name, as the MCP server names it.
+             */
+            tool: string;
+            /**
+             * Toolcallid
+             * @description The id of the LLM's tool call.
+             */
+            toolCallId: string;
+        } & {
+            [key: string]: unknown;
+        };
+        /**
+         * PromptChatApiToolDecision
+         * @description The user's answer to the tool call that a prompt paused for, sent with the session's next prompt.
+         *
+         *     The call is :attr:`PromptChatApiPromptResult.confirmation`'s. Whoever can send the session's
+         *     next prompt may answer it.
+         */
+        PromptChatApiToolDecision: {
+            /**
+             * Decision
+             * @description allow runs the call. deny tells the LLM that the user declined it.
+             * @enum {string}
+             */
+            decision: "allow" | "deny";
+            /**
+             * Toolcallid
+             * @description The id of the tool call that waits: the confirmation's toolCallId.
+             */
+            toolCallId: string;
         } & {
             [key: string]: unknown;
         };
@@ -9562,7 +9876,7 @@ export interface components {
             category: "pii" | "secrets" | "prompt_injection" | "jailbreak" | "toxicity" | "self_harm" | "hallucination" | "off_topic" | "compliance" | "formatting" | "custom";
             /**
              * Detectors
-             * @description Guardrail.spec.config.detectors[list]: the detector strategy's detectors. Any of: ['credit_card', 'us_ssn', 'email', 'phone_number', 'ip_address', 'iban', 'aws_access_key', 'private_key', 'api_key', 'jwt', 'password_assignment'].
+             * @description Guardrail.spec.config.detectors[list]: the detector strategy's detectors. Any of: ['credit_card', 'us_ssn', 'email', 'phone_number', 'ip_address', 'iban', 'aws_access_key', 'private_key', 'api_key', 'jwt', 'password_assignment', 'nested_encoding'].
              */
             detectors?: string[] | null;
             /**
@@ -9613,6 +9927,12 @@ export interface components {
              */
             model: string | null;
             /**
+             * Normalize
+             * @description Guardrail.spec.config.normalize[bool]: whether the regex, keyword and detector strategies also match the text as it reads with invisible characters removed, look-alike letters folded, and HTML entities, percent-encoding and base64 decoded. Defaults to true.
+             * @default true
+             */
+            normalize: boolean;
+            /**
              * Pattern
              * @description Guardrail.spec.config.pattern[str]: the regex strategy's regular expression.
              * @default null
@@ -9649,10 +9969,10 @@ export interface components {
             severity: number;
             /**
              * Stage
-             * @description Guardrail.spec.config.stage[str]: when the guardrail runs. One of: ['input', 'output', 'both'].
+             * @description Guardrail.spec.config.stage[str]: when the guardrail runs. One of: ['input', 'output', 'tool', 'both', 'all', 'definition', 'arguments'].
              * @enum {string}
              */
-            stage: "input" | "output" | "both";
+            stage: "input" | "output" | "tool" | "both" | "all" | "definition" | "arguments";
             /**
              * Strategy
              * @description Guardrail.spec.config.strategy[str]: how the guardrail detects. One of: ['regex', 'keyword', 'detector', 'semantic', 'moderation', 'llm_judge'].
@@ -9790,7 +10110,7 @@ export interface components {
              * @description SAMJournal.command.
              * @enum {string}
              */
-            command: "apply" | "prompt" | "chat_config" | "delete" | "deploy" | "describe" | "get" | "journal" | "logs" | "example_manifest" | "status" | "json_schema" | "version" | "undeploy" | "validate" | "whoami" | "resources" | "documents" | "passthrough";
+            command: "apply" | "prompt" | "chat_config" | "delete" | "deploy" | "describe" | "get" | "journal" | "logs" | "example_manifest" | "status" | "json_schema" | "version" | "undeploy" | "validate" | "whoami" | "resources" | "documents" | "passthrough" | "approve" | "reject";
             /**
              * Createdat
              * @description SAMJournal.created_at.
@@ -9837,7 +10157,7 @@ export interface components {
              * @description SAMJournal.command.
              * @enum {string}
              */
-            command: "apply" | "prompt" | "chat_config" | "delete" | "deploy" | "describe" | "get" | "journal" | "logs" | "example_manifest" | "status" | "json_schema" | "version" | "undeploy" | "validate" | "whoami" | "resources" | "documents" | "passthrough";
+            command: "apply" | "prompt" | "chat_config" | "delete" | "deploy" | "describe" | "get" | "journal" | "logs" | "example_manifest" | "status" | "json_schema" | "version" | "undeploy" | "validate" | "whoami" | "resources" | "documents" | "passthrough" | "approve" | "reject";
             /**
              * Createdat
              * @description SAMJournal.created_at.
@@ -11549,6 +11869,35 @@ export interface components {
             version: string | null;
         };
         /**
+         * SAMMCPClientOAuthConfig
+         * @description Smarter API MCPClient Manifest MCPClient.spec.config.oauth: how Smarter authorizes an oauth2 MCPClient.
+         *
+         *     The console's Authorize action runs the MCP authorization specification's flow: OAuth 2.1 with PKCE, the
+         *     server's protected resource metadata (RFC 9728) and its authorization server's metadata (RFC 8414), and tokens
+         *     bound to the server (RFC 8707). Smarter registers itself as a client (RFC 7591) unless ``clientId`` is set. See
+         *     :mod:`smarter.apps.mcpclient.oauth`.
+         */
+        SAMMCPClientOAuthConfig: {
+            /**
+             * Clientid
+             * @description MCPClient.spec.config.oauth.clientId[str]: the client id that the authorization server issued to Smarter, for a server without Dynamic Client Registration. By default, Smarter registers itself.
+             * @default null
+             */
+            clientId: string | null;
+            /**
+             * Clientsecret
+             * @description MCPClient.spec.config.oauth.clientSecret[str]: the name of the Smarter Secret that holds clientId's client secret, if it has one.
+             * @default null
+             */
+            clientSecret: string | null;
+            /**
+             * Scope
+             * @description MCPClient.spec.config.oauth.scope[str]: the scopes to request, separated by spaces. By default, those that the MCP server asks for.
+             * @default null
+             */
+            scope: string | null;
+        };
+        /**
          * SAMMCPClientSpec
          * @description Smarter API MCPClient Manifest MCPClient.spec.
          */
@@ -11579,7 +11928,7 @@ export interface components {
             apiKeyHeader: string | null;
             /**
              * Authtype
-             * @description MCPClient.spec.config.authType[str]: how to authenticate with the MCP server. One of: ['none', 'api_key', 'bearer_token', 'oauth2']. oauth2 sends an OAuth access token, obtained elsewhere, as a bearer token.
+             * @description MCPClient.spec.config.authType[str]: how to authenticate with the MCP server. One of: ['none', 'api_key', 'bearer_token', 'oauth2']. oauth2 sends an OAuth access token as a bearer token: one that Smarter obtains and refreshes when the owner authorizes the MCPClient in the console, or one that the credentials Secret holds.
              * @default none
              * @enum {string}
              */
@@ -11590,6 +11939,12 @@ export interface components {
              * @default 3600
              */
             cacheTtl: number;
+            /**
+             * Confirmdestructive
+             * @description MCPClient.spec.config.confirmDestructive[bool]: also ask the user before each call of a tool that the server doesn't mark read-only (readOnlyHint), or marks destructive (destructiveHint). The hints come from the server, so they can only add tools to requireConfirmation, never remove one.
+             * @default true
+             */
+            confirmDestructive: boolean;
             /**
              * Credentials
              * @description MCPClient.spec.config.credentials[str]: the name of the Smarter Secret containing the credential. Required unless authType is none.
@@ -11621,11 +11976,27 @@ export interface components {
              */
             isActive: boolean;
             /**
+             * @description MCPClient.spec.config.oauth[object]: for authType oauth2, how Smarter authorizes the MCPClient when its owner chooses Authorize in the console. Optional: without it, Smarter registers itself and requests the scopes that the server asks for.
+             * @default null
+             */
+            oauth: components["schemas"]["SAMMCPClientOAuthConfig"] | null;
+            /**
+             * Pintools
+             * @description MCPClient.spec.config.pinTools[bool]: offer the LLM a tool, and the server's instructions, only in a definition that was approved. The first definitions that Smarter reads are approved on sight; a tool whose description, schema or hints change later, or a new tool, waits for the owner's approval.
+             * @default true
+             */
+            pinTools: boolean;
+            /**
              * Priority
              * @description MCPClient.spec.config.priority[int]: the order in which an LLMClient's MCPClients are offered to the LLM. Lower runs first.
              * @default 100
              */
             priority: number;
+            /**
+             * Requireconfirmation
+             * @description MCPClient.spec.config.requireConfirmation[list]: glob patterns of the tool names that run only after the user allows each call, e.g. create_* . Smarter pauses the prompt and asks; a denied call never runs.
+             */
+            requireConfirmation?: string[] | null;
             /**
              * Timeout
              * @description MCPClient.spec.config.timeout[int]: seconds to wait for the MCP server to connect and respond.
@@ -11769,7 +12140,7 @@ export interface components {
             accountNumber: string | null;
             /**
              * Config
-             * @description Per-membership overrides (e.g. temperature, system prompt fragment, tool allowlist).
+             * @description Per-membership overrides (e.g. temperature, system prompt fragment, tool allowlist). In the semantic_router strategy, it is also the LLMClient's route: utterances, a list of example prompts that it answers; threshold, the similarity to one of them that an objective must reach, from 0 to 1, 0.3 by default; and fallback, true for the one LLMClient that answers the objectives that match no route.
              */
             config?: {
                 [key: string]: unknown;
@@ -11869,7 +12240,7 @@ export interface components {
              */
             maxIterations: number;
             /**
-             * @description How the Orchestrator coordinates its LLMClients: sequential, parallel, supervisor, router, voting or debate. Supervisor needs a harness with role planner, router one with role router, and voting and debate at least two harnesses.
+             * @description How the Orchestrator coordinates its LLMClients: sequential, parallel, supervisor, router, semantic_router, voting or debate. Supervisor needs a harness with role planner, router one with role router, semantic_router example prompts in each harness's config, and voting and debate at least two harnesses.
              * @default sequential
              */
             strategy: components["schemas"]["OrchestrationStrategy"];
@@ -12885,6 +13256,15 @@ export interface components {
          * @description Smarter API SmarterAuthToken Manifest SmarterAuthToken.spec.config.
          */
         SAMSmarterAuthTokenSpecConfig: {
+            /**
+             * Allowednetworks
+             * @description SmarterAuthToken.spec.configuration.allowedNetworks[list]. Optional. The networks, as CIDR ranges such as 203.0.113.0/24 or 2001:db8::/32, that the key may be used from. A request from any other address is refused with 403. Empty for anywhere.
+             * @example [
+             *       "203.0.113.0/24",
+             *       "2001:db8::/32"
+             *     ]
+             */
+            allowedNetworks?: string[];
             /**
              * Isactive
              * @description SmarterAuthToken.spec.configuration.isActive[bool]. Required. Whether the SmarterAuthToken is activated.
@@ -17564,6 +17944,81 @@ export interface operations {
                 };
             };
             /** @description An error, e.g. 404 for a row that does not exist, or that the user may not read. */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RestApiErrorResponse"];
+                };
+            };
+        };
+    };
+    mcpclient_pins: {
+        parameters: {
+            query?: {
+                /** @description Only the pins in this state. */
+                state?: "approved" | "pending" | "rejected";
+            };
+            header?: never;
+            path: {
+                /** @description The MCPClient's numeric id, e.g. 12, or its hashed id, e.g. rMTAwMDAxMgx. */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description The pins. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MCPClientApiPins"];
+                };
+            };
+            /** @description An error, e.g. 400 for an unknown state, or 404 for an MCPClient that the user may not read. */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RestApiErrorResponse"];
+                };
+            };
+        };
+    };
+    mcpclient_pin_decision: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The MCPClient's numeric id, e.g. 12, or its hashed id, e.g. rMTAwMDAxMgx. */
+                id: string;
+                /** @description The pin's id. */
+                pin_id: number;
+                /** @description approve or reject. */
+                decision: "approve" | "reject";
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description The pin, with its decision. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SAMJournalApiEnvelope"] & {
+                        data: components["schemas"]["MCPClientApiPin"];
+                        /** @description A human-readable summary of the result. */
+                        message?: string;
+                    };
+                };
+            };
+            /** @description An error, e.g. 404 for a pin, or an MCPClient, that the user does not own. */
             default: {
                 headers: {
                     [name: string]: unknown;
