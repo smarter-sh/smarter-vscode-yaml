@@ -6,6 +6,12 @@ The format is based on [Keep a Changelog](http://keepachangelog.com/) and this p
 
 
 
+## [0.5.0](https://github.com/smarter-sh/smarter-vscode-yaml/compare/v0.4.0...v0.5.0) (2026-12-26)
+
+### Features
+
+* **app-builder:** add App Builder to the right sidebar ([#85](https://github.com/smarter-sh/smarter-vscode-yaml/issues/85)) ([49bb2d1](https://github.com/smarter-sh/smarter-vscode-yaml/commit/49bb2d177ff81a4e0cb746e7021553b9c0ab82d0)), closes [#smarterValidate](https://github.com/smarter-sh/smarter-vscode-yaml/issues/smarterValidate) [#smarterKind](https://github.com/smarter-sh/smarter-vscode-yaml/issues/smarterKind) [#smarterResources](https://github.com/smarter-sh/smarter-vscode-yaml/issues/smarterResources) [#smarterDescribe](https://github.com/smarter-sh/smarter-vscode-yaml/issues/smarterDescribe) [#80](https://github.com/smarter-sh/smarter-vscode-yaml/issues/80) [#81](https://github.com/smarter-sh/smarter-vscode-yaml/issues/81)
+
 ## [0.4.0](https://github.com/smarter-sh/smarter-vscode-yaml/compare/v0.3.7...v0.4.0) (2026-12-06)
 
 ### Features

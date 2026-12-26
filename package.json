@@ -2,7 +2,7 @@
   "name": "smarter-manifest",
   "displayName": "Smarter",
   "description": "Design AI apps with Smarter App Builder in the sidebar, and edit, validate and apply Smarter YAML manifests: schema validation with exact error positions, context-aware completion and hover help, quick fixes, example manifests, and the Smarter cli api's validate, apply, deploy and describe commands.",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "icon": "images/logo.png",
   "publisher": "Querium",
   "license": "AGPL-3.0",
