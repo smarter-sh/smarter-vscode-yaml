@@ -2,7 +2,7 @@
 
 ## Status
 
-Accepted
+Accepted. Changed by [ADR-027](027-app-builder.md): App Builder's webview is a second bundle.
 
 ## Context
 

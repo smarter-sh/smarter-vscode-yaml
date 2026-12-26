@@ -2,7 +2,7 @@
 
 ## Status
 
-Accepted
+Accepted. Extended by [ADR-027](027-app-builder.md): the extension is also the place for App Builder.
 
 ## Context
 

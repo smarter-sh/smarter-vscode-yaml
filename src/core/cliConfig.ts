@@ -13,11 +13,10 @@ import { parse } from "yaml";
 
 import { isRecord } from "./yamlDoc";
 
-export const CLI_CONFIG_PATH = path.join(
-  os.homedir(),
-  ".smarter",
-  "config.yaml",
-);
+/** The cli's config file: SMARTER_CONFIG_FILE names another one, as it does for the cli and the SDKs. */
+export const CLI_CONFIG_PATH =
+  process.env.SMARTER_CONFIG_FILE?.trim() ||
+  path.join(os.homedir(), ".smarter", "config.yaml");
 
 const PREFIXED_ENVIRONMENTS = ["alpha", "beta", "next"];
 

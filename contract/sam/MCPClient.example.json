@@ -35,9 +35,12 @@
       "oauth": null,
       "pinTools": true,
       "priority": 100,
+      "requireApproval": [],
       "requireConfirmation": [],
+      "sendUserId": false,
       "timeout": 30,
       "transport": "http"
-    }
+    },
+    "sharing": null
   }
 }

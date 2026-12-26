@@ -99,7 +99,7 @@
       "type": "object"
     },
     "SAMMCPClientOAuthConfig": {
-      "description": "Smarter API MCPClient Manifest MCPClient.spec.config.oauth: how Smarter authorizes an oauth2 MCPClient.\n\nThe console's Authorize action runs the MCP authorization specification's flow: OAuth 2.1 with PKCE, the\nserver's protected resource metadata (RFC 9728) and its authorization server's metadata (RFC 8414), and tokens\nbound to the server (RFC 8707). Smarter registers itself as a client (RFC 7591) unless ``clientId`` is set. See\n:mod:`smarter.apps.mcpclient.oauth`.",
+      "description": "Smarter API MCPClient Manifest MCPClient.spec.config.oauth: how Smarter authorizes an oauth2 MCPClient.\n\nThe console's Authorize action runs the MCP authorization specification's flow: OAuth 2.1 with PKCE, the\nserver's protected resource metadata (RFC 9728) and its authorization server's metadata (RFC 8414), and tokens\nbound to the server (RFC 8707). Smarter registers itself as a client (RFC 7591) unless ``clientId`` is set. See\n:mod:`smarter.apps.backoffice.mcpclient.oauth`.",
       "properties": {
         "clientId": {
           "anyOf": [
@@ -150,6 +150,23 @@
         "config": {
           "$ref": "#/$defs/SAMMCPClientSpecConfig",
           "description": "MCPClient.spec.config[object]. The configuration for the MCPClient."
+        },
+        "sharing": {
+          "anyOf": [
+            {
+              "enum": [
+                "private",
+                "shared"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Who may see the resource: private or shared. A private resource is visible to its owner only, not even to the admins of the owner's account. A shared resource is also visible to the members of the owner's account, and of the accounts that it shares its resources with. Optional. The default is private, so applying a manifest without it makes the resource private. Only the Smarter account's own resources default to shared. Example: shared.",
+          "title": "Sharing"
         }
       },
       "required": [
@@ -300,6 +317,21 @@
           "title": "Priority",
           "type": "integer"
         },
+        "requireApproval": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "MCPClient.spec.config.requireApproval[list]: glob patterns of the tool names whose every call waits for an approver of the LLMClient's account, e.g. delete_* . The prompt waits until an approver allows or denies the call in the web console, or the request expires; a denied call never runs. The LLMClient's spec.config.approval says who the approvers are.",
+          "title": "Requireapproval"
+        },
         "requireConfirmation": {
           "anyOf": [
             {
@@ -314,6 +346,12 @@
           ],
           "description": "MCPClient.spec.config.requireConfirmation[list]: glob patterns of the tool names that run only after the user allows each call, e.g. create_* . Smarter pauses the prompt and asks; a denied call never runs.",
           "title": "Requireconfirmation"
+        },
+        "sendUserId": {
+          "default": false,
+          "description": "MCPClient.spec.config.sendUserId[bool]: tell the MCP server who the chat's signed-in user is, with the X-Smarter-User-ID header of each tool call and resource read. The server's tools are then offered to the LLM only in authenticated sessions. Turn it on only for a server that you trust with your users' ids.",
+          "title": "Senduserid",
+          "type": "boolean"
         },
         "timeout": {
           "default": 30,

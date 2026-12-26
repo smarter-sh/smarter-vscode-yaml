@@ -1,7 +1,11 @@
-# The extension is bundled into dist/extension.js by esbuild, so the package needs only dist/,
+# The extension is bundled into dist/extension.js by esbuild, so the package needs only dist/ (VS Code
+# reads KaTeX's woff2 fonts, so its older formats stay out),
 # the bundled SAM contract, the icon and the docs.
 **
 !dist/extension.js
+!dist/webview/**/*.js
+!dist/webview/**/*.css
+!dist/webview/**/*.woff2
 !contract/sam/**
 !images/logo.png
 !images/activitybar.svg

@@ -228,6 +228,270 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/app-builder/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List App Builder projects
+         * @description The user's projects, most recently active first. Requires an api key. A project is private to the user who created it: for anybody else, a superuser included, it does not exist.
+         */
+        get: operations["appbuilder_project_list"];
+        put?: never;
+        /**
+         * Create an App Builder project
+         * @description Create a project in the api key's account. App Builder chooses the name if it is empty. Requires an api key.
+         */
+        post: operations["appbuilder_project_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/app-builder/{id}/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * An App Builder project
+         * @description A project, with the state of its conversation, files, Secrets, folder and team. Its chat session is started if it has none. Continue the conversation with the chat api at chat.apiPath, which the user is charged for. Requires an api key. A project is private to the user who created it: for anybody else, a superuser included, it does not exist.
+         */
+        get: operations["appbuilder_project_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/app-builder/{id}/apply/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Apply an app's manifests
+         * @description Create or update the resources of the selected manifests, as the user. The response has the outcome of each, also if one failed. Requires an api key. A project is private to the user who created it: for anybody else, a superuser included, it does not exist.
+         */
+        post: operations["appbuilder_project_apply"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/app-builder/{id}/events/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Stream the events of an App Builder project
+         * @description Receive a notification of each change to the project while it happens. An event says what to read again, and contains only ids and statuses. A server with too many open streams answers 503. Requires an api key. A project is private to the user who created it: for anybody else, a superuser included, it does not exist.
+         */
+        get: operations["appbuilder_project_events"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/app-builder/{id}/file/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Read a file of an App Builder project
+         * @description The text of a file as the platform has it. Requires an api key. A project is private to the user who created it: for anybody else, a superuser included, it does not exist.
+         */
+        get: operations["appbuilder_project_file"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/app-builder/{id}/rename/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Rename an App Builder project
+         * @description Change the app's name. Requires an api key. A project is private to the user who created it: for anybody else, a superuser included, it does not exist.
+         */
+        post: operations["appbuilder_project_rename"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/app-builder/{id}/secrets/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Save a Secret that an app requires
+         * @description Save the value, encrypted, in a Secret of the user's. The value is never returned. A Secret that App Builder hasn't requested gets 404. Requires an api key. A project is private to the user who created it: for anybody else, a superuser included, it does not exist.
+         */
+        post: operations["appbuilder_project_save_secret"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/app-builder/{id}/team/cancel/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Cancel the run of App Builder's team
+         * @description Stop the team, and keep the files that it has written. 409 if it has no active run. Requires an api key. A project is private to the user who created it: for anybody else, a superuser included, it does not exist.
+         */
+        post: operations["appbuilder_project_cancel_team"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/cli/app/connect/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Connect a folder to an App Builder project
+         * @description Connect a folder to one of the user's projects, in place of any other. A cli that knows another version of this contract gets 426, and a project that isn't the user's 404. Requires an api key.
+         */
+        post: operations["appbuilder_connect"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/cli/app/disconnect/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Disconnect a folder
+         * @description End the connection. Requires an api key.
+         */
+        post: operations["appbuilder_disconnect"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/cli/app/next/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Wait for the next operation in a connected folder
+         * @description The answer comes as soon as there is something to do, or without an operation after about 24 seconds. Ask again either way. Requires an api key.
+         */
+        post: operations["appbuilder_next"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/cli/app/result/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Say what became of an operation
+         * @description Answer the operation that the last request returned. Requires an api key.
+         */
+        post: operations["appbuilder_result"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/cli/app/sync/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Compare a connected folder with its project
+         * @description Send what the folder has, and get what to write, delete and send. Repeat it until there is nothing to do, and again whenever a file changes. A connection that ended, or that another one replaced, gets 409, here and below. Requires an api key.
+         */
+        post: operations["appbuilder_sync"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/cli/apply/": {
         parameters: {
             query?: never;
@@ -379,7 +643,7 @@ export interface paths {
         put?: never;
         /**
          * A kind's JSON Schema
-         * @description The JSON Schema of a kind's manifests. The same schemas are published in the repository, as smarter/smarter/apps/api/v1/contract/sam/<Kind>.schema.json.
+         * @description The JSON Schema of a kind's manifests. The same schemas are published in the repository, as smarter/smarter/apps/backoffice/api/v1/contract/sam/<Kind>.schema.json.
          */
         post: operations["json_schema"];
         delete?: never;
@@ -1028,6 +1292,26 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/llm-clients/{id}/attachments/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Attach a file to the next message
+         * @description Upload a file, which a worker prepares for the LLM: it shrinks an image, extracts a document's text, and transcribes a recording. The file is a form's file field, at most 50 MB, or 25 MB for a recording. Then ask, with a JSON body, which files are ready, and send them with the prompt api's smarter_attachments. The session must be one of the chat's. A LLMClient without spec.config.media.attachments answers with a 403.
+         */
+        post: operations["llmclient_attachments"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/llm-clients/{id}/config/": {
         parameters: {
             query?: never;
@@ -1128,6 +1412,26 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/llm-clients/{id}/feedback/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Like or dislike one of the LLM's messages, or pick one of a side-by-side pair's answers
+         * @description Save a person's vote on one of the LLM's messages, change it, or, with a null vote, withdraw it. The message is one of the chat session's, whose smarter_message_id the prompt's response and the configuration return. A request with a smarter_content_choice_answer instead saves the person's pick of one of the two answers of a side-by-side A/B test's pair, both, or neither, once, and returns the pair. A request with smarter_forget_me deletes everything that the LLMClient keeps about the visitor whom the X-Smarter-Visitor header, or the user's token, names (their profile and the facts that it remembers), and says whether there was anything. The LLMClient's manifest turns votes and picks on, in spec.config.feedback. Otherwise they are answered with a 403. A request to forget is always accepted. Nothing is sent to the LLM.
+         */
+        post: operations["llmclient_feedback"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/llm-clients/{id}/plugins/": {
         parameters: {
             query?: never;
@@ -1188,7 +1492,7 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/llm-clients/{id}/provider-request/": {
+    "/llm-clients/{id}/transcription/": {
         parameters: {
             query?: never;
             header?: never;
@@ -1198,10 +1502,10 @@ export interface paths {
         get?: never;
         put?: never;
         /**
-         * A chat session's request to the LLM provider
-         * @description The chat session's conversation, as the request body that Smarter sends to the LLM provider's v1/chat/completions api: the model, temperature, token limit and tools of its latest prompt (or the LLMClient's, before its first prompt), and its system, user, assistant and tool messages, without Smarter's own messages, fields, api url or key. It can be sent with curl, or through an OpenAI-compatible Proxy. Only a user who may read the LLMClient receives it, never a deployed LLMClient's own host.
+         * Turn a recording of what a person said into text
+         * @description Transcribe a recording from Smarter Chat's microphone, with the Provider and model of the LLMClient's spec.config.media.transcription, for the person to read, change and send as a message. The recording is base64-encoded, at most about three minutes long, in a format that browsers record in. The session must be one of the chat's. The call to the Provider is journaled, and charged as media to the LLMClient, its Provider, and its owner and their account, once their budgets allow it. A LLMClient without spec.config.media.transcription answers with a 403.
          */
-        post: operations["llmclient_provider_request"];
+        post: operations["llmclient_transcription"];
         delete?: never;
         options?: never;
         head?: never;
@@ -2206,7 +2510,7 @@ export interface components {
     schemas: {
         /**
          * AccountApiAccount
-         * @description An account, as the owner of a resource: a :class:`smarter.apps.account.models.Account`'s number.
+         * @description An account, as the owner of a resource: a :class:`smarter.apps.core.account.models.Account`'s number.
          */
         AccountApiAccount: {
             /**
@@ -2217,7 +2521,7 @@ export interface components {
         };
         /**
          * AccountApiAccountDetail
-         * @description An account: a :class:`smarter.apps.account.models.Account`.
+         * @description An account: a :class:`smarter.apps.core.account.models.Account`.
          */
         AccountApiAccountDetail: {
             /**
@@ -2281,6 +2585,11 @@ export interface components {
              * @default null
              */
             description: string | null;
+            /**
+             * Hasstudents
+             * @description Account.has_students: whether it is a course's account, whose users are students.
+             */
+            hasStudents: boolean;
             /**
              * Hashedid
              * @description The account's hashed id, e.g. rMTAwMDAwMQx.
@@ -2361,7 +2670,7 @@ export interface components {
         };
         /**
          * AccountApiContact
-         * @description A contact of an account, who receives its notices: a :class:`smarter.apps.account.models.AccountContact`.
+         * @description A contact of an account, who receives its notices: a :class:`smarter.apps.core.account.models.AccountContact`.
          */
         AccountApiContact: {
             /** @description AccountContact.account. */
@@ -2440,7 +2749,7 @@ export interface components {
         };
         /**
          * AccountApiProfile
-         * @description A user's membership of an account: a :class:`smarter.apps.account.models.UserProfile`.
+         * @description A user's membership of an account: a :class:`smarter.apps.core.account.models.UserProfile`.
          */
         AccountApiProfile: {
             /** @description UserProfile.account. */
@@ -2586,7 +2895,7 @@ export interface components {
         };
         /**
          * AccountApiUserProfile
-         * @description The owner of a resource: a :class:`smarter.apps.account.models.UserProfile`'s user and account.
+         * @description The owner of a resource: a :class:`smarter.apps.core.account.models.UserProfile`'s user and account.
          */
         AccountApiUserProfile: {
             account: components["schemas"]["AccountApiAccount"];
@@ -2688,7 +2997,7 @@ export interface components {
             } | unknown[] | null;
             /**
              * Endpoint
-             * @description The endpoint path for the API. Example: '/v1/weather'.
+             * @description The endpoint path for the API. Example: '/v1/weather'. {name} stands for the value of a parameter. Here, and in the values of urlParams, headers and body, {smarter_user_id} stands for the id of the chat's signed-in user, which Smarter supplies. A plugin that uses it is offered to the LLM only in authenticated sessions.
              */
             endpoint: string;
             /**
@@ -2711,10 +3020,9 @@ export interface components {
             method: string;
             /**
              * Parameters
-             * @description A JSON dict containing parameter names and data types. Example: {'city': {'type': 'string', 'description': 'City name'}}
-             * @default null
+             * @description The values that the LLM passes to the API, at least one: each one's name, data type and description. Example: [{'name': 'city', 'type': 'string', 'description': 'City name', 'required': true}]
              */
-            parameters: components["schemas"]["Parameter"][] | null;
+            parameters: components["schemas"]["Parameter"][];
             /**
              * Testvalues
              * @description A JSON dict containing test values for each parameter. Example: {'city': 'San Francisco'}
@@ -2727,6 +3035,390 @@ export interface components {
              * @default null
              */
             urlParams: components["schemas"]["UrlParam"][] | null;
+        };
+        /**
+         * AppApplyItem
+         * @description The outcome of applying a single manifest.
+         */
+        AppApplyItem: {
+            /** Kind */
+            kind: string;
+            /**
+             * Message
+             * @description Why it was skipped or failed, or empty.
+             */
+            message: string;
+            /** Name */
+            name: string;
+            /** Path */
+            path: string;
+            /**
+             * Status
+             * @enum {string}
+             */
+            status: "applied" | "skipped" | "failed";
+            /**
+             * Url
+             * @description Where the person tries an LLMClient, in the workbench, or empty.
+             */
+            url: string;
+        };
+        /**
+         * AppApplyRequest
+         * @description The request body for applying a selection of the app's manifests.
+         */
+        AppApplyRequest: {
+            /**
+             * Manifests
+             * @description The paths of the manifests that the person agreed to apply, in any order.
+             */
+            manifests: string[];
+        };
+        /**
+         * AppApplyResult
+         * @description The response to a request to apply manifests.
+         */
+        AppApplyResult: {
+            /**
+             * Results
+             * @description In the order in which they were applied.
+             */
+            results: components["schemas"]["AppApplyItem"][];
+        };
+        /**
+         * AppBuilderApiChat
+         * @description The project's conversation, which a client continues with the chat API.
+         */
+        AppBuilderApiChat: {
+            /**
+             * Apipath
+             * @description The path of the chat API of App Builder's LLMClient, e.g. /api/v1/llm-clients/rMTAwx/. Append config/ or prompt/ to it, and authenticate with the same API key.
+             */
+            apiPath: string;
+            /**
+             * Historykey
+             * @description Changes when App Builder, or its team, adds to the conversation without a prompt from the user. Read the conversation again when it does.
+             */
+            historyKey: number;
+            /**
+             * Isreporting
+             * @description Whether App Builder is writing in the conversation without a prompt from the user.
+             */
+            isReporting: boolean;
+            /**
+             * Sessionkey
+             * @description The key of the project's own chat session.
+             */
+            sessionKey: string;
+        };
+        /**
+         * AppBuilderApiFolder
+         * @description The folder on the user's computer that smarter app connect connects to the project.
+         */
+        AppBuilderApiFolder: {
+            /**
+             * Computer
+             * @description The name of the computer, or empty while no folder is connected.
+             */
+            computer: string;
+            /**
+             * Conflicts
+             * @description The paths of the files that changed both there and on the platform.
+             */
+            conflicts: string[];
+            /** Isconnected */
+            isConnected: boolean;
+            /**
+             * Name
+             * @description The name of the folder that was connected last, or empty if there was none.
+             */
+            name: string;
+        };
+        /**
+         * AppBuilderApiManifest
+         * @description A manifest of the app, with its status relative to the resource on the platform.
+         */
+        AppBuilderApiManifest: {
+            /**
+             * Error
+             * @description Why the last attempt to apply it failed, or empty.
+             */
+            error: string;
+            /**
+             * Id
+             * @description The id of its file, to which an event refers.
+             */
+            id: number;
+            /** Kind */
+            kind: string;
+            /**
+             * Name
+             * @description The resource's name.
+             */
+            name: string;
+            /**
+             * Path
+             * @description Its path in the app's repository.
+             */
+            path: string;
+            /**
+             * State
+             * @description new: never applied. modified: changed since it was applied. applied: as it was applied. deleted: gone from the app, while its resource is still on the platform.
+             * @enum {string}
+             */
+            state: "new" | "modified" | "applied" | "deleted";
+        };
+        /**
+         * AppBuilderApiProject
+         * @description An App Builder project.
+         */
+        AppBuilderApiProject: {
+            /**
+             * Consolepath
+             * @description The path of the project's page in the platform's web console.
+             */
+            consolePath: string;
+            /**
+             * Createdat
+             * Format: date-time
+             */
+            createdAt: string;
+            /**
+             * Description
+             * @description What the app does, or empty until App Builder has learned it.
+             */
+            description: string;
+            /**
+             * Id
+             * @description The project's hashed id.
+             */
+            id: string;
+            /** Name */
+            name: string;
+            /**
+             * Status
+             * @description designing: no manifests yet. new: none was ever applied. modified: something changed since the app was applied. applied: the platform has the app as it is now.
+             * @enum {string}
+             */
+            status: "designing" | "new" | "modified" | "applied";
+            /**
+             * Updatedat
+             * Format: date-time
+             * @description When something in the project last changed.
+             */
+            updatedAt: string;
+            /**
+             * Workedonat
+             * Format: date-time
+             * @description The time of the conversation's last message, or of a later change to the project.
+             */
+            workedOnAt: string;
+        };
+        /**
+         * AppBuilderApiProjectDetail
+         * @description An App Builder project, with the state of its conversation, files, Secrets, folder and team.
+         */
+        AppBuilderApiProjectDetail: {
+            chat: components["schemas"]["AppBuilderApiChat"];
+            /**
+             * Designpath
+             * @description The path of the design document in the app's repository.
+             */
+            designPath: string;
+            /**
+             * Files
+             * @description The files of the app's repository, by path.
+             */
+            files: components["schemas"]["AppFileItem"][];
+            folder: components["schemas"]["AppBuilderApiFolder"];
+            /**
+             * Manifests
+             * @description The app's manifests, by path.
+             */
+            manifests: components["schemas"]["AppBuilderApiManifest"][];
+            project: components["schemas"]["AppBuilderApiProject"];
+            /**
+             * Secrets
+             * @description The Secrets that the app requires, oldest first.
+             */
+            secrets: components["schemas"]["AppSecretItem"][];
+            /** @description The most recent run of App Builder's team, or null. */
+            team: components["schemas"]["AppTeamRun"] | null;
+        };
+        /**
+         * AppEvent
+         * @description A notification that part of an App Builder project has changed.
+         *
+         *     An event identifies what to reload through the API, which remains the authoritative source. It contains only
+         *     identifiers and statuses, and never private content such as names, paths, messages or error text.
+         */
+        AppEvent: {
+            /**
+             * Activity
+             * @description What they do with it, or null.
+             * @default null
+             */
+            activity: ("reading" | "researching" | "writing" | "designing" | "checking" | "working") | null;
+            /**
+             * Fileid
+             * @description The id of the file or the manifest, for one that changed by itself, or null.
+             * @default null
+             */
+            fileId: number | null;
+            /**
+             * Kind
+             * @description The part of the app that changed.
+             * @enum {string}
+             */
+            kind: "app" | "files" | "manifest" | "records" | "secrets" | "folder" | "team" | "activity" | "chat" | "deboard" | "architecture";
+            /**
+             * Member
+             * @description Who of the team uses a tool, e.g. writer, or null.
+             * @default null
+             */
+            member: string | null;
+            /**
+             * Status
+             * @description What happened to it.
+             * @enum {string}
+             */
+            status: "changed" | "started" | "succeeded" | "failed";
+        };
+        /**
+         * AppFileContent
+         * @description A file in the app's repository, including its contents.
+         */
+        AppFileContent: {
+            /** Content */
+            content: string;
+            /** Path */
+            path: string;
+        };
+        /**
+         * AppFileItem
+         * @description A file in the app's repository, as it appears in the page's file tree.
+         */
+        AppFileItem: {
+            /**
+             * Id
+             * @description Its id, which an AppEvent names.
+             */
+            id: number;
+            /**
+             * Path
+             * @description Its path in the app's repository, e.g. docs/Design.md.
+             */
+            path: string;
+            /**
+             * State
+             * @description How a manifest compares with the platform: see AppManifestItem. Null for any other file.
+             */
+            state: ("new" | "modified" | "applied" | "deleted") | null;
+        };
+        /**
+         * AppProjectNameRequest
+         * @description The request body for creating or renaming a project.
+         */
+        AppProjectNameRequest: {
+            /**
+             * Name
+             * @description The app's name.
+             * @default
+             */
+            name: string;
+        };
+        /**
+         * AppSecretItem
+         * @description A Secret that the app requires.
+         *
+         *     The value of the Secret is never included.
+         */
+        AppSecretItem: {
+            /**
+             * Description
+             * @description What it is for, and where the person finds it.
+             */
+            description: string;
+            /**
+             * Issaved
+             * @description Whether the person has a Secret of this name.
+             */
+            isSaved: boolean;
+            /** Name */
+            name: string;
+        };
+        /**
+         * AppSecretRequest
+         * @description The request body for saving the value of a Secret.
+         */
+        AppSecretRequest: {
+            /** Name */
+            name: string;
+            /**
+             * Secret
+             * Format: password
+             * @description The value, which is saved encrypted.
+             */
+            secret: string;
+        };
+        /**
+         * AppTeamRun
+         * @description The most recent run of App Builder's team, which works in the background.
+         */
+        AppTeamRun: {
+            /** Completedat */
+            completedAt: string | null;
+            /**
+             * Error
+             * @description Why it failed, or empty.
+             */
+            error: string;
+            /** Id */
+            id: number;
+            /**
+             * Question
+             * @description What it asks the person, while its status is waiting, or empty.
+             */
+            question: string;
+            /** Startedat */
+            startedAt: string | null;
+            /**
+             * Status
+             * @enum {string}
+             */
+            status: "pending" | "running" | "waiting" | "succeeded" | "failed" | "cancelled" | "max_iterations_exceeded";
+            /**
+             * Steps
+             * @description Its plan, which is empty until the planner has written it.
+             */
+            steps: components["schemas"]["AppTeamStep"][];
+        };
+        /**
+         * AppTeamStep
+         * @description A step in the team's plan.
+         */
+        AppTeamStep: {
+            /**
+             * Key
+             * @description The step's own name in the plan.
+             */
+            key: string;
+            /**
+             * Member
+             * @description Who does it, e.g. writer.
+             */
+            member: string;
+            /**
+             * Seconds
+             * @description How long it took, or null until it has finished.
+             */
+            seconds: number | null;
+            status: components["schemas"]["PlanStepStatus"];
+            /**
+             * Title
+             * @description What it does, in a few words.
+             */
+            title: string;
         };
         /**
          * AvailabilityRequest
@@ -2773,7 +3465,7 @@ export interface components {
          *
          *     Without files, text or a url, the command lists the documents. With them, it adds them, and with
          *     ``remove``, it removes one. Each document is the REST api's
-         *     :class:`~smarter.apps.vectorstore.contract.models.VectorstoreApiDocument`.
+         *     :class:`~smarter.apps.backoffice.vectorstore.contract.models.VectorstoreApiDocument`.
          */
         CliApiDocuments: {
             /**
@@ -2921,7 +3613,7 @@ export interface components {
          *     A kind that keeps logs, e.g. an LLMHost or a Vectorstore, returns them in ``logs``. A kind that
          *     keeps none, e.g. a Guardrail, returns an empty string. A kind whose logs are not implemented
          *     answers 501. Brokers build it with
-         *     :meth:`smarter.lib.manifest.broker.AbstractBroker.json_response_logs`.
+         *     :meth:`smarter.apps.core.manifest.broker.AbstractBroker.json_response_logs`.
          */
         CliApiLogs: {
             /**
@@ -3427,6 +4119,76 @@ export interface components {
             values?: {
                 [key: string]: string | number | boolean | null;
             };
+        };
+        /**
+         * ConnectRequest
+         * @description A request to connect a folder to a project.
+         */
+        ConnectRequest: {
+            /**
+             * Clientversion
+             * @description The cli's own version.
+             */
+            clientVersion: string;
+            /**
+             * Computer
+             * @description The computer's name.
+             * @default
+             */
+            computer: string;
+            /**
+             * Contractversion
+             * @description The version of the contract that the cli knows.
+             */
+            contractVersion: number;
+            /**
+             * Folderid
+             * @description A random id, which the cli made for the folder and keeps in it.
+             */
+            folderId: string;
+            /**
+             * Foldername
+             * @description Its own name only.
+             */
+            folderName: string;
+            /**
+             * Projectid
+             * @description The project's hashed id, as its page's url has it.
+             */
+            projectId: string;
+        };
+        /**
+         * ConnectResponse
+         * @description Confirmation that the folder is connected, replacing any previous connection of the project.
+         */
+        ConnectResponse: {
+            /** Connectionid */
+            connectionId: string;
+            /**
+             * Files
+             * @description How many files the project has.
+             */
+            files: number;
+            /**
+             * Isnewfolder
+             * @description Whether the project was last connected to another folder, or to none.
+             */
+            isNewFolder: boolean;
+            /** Projectname */
+            projectName: string;
+        };
+        /**
+         * ConnectedRequest
+         * @description Base class of the requests of a connected CLI, which also identify the connection.
+         */
+        ConnectedRequest: {
+            /** Connectionid */
+            connectionId: string;
+            /**
+             * Projectid
+             * @description The project's hashed id, as its page's url has it.
+             */
+            projectId: string;
         };
         /**
          * Connection
@@ -4000,6 +4762,370 @@ export interface components {
             version: string;
         };
         /**
+         * FileLibraryCloudFront
+         * @description Smarter API - FileLibraryPlugin.spec.fileLibraryData.source.s3.cloudfront.
+         */
+        FileLibraryCloudFront: {
+            /**
+             * Domain
+             * @description FileLibraryPlugin.spec.source.s3.cloudfront.domain[str]: the distribution's domain, e.g. files.example.com.
+             */
+            domain: string;
+            /**
+             * Keypairid
+             * @description FileLibraryPlugin.spec.source.s3.cloudfront.keyPairId[str]: the id of the public key, in the distribution's key group, that verifies the urls that Smarter signs, e.g. K2JCJMDEHXQW5F.
+             */
+            keyPairId: string;
+            /**
+             * Privatekey
+             * @description FileLibraryPlugin.spec.source.s3.cloudfront.privateKey[str]: the name of the Smarter Secret that holds the matching RSA private key, in PEM format. The key itself is never included in the manifest.
+             */
+            privateKey: string;
+        };
+        /**
+         * FileLibraryData
+         * @description Smarter API - FileLibraryPlugin.spec.fileLibraryData.
+         */
+        FileLibraryData: {
+            /**
+             * Cachettl
+             * @description FileLibraryPlugin.spec.cacheTtl[int]: seconds to cache the listing of the files, at most 86400. 0 lists them on every call.
+             * @default 3600
+             */
+            cacheTtl: number;
+            /** @description FileLibraryPlugin.spec.filters[obj]: which of the source's files the plugin may show. */
+            filters?: components["schemas"]["FileLibraryFilters"];
+            /**
+             * Limit
+             * @description FileLibraryPlugin.spec.limit[int]: the most files that one tool call returns, 1 to 20.
+             * @default 5
+             */
+            limit: number;
+            /**
+             * Selection
+             * @description FileLibraryPlugin.spec.selection[str]: how to choose among the files that match. One of: ['random', 'newest', 'oldest', 'mostShown', 'leastShown', 'recentlyOpened', 'mostOpened']
+             * @default random
+             * @enum {string}
+             */
+            selection: "random" | "newest" | "oldest" | "mostShown" | "leastShown" | "recentlyOpened" | "mostOpened";
+            /** @description FileLibraryPlugin.spec.source[obj]: where the files are. */
+            source: components["schemas"]["FileLibrarySource"];
+        };
+        /**
+         * FileLibraryDropboxSource
+         * @description Smarter API - FileLibraryPlugin.spec.fileLibraryData.source.dropbox.
+         */
+        FileLibraryDropboxSource: {
+            /**
+             * Clientid
+             * @description FileLibraryPlugin.spec.source.oauth.clientId[str]: the client id of your OAuth app at the provider.
+             */
+            clientId: string;
+            /**
+             * Clientsecret
+             * @description FileLibraryPlugin.spec.source.oauth.clientSecret[str]: the name of the Smarter Secret that holds your OAuth app's client secret. The secret itself is never included in the manifest.
+             */
+            clientSecret: string;
+            /**
+             * Folder
+             * @description FileLibraryPlugin.spec.source.dropbox.folder[str]: the folder, with its subfolders, e.g. /Course/Slides, or empty for the whole Dropbox, or the whole app folder of an app with App folder access.
+             * @default
+             */
+            folder: string;
+        };
+        /**
+         * FileLibraryFileStoreSource
+         * @description Smarter API - FileLibraryPlugin.spec.fileLibraryData.source.fileStore.
+         */
+        FileLibraryFileStoreSource: {
+            /**
+             * Access
+             * @description FileLibraryPlugin.spec.source.fileStore.access[str]: what the plugin does: read finds files and links to them, write saves a file or replaces it, and delete deletes one. Use a plugin for each that the app needs.
+             * @default read
+             * @enum {string}
+             */
+            access: "read" | "write" | "delete";
+            /**
+             * Name
+             * @description FileLibraryPlugin.spec.source.fileStore.name[str]: the name of your FileStore, which holds the app's own files.
+             */
+            name: string;
+        };
+        /**
+         * FileLibraryFilters
+         * @description Smarter API - FileLibraryPlugin.spec.fileLibraryData.filters.
+         */
+        FileLibraryFilters: {
+            /**
+             * Contenttypes
+             * @description FileLibraryPlugin.spec.filters.contentTypes[list]: only files of these content types, which their extensions decide, e.g. [application/pdf, image/*].
+             * @default null
+             */
+            contentTypes: string[] | null;
+            /**
+             * Extensions
+             * @description FileLibraryPlugin.spec.filters.extensions[list]: only files with these extensions, e.g. [pdf, png].
+             * @default null
+             */
+            extensions: string[] | null;
+        };
+        /**
+         * FileLibraryGoogleDriveSource
+         * @description Smarter API - FileLibraryPlugin.spec.fileLibraryData.source.googleDrive.
+         *
+         *     Smarter reads the folder as a Google Cloud service account, which the operator shares the folder with.
+         */
+        FileLibraryGoogleDriveSource: {
+            /**
+             * Folderid
+             * @description FileLibraryPlugin.spec.source.googleDrive.folderId[str]: the id of the folder, with its subfolders: the last part of its url, after folders/.
+             */
+            folderId: string;
+            /**
+             * Serviceaccountkey
+             * @description FileLibraryPlugin.spec.source.googleDrive.serviceAccountKey[str]: the name of the Smarter Secret that holds the service account's JSON key. The key itself is never included in the manifest.
+             */
+            serviceAccountKey: string;
+        };
+        /**
+         * FileLibraryOneDriveSource
+         * @description Smarter API - FileLibraryPlugin.spec.fileLibraryData.source.oneDrive.
+         *
+         *     The folder is a path, ``folder``, or a drive item's id, ``itemId``, in the authorizing person's own OneDrive, or in
+         *     the drive ``driveId``, e.g. a SharePoint document library.
+         */
+        FileLibraryOneDriveSource: {
+            /**
+             * Clientid
+             * @description FileLibraryPlugin.spec.source.oauth.clientId[str]: the client id of your OAuth app at the provider.
+             */
+            clientId: string;
+            /**
+             * Clientsecret
+             * @description FileLibraryPlugin.spec.source.oauth.clientSecret[str]: the name of the Smarter Secret that holds your OAuth app's client secret. The secret itself is never included in the manifest.
+             */
+            clientSecret: string;
+            /**
+             * Driveid
+             * @description FileLibraryPlugin.spec.source.oneDrive.driveId[str]: optional, the id of the drive, e.g. a SharePoint document library. By default, the OneDrive of the person who authorizes the plugin.
+             * @default null
+             */
+            driveId: string | null;
+            /**
+             * Folder
+             * @description FileLibraryPlugin.spec.source.oneDrive.folder[str]: the folder's path in the drive, with its subfolders, e.g. /Course/Slides, or empty for the whole drive.
+             * @default
+             */
+            folder: string;
+            /**
+             * Itemid
+             * @description FileLibraryPlugin.spec.source.oneDrive.itemId[str]: optional, the folder's drive item id, in place of its path.
+             * @default null
+             */
+            itemId: string | null;
+            /**
+             * Tenant
+             * @description FileLibraryPlugin.spec.source.oneDrive.tenant[str]: the Microsoft Entra tenant that signs people in: common (the default), organizations, consumers, or your directory's id or domain for an app of one organization.
+             * @default common
+             */
+            tenant: string;
+        };
+        /**
+         * FileLibraryPlatformSource
+         * @description Smarter API - FileLibraryPlugin.spec.fileLibraryData.source.platform.
+         */
+        FileLibraryPlatformSource: {
+            /**
+             * Prefix
+             * @description FileLibraryPlugin.spec.source.platform.prefix[str]: the folder of the platform's own bucket, which must be under stackademy/, e.g. stackademy/syllabi/.
+             */
+            prefix: string;
+        };
+        /**
+         * FileLibraryS3Source
+         * @description Smarter API - FileLibraryPlugin.spec.fileLibraryData.source.s3.
+         */
+        FileLibraryS3Source: {
+            /**
+             * Bucket
+             * @description FileLibraryPlugin.spec.source.s3.bucket[str]: the bucket's name.
+             */
+            bucket: string;
+            /**
+             * @description FileLibraryPlugin.spec.source.s3.cloudfront[obj]: optional, a CloudFront distribution in front of the bucket, which serves the files instead.
+             * @default null
+             */
+            cloudfront: components["schemas"]["FileLibraryCloudFront"] | null;
+            /**
+             * Prefix
+             * @description FileLibraryPlugin.spec.source.s3.prefix[str]: only files under this folder, e.g. slides/, or empty for the whole bucket.
+             * @default
+             */
+            prefix: string;
+            /**
+             * Region
+             * @description FileLibraryPlugin.spec.source.s3.region[str]: the bucket's region, e.g. us-east-1.
+             */
+            region: string;
+            /**
+             * Rolearn
+             * @description FileLibraryPlugin.spec.source.s3.roleArn[str]: the ARN of the IAM role in your account that Smarter assumes to read the bucket. Its trust policy requires the externalId in the plugin's status.
+             */
+            roleArn: string;
+        };
+        /**
+         * FileLibrarySource
+         * @description Smarter API - FileLibraryPlugin.spec.fileLibraryData.source.
+         *
+         *     Where the files are: an S3 bucket of the operator's, a folder of the platform's own bucket, a folder of a cloud
+         *     drive, or an app's own FileStore. Exactly one.
+         */
+        FileLibrarySource: {
+            /**
+             * @description FileLibraryPlugin.spec.source.dropbox[obj]: a folder of a Dropbox, read through your Dropbox app.
+             * @default null
+             */
+            dropbox: components["schemas"]["FileLibraryDropboxSource"] | null;
+            /**
+             * @description FileLibraryPlugin.spec.source.fileStore[obj]: a FileStore, which holds an app's own files.
+             * @default null
+             */
+            fileStore: components["schemas"]["FileLibraryFileStoreSource"] | null;
+            /**
+             * @description FileLibraryPlugin.spec.source.googleDrive[obj]: a folder of a Google Drive, shared with a Google Cloud service account.
+             * @default null
+             */
+            googleDrive: components["schemas"]["FileLibraryGoogleDriveSource"] | null;
+            /**
+             * @description FileLibraryPlugin.spec.source.oneDrive[obj]: a folder of a OneDrive or SharePoint drive, read through your app in Microsoft Entra ID.
+             * @default null
+             */
+            oneDrive: components["schemas"]["FileLibraryOneDriveSource"] | null;
+            /**
+             * @description FileLibraryPlugin.spec.source.platform[obj]: a folder under stackademy/ of the platform's own bucket, read with the platform's own credentials.
+             * @default null
+             */
+            platform: components["schemas"]["FileLibraryPlatformSource"] | null;
+            /**
+             * @description FileLibraryPlugin.spec.source.s3[obj]: an S3 bucket in your AWS account, read through an IAM role.
+             * @default null
+             */
+            s3: components["schemas"]["FileLibraryS3Source"] | null;
+        };
+        /**
+         * FileToDelete
+         * @description A file that the CLI must delete from the folder.
+         */
+        FileToDelete: {
+            /**
+             * Expecteddigest
+             * @description Delete it only if the file has this digest.
+             */
+            expectedDigest: string;
+            /** Path */
+            path: string;
+        };
+        /**
+         * FileToWrite
+         * @description A file that the CLI must write to the folder.
+         */
+        FileToWrite: {
+            /** Content */
+            content: string;
+            /**
+             * Expecteddigest
+             * @description Write it only if the file has this digest, or is missing if empty.
+             */
+            expectedDigest: string;
+            /** Path */
+            path: string;
+        };
+        /**
+         * FolderAccepted
+         * @description An acknowledgement of a request that returns no data.
+         */
+        FolderAccepted: {
+            /**
+             * Accepted
+             * @default true
+             * @constant
+             */
+            accepted: true;
+        };
+        /**
+         * FolderError
+         * @description The response to a request that was rejected.
+         */
+        FolderError: {
+            /**
+             * Code
+             * @description invalid: the request is wrong. not_found: the person has no such project. expired: this folder was gone for too long: connect it again. replaced: another folder was connected since. update_cli: the cli is too old.
+             * @enum {string}
+             */
+            code: "invalid" | "not_found" | "expired" | "replaced" | "update_cli";
+            /** Error */
+            error: string;
+        };
+        /**
+         * FolderFile
+         * @description A file and its text.
+         */
+        FolderFile: {
+            /** Content */
+            content: string;
+            /** Path */
+            path: string;
+        };
+        /**
+         * GitChange
+         * @description A file that differs from the last commit.
+         */
+        GitChange: {
+            /**
+             * Code
+             * @description git's own two letters for it, e.g. M, A, D or ??.
+             */
+            code: string;
+            /** Path */
+            path: string;
+        };
+        /**
+         * GitState
+         * @description The state of the folder's git repository.
+         */
+        GitState: {
+            /**
+             * Ahead
+             * @description How many commits aren't pushed.
+             * @default 0
+             */
+            ahead: number;
+            /**
+             * Behind
+             * @description How many commits of the remote's aren't pulled.
+             * @default 0
+             */
+            behind: number;
+            /**
+             * Branch
+             * @default
+             */
+            branch: string;
+            /** Changes */
+            changes?: components["schemas"]["GitChange"][];
+            /**
+             * Hascommits
+             * @default false
+             */
+            hasCommits: boolean;
+            /**
+             * Remote
+             * @description The url of its remote, without credentials, or empty if it has none.
+             * @default
+             */
+            remote: string;
+        };
+        /**
          * GuardrailApiEvaluateRequest
          * @description The request body of a dry run of a Guardrail on a text.
          */
@@ -4072,7 +5198,7 @@ export interface components {
         };
         /**
          * GuardrailApiEvent
-         * @description A Guardrail's event: a :class:`smarter.apps.guardrail.models.GuardrailEvent`, a record of what it did to a prompt.
+         * @description A Guardrail's event: a :class:`smarter.apps.backoffice.guardrail.models.GuardrailEvent`, a record of what it did to a prompt.
          *
          *     Its keys are snake_case: the serializer that the api used was not camelCase.
          */
@@ -4225,7 +5351,7 @@ export interface components {
         };
         /**
          * GuardrailApiGuardrail
-         * @description A Guardrail: a :class:`smarter.apps.guardrail.models.Guardrail`.
+         * @description A Guardrail: a :class:`smarter.apps.backoffice.guardrail.models.Guardrail`.
          */
         GuardrailApiGuardrail: {
             /**
@@ -4355,6 +5481,12 @@ export interface components {
              */
             severity: number;
             /**
+             * Sharing
+             * @description MetaDataWithOwnershipModel.sharing: who may see it.
+             * @enum {string}
+             */
+            sharing: "private" | "shared";
+            /**
              * Stage
              * @description What the Guardrail checks: the user's message, the LLM's reply, or both.
              * @enum {string}
@@ -4423,7 +5555,7 @@ export interface components {
          * @description Role an LLMClient (Harness) plays within an Orchestrator.
          *
          *     Values must stay aligned with
-         *     smarter.apps.orchestrator.models.OrchestratorHarness.Role.
+         *     smarter.apps.backoffice.orchestrator.models.OrchestratorHarness.Role.
          * @enum {string}
          */
         HarnessRole: "planner" | "executor" | "critic" | "router" | "summarizer" | "tool_caller";
@@ -4572,7 +5704,7 @@ export interface components {
         JsonValue: unknown;
         /**
          * LLMClientApiCustomDomain
-         * @description A custom domain of an LLMClient: a :class:`smarter.apps.customdomain.models.CustomDomain`.
+         * @description A custom domain of an LLMClient: a :class:`smarter.apps.core.customdomain.models.CustomDomain`.
          */
         LLMClientApiCustomDomain: {
             /**
@@ -4616,6 +5748,12 @@ export interface components {
              */
             name: string;
             /**
+             * Sharing
+             * @description MetaDataWithOwnershipModel.sharing: who may see it.
+             * @enum {string}
+             */
+            sharing: "private" | "shared";
+            /**
              * Updatedat
              * @description TimestampedModel.updated_at.
              * @default null
@@ -4652,7 +5790,7 @@ export interface components {
         };
         /**
          * LLMClientApiExtension
-         * @description An extension of an LLMClient: a :class:`smarter.apps.llmclient.models.LLMClientExtensions`.
+         * @description An extension of an LLMClient: a :class:`smarter.apps.frontoffice.llmclient.models.LLMClientExtensions`.
          */
         LLMClientApiExtension: {
             /**
@@ -4706,7 +5844,7 @@ export interface components {
         };
         /**
          * LLMClientApiKey
-         * @description An api key of an LLMClient: a :class:`smarter.apps.llmclient.models.LLMClientAPIKey`.
+         * @description An api key of an LLMClient: a :class:`smarter.apps.frontoffice.llmclient.models.LLMClientAPIKey`.
          */
         LLMClientApiKey: {
             /**
@@ -4740,13 +5878,27 @@ export interface components {
         };
         /**
          * LLMClientApiLLMClient
-         * @description An LLMClient: a :class:`smarter.apps.llmclient.models.LLMClient`, with its related rows and its urls.
+         * @description An LLMClient: a :class:`smarter.apps.frontoffice.llmclient.models.LLMClient`, with its related rows and its urls.
          *
          *     Its ``extensions``, ``plugins``, ``custom_domains`` and ``api_keys`` are inline, and its urls and
          *     hosts are computed, as the LLMClient's properties compute them for the platform that serves the
          *     request.
          */
         LLMClientApiLLMClient: {
+            /**
+             * Actions
+             * @description LLMClient.actions: the things that the LLM may do outside the chat, e.g. send an email, the manifest's spec.config.actions, or null for none.
+             * @default null
+             */
+            actions: {
+                [key: string]: components["schemas"]["JsonValue"];
+            } | null;
+            /**
+             * Agentsmaxperconversation
+             * @description LLMClient.agents_max_per_conversation: how many questions a conversation may ask the LLMClients that this one asks, the manifest's spec.config.agents.maxPerConversation, or null when it asks none.
+             * @default null
+             */
+            agentsMaxPerConversation: number | null;
             /**
              * Allowedorigins
              * @description LLMClient.allowed_origins: the CORS origins of its pages.
@@ -4780,7 +5932,7 @@ export interface components {
             /**
              * Appfileattachment
              * @description LLMClient.app_file_attachment.
-             * @default null
+             * @default true
              */
             appFileAttachment: boolean | null;
             /**
@@ -4808,6 +5960,36 @@ export interface components {
              */
             appWelcomeMessage: string | null;
             /**
+             * Approval
+             * @description LLMClient.approval: the tool calls that an approver must allow, and who approves them, the manifest's spec.config.approval, or null for the defaults.
+             * @default null
+             */
+            approval: {
+                [key: string]: components["schemas"]["JsonValue"];
+            } | null;
+            /**
+             * Authenticationaudience
+             * @description LLMClient.authentication_audience: the audience of the users' tokens.
+             */
+            authenticationAudience: string;
+            /**
+             * Authenticationissuer
+             * @description LLMClient.authentication_issuer: the url of the identity provider of the users' tokens.
+             */
+            authenticationIssuer: string;
+            /**
+             * Authenticationmode
+             * @description LLMClient.authentication_mode: whether a chat session may or must have a known user.
+             * @enum {string}
+             */
+            authenticationMode: "anonymous" | "optional" | "required";
+            /**
+             * Authenticationsecret
+             * @description LLMClient.authentication_secret: the id of the Secret that signs the users' tokens.
+             * @default null
+             */
+            authenticationSecret: number | null;
+            /**
              * Baseapidomain
              * @description The platform's api domain, e.g. api.example.com.
              * @default null
@@ -4824,6 +6006,14 @@ export interface components {
              * @description Whether the requesting user may delete the LLMClient now: they own it, and nothing depends on it.
              */
             canDelete: boolean;
+            /**
+             * Compaction
+             * @description LLMClient.compaction: how a long conversation is compacted, its budget of tokens, threshold, the turns that it keeps and the model that writes its summaries, the manifest's spec.config.compaction, or null for the defaults.
+             * @default null
+             */
+            compaction: {
+                [key: string]: components["schemas"]["JsonValue"];
+            } | null;
             /**
              * Createdat
              * @description TimestampedModel.created_at.
@@ -4920,10 +6110,28 @@ export interface components {
              */
             dnsVerificationStatus: ("Verifying" | "Not Verified" | "Verified" | "Failed") | null;
             /**
+             * Experiment
+             * @description LLMClient.experiment: its A/B test, the manifest's spec.config.experiment, or null for none.
+             * @default null
+             */
+            experiment: {
+                [key: string]: components["schemas"]["JsonValue"];
+            } | null;
+            /**
              * Extensions
              * @description The LLMClient's extensions.
              */
             extensions: components["schemas"]["LLMClientApiExtension"][];
+            /**
+             * Feedbackbuttons
+             * @description LLMClient.feedback_buttons: whether the chat shows like and dislike buttons.
+             */
+            feedbackButtons: boolean;
+            /**
+             * Feedbackswipe
+             * @description LLMClient.feedback_swipe: whether dragging a message likes or dislikes it.
+             */
+            feedbackSwipe: boolean;
             /**
              * Guardrails
              * @description The LLMClient's guardrails.
@@ -4946,6 +6154,12 @@ export interface components {
              */
             id: number;
             /**
+             * Interview
+             * @description LLMClient.interview: the id of the Interview that the chat holds with each person.
+             * @default null
+             */
+            interview: number | null;
+            /**
              * Isauthenticationrequired
              * @description Whether prompting the LLMClient requires an api key.
              */
@@ -4962,6 +6176,22 @@ export interface components {
              */
             mcpclients: components["schemas"]["LLMClientApiMCPClientRef"][];
             /**
+             * Media
+             * @description LLMClient.media: the LLMClient's images, speech, transcription and attachments, with each one's provider, model and settings, the manifest's spec.config.media, or null for none.
+             * @default null
+             */
+            media: {
+                [key: string]: components["schemas"]["JsonValue"];
+            } | null;
+            /**
+             * Memory
+             * @description LLMClient.memory: the facts that it remembers about its visitors, the manifest's spec.config.memory, or null for none.
+             * @default null
+             */
+            memory: {
+                [key: string]: components["schemas"]["JsonValue"];
+            } | null;
+            /**
              * Name
              * @description MetaDataModel.name, in snake_case.
              */
@@ -4971,6 +6201,14 @@ export interface components {
              * @description The LLMClient's plugins.
              */
             plugins: components["schemas"]["LLMClientApiPluginRef"][];
+            /**
+             * Profile
+             * @description LLMClient.profile: the profiles of its visitors' tastes, the manifest's spec.config.profile, or null for none.
+             * @default null
+             */
+            profile: {
+                [key: string]: components["schemas"]["JsonValue"];
+            } | null;
             /**
              * Provider
              * @description LLMClient.provider: the LLM provider, e.g. openai.
@@ -5000,6 +6238,12 @@ export interface components {
              * @default null
              */
             sandboxUrl: string | null;
+            /**
+             * Sharing
+             * @description MetaDataWithOwnershipModel.sharing: who may see it.
+             * @enum {string}
+             */
+            sharing: "private" | "shared";
             /**
              * Staffonly
              * @description LLMClient.staff_only: whether only the platform's own staff may see and use it.
@@ -5097,7 +6341,7 @@ export interface components {
         };
         /**
          * LLMClientApiPlugin
-         * @description A plugin of an LLMClient: a :class:`smarter.apps.llmclient.models.LLMClientPlugin`, with the plugin's metadata.
+         * @description A plugin of an LLMClient: a :class:`smarter.apps.frontoffice.llmclient.models.LLMClientPlugin`, with the plugin's metadata.
          */
         LLMClientApiPlugin: {
             /**
@@ -5287,7 +6531,7 @@ export interface components {
         };
         /**
          * LLMHostApiLLMHost
-         * @description A self-hosted LLM: a :class:`smarter.apps.llmhost.models.LLMHost`.
+         * @description A self-hosted LLM: a :class:`smarter.apps.backoffice.llmhost.models.LLMHost`.
          */
         LLMHostApiLLMHost: {
             /**
@@ -5487,6 +6731,12 @@ export interface components {
              * @description The model's name in its api's requests.
              */
             servedModelName: string;
+            /**
+             * Sharing
+             * @description MetaDataWithOwnershipModel.sharing: who may see it.
+             * @enum {string}
+             */
+            sharing: "private" | "shared";
             /**
              * Spec
              * @description The manifest's spec, as it was applied. See SAMLLMHost.
@@ -5881,7 +7131,7 @@ export interface components {
         MCPClientApiErrorResponse: components["schemas"]["MCPClientApiStatusError"] | components["schemas"]["RestApiErrorResponse"];
         /**
          * MCPClientApiMCPClient
-         * @description An MCPClient: a :class:`smarter.apps.mcpclient.models.MCPClient`.
+         * @description An MCPClient: a :class:`smarter.apps.backoffice.mcpclient.models.MCPClient`.
          *
          *     Its credentials are their Secret's name.
          */
@@ -6048,6 +7298,12 @@ export interface components {
              */
             ready: boolean;
             /**
+             * Requireapproval
+             * @description Glob patterns of the tools whose every call waits for an approver of the LLMClient's account.
+             * @default null
+             */
+            requireApproval: string[] | null;
+            /**
              * Requireconfirmation
              * @description Glob patterns of the tools that run only after the user allows each call.
              * @default null
@@ -6060,6 +7316,11 @@ export interface components {
              */
             rfc1034CompliantName: string | null;
             /**
+             * Senduserid
+             * @description Whether the id of the chat's signed-in user is sent to the MCP server with each tool call, and its tools are offered only in authenticated sessions.
+             */
+            sendUserId: boolean;
+            /**
              * Servername
              * @description The name that the server reported.
              * @default null
@@ -6071,6 +7332,12 @@ export interface components {
              * @default null
              */
             serverVersion: string | null;
+            /**
+             * Sharing
+             * @description MetaDataWithOwnershipModel.sharing: who may see it.
+             * @enum {string}
+             */
+            sharing: "private" | "shared";
             /**
              * Status
              * @description The result of the last connection.
@@ -6123,7 +7390,7 @@ export interface components {
          * MCPClientApiOAuth
          * @description An MCPClient's ``oauth`` field: its manifest's settings, and its authorization server once it is authorized.
          *
-         *     It is stored as this model dumps it, and never holds a token: see :mod:`smarter.apps.mcpclient.oauth`.
+         *     It is stored as this model dumps it, and never holds a token: see :mod:`smarter.apps.backoffice.mcpclient.oauth`.
          */
         MCPClientApiOAuth: {
             config?: components["schemas"]["MCPClientApiOAuthConfig"];
@@ -6537,17 +7804,113 @@ export interface components {
             tools: components["schemas"]["MCPClientApiTool"][];
         };
         /**
+         * NextResponse
+         * @description The next operation, or null if there is none yet, in which case the CLI polls again.
+         */
+        NextResponse: {
+            operation: components["schemas"]["Operation"] | null;
+        };
+        /**
+         * Operation
+         * @description An operation for the CLI to perform in the folder.
+         */
+        Operation: {
+            /**
+             * Command
+             * @description The command, for bash. It runs in the folder.
+             * @default
+             */
+            command: string;
+            /**
+             * Content
+             * @description The file's new text, for write.
+             * @default
+             */
+            content: string;
+            /**
+             * Expecteddigest
+             * @description The digest that the file must have, or empty if there must be no file. Null checks nothing.
+             * @default null
+             */
+            expectedDigest: string | null;
+            /** Id */
+            id: string;
+            /**
+             * Isalways
+             * @description Whether they agreed to it for good, which adds a rule for exactly this command.
+             * @default false
+             */
+            isAlways: boolean;
+            /**
+             * Isapproved
+             * @description Whether the person agreed to it, in the chat or the page.
+             * @default false
+             */
+            isApproved: boolean;
+            /**
+             * Kind
+             * @enum {string}
+             */
+            kind: "read" | "write" | "delete" | "bash";
+            /**
+             * Path
+             * @description The file's path in the folder, for read, write and delete.
+             * @default
+             */
+            path: string;
+            /**
+             * Timeoutseconds
+             * @default 30
+             */
+            timeoutSeconds: number;
+        };
+        /**
+         * OperationResult
+         * @description The outcome of an operation.
+         */
+        OperationResult: {
+            /**
+             * Content
+             * @description The file's text.
+             * @default null
+             */
+            content: string | null;
+            /**
+             * Exitcode
+             * @description The command's.
+             * @default null
+             */
+            exitCode: number | null;
+            /**
+             * Message
+             * @description Why, for every status but done.
+             * @default
+             */
+            message: string;
+            /**
+             * Output
+             * @description What the command printed.
+             * @default
+             */
+            output: string;
+            /**
+             * Status
+             * @enum {string}
+             */
+            status: "done" | "ask" | "denied" | "refused" | "changed" | "failed" | "timeout";
+        };
+        /**
          * OrchestrationStrategy
          * @description Coordination pattern the Orchestrator applies across its member LLMClients.
          *
          *     Values must stay aligned with
-         *     smarter.apps.orchestrator.models.OrchestrationStrategy.
+         *     smarter.apps.backoffice.orchestrator.models.OrchestrationStrategy.
          * @enum {string}
          */
         OrchestrationStrategy: "sequential" | "parallel" | "supervisor" | "router" | "semantic_router" | "voting" | "debate";
         /**
          * OrchestratorApiOrchestrator
-         * @description An Orchestrator, a multi-agent workflow over LLMClients: a :class:`smarter.apps.orchestrator.models.Orchestrator`.
+         * @description An Orchestrator, a multi-agent workflow over LLMClients: a :class:`smarter.apps.backoffice.orchestrator.models.Orchestrator`.
          */
         OrchestratorApiOrchestrator: {
             /**
@@ -6617,6 +7980,12 @@ export interface components {
              */
             name: string;
             /**
+             * Sharing
+             * @description MetaDataWithOwnershipModel.sharing: who may see it.
+             * @enum {string}
+             */
+            sharing: "private" | "shared";
+            /**
              * Strategy
              * @description Orchestrator.strategy: how its LLMClients collaborate.
              * @enum {string}
@@ -6641,6 +8010,34 @@ export interface components {
              * @default null
              */
             version: string | null;
+        };
+        /**
+         * OrchestratorApiPlanStep
+         * @description One step of the plan that a ``supervisor``'s planner wrote.
+         */
+        OrchestratorApiPlanStep: {
+            /**
+             * After
+             * @description The keys of the steps that it builds on.
+             */
+            after?: string[];
+            /**
+             * Key
+             * @description The step's own name in the plan.
+             */
+            key: string;
+            /**
+             * Llmclient
+             * @description The name of the LLMClient that does it.
+             */
+            llmclient: string;
+            /** @description What became of it. */
+            status: components["schemas"]["PlanStepStatus"];
+            /**
+             * Title
+             * @description What the step does, in a few words.
+             */
+            title: string;
         };
         /**
          * OrchestratorApiRun
@@ -6689,6 +8086,17 @@ export interface components {
              */
             orchestrator: number;
             /**
+             * Plan
+             * @description The plan that a supervisor's planner wrote, or empty.
+             */
+            plan?: components["schemas"]["OrchestratorApiPlanStep"][];
+            /**
+             * Question
+             * @description What a waiting run asks the person who started it, or empty.
+             * @default
+             */
+            question: string;
+            /**
              * Result
              * @description The run's result: its last step's text, once it succeeded.
              * @default null
@@ -6710,7 +8118,7 @@ export interface components {
              * @description OrchestrationRun.status.
              * @enum {string}
              */
-            status: "pending" | "running" | "succeeded" | "failed" | "cancelled" | "max_iterations_exceeded";
+            status: "pending" | "running" | "waiting" | "succeeded" | "failed" | "cancelled" | "max_iterations_exceeded";
             /**
              * Steps
              * @description Its steps, in order.
@@ -6742,7 +8150,7 @@ export interface components {
             accountNumber: string;
             /**
              * Createdat
-             * @description When the step ended.
+             * @description When the step started.
              * @default null
              */
             createdAt: string | null;
@@ -6773,7 +8181,7 @@ export interface components {
              * @description OrchestrationStep.status.
              * @enum {string}
              */
-            status: "succeeded" | "failed" | "skipped";
+            status: "running" | "succeeded" | "failed" | "skipped";
         };
         /**
          * Parameter
@@ -6825,11 +8233,25 @@ export interface components {
          */
         ParameterType: "string" | "number" | "integer" | "boolean" | "object" | "array" | "null";
         /**
+         * PermissionRules
+         * @description The ``permissions`` object of the settings file.
+         *
+         *     Claude Code defines further settings, which App Builder ignores.
+         */
+        PermissionRules: {
+            /** Allow */
+            allow?: string[];
+            /** Ask */
+            ask?: string[];
+            /** Deny */
+            deny?: string[];
+        };
+        /**
          * PipelineDisposition
          * @description Final verdict the pipeline hands back to the Harness.
          *
          *     Ordered from least to most severe; see
-         *     :data:`smarter.apps.guardrail.services.pipeline._DISPOSITION_PRECEDENCE`
+         *     :data:`smarter.apps.backoffice.guardrail.services.pipeline._DISPOSITION_PRECEDENCE`
          *     for how multiple triggered guardrails are folded into one value.
          *
          *     :cvar ALLOWED: No guardrail triggered, or only guardrails in monitor mode, or with
@@ -6844,8 +8266,14 @@ export interface components {
          */
         PipelineDisposition: "allowed" | "flagged" | "redacted" | "transformed" | "blocked" | "escalated";
         /**
+         * PlanStepStatus
+         * @description The status of a step in a plan.
+         * @enum {string}
+         */
+        PlanStepStatus: "planned" | "running" | "succeeded" | "failed" | "cancelled";
+        /**
          * PluginApiPluginMeta
-         * @description A plugin's metadata: a :class:`smarter.apps.llmtool.models.PluginMeta`.
+         * @description A plugin's metadata: a :class:`smarter.apps.backoffice.llmtool.models.PluginMeta`.
          */
         PluginApiPluginMeta: {
             /**
@@ -6904,12 +8332,18 @@ export interface components {
              * @description PluginMeta.plugin_class.
              * @enum {string}
              */
-            pluginClass: "api" | "skill" | "sql" | "static" | "websearch" | "imagesearch";
+            pluginClass: "static" | "api" | "skill" | "sql" | "websearch" | "imagesearch" | "filelibrary";
             /**
              * Ready
              * @description Whether the plugin has the data and configuration that it needs.
              */
             ready: boolean;
+            /**
+             * Sharing
+             * @description MetaDataWithOwnershipModel.sharing: who may see it.
+             * @enum {string}
+             */
+            sharing: "private" | "shared";
             /**
              * Tags
              * @description MetaDataModel.tags, by name.
@@ -6931,6 +8365,199 @@ export interface components {
             version: string | null;
         };
         /**
+         * PromptChatApiAnthropicMessage
+         * @description A turn of a conversation, in the format of Anthropic's Messages api.
+         *
+         *     The api has no system or tool messages: the system prompt is the request's ``system``, an assistant's tool calls
+         *     are its ``tool_use`` blocks, and the tools' results are ``tool_result`` blocks of the user's turn that follows.
+         */
+        PromptChatApiAnthropicMessage: {
+            /**
+             * Content
+             * @description The turn's text, or its blocks: text, image, tool_use and tool_result blocks.
+             */
+            content: string | {
+                [key: string]: components["schemas"]["JsonValue"];
+            }[];
+            /**
+             * Role
+             * @description Whose turn it is.
+             * @enum {string}
+             */
+            role: "user" | "assistant";
+        } & {
+            [key: string]: unknown;
+        };
+        /**
+         * PromptChatApiAnthropicRequest
+         * @description The chat session's conversation, as the body of a request to Anthropic's ``v1/messages`` api.
+         *
+         *     It is what Smarter sends a Provider whose ``api`` is ``anthropic-messages`` (ADR-045): the conversation of
+         *     :class:`PromptChatApiProviderRequest`, translated, without any of Smarter's own content. It can be sent with curl,
+         *     with the Provider's api key and the ``anthropic-version`` header. Fields without a value are left out.
+         */
+        PromptChatApiAnthropicRequest: {
+            /**
+             * Max Tokens
+             * @description The most tokens that the answer may have, which the api requires.
+             */
+            max_tokens: number;
+            /**
+             * Messages
+             * @description The conversation's turns, the user's and the assistant's in turn.
+             */
+            messages?: components["schemas"]["PromptChatApiAnthropicMessage"][];
+            /**
+             * Model
+             * @description The LLM's model, e.g. claude-opus-5-5.
+             * @default null
+             */
+            model: string | null;
+            /**
+             * Output Config
+             * @description The effort of the answer, e.g. {"effort": "low"}.
+             * @default null
+             */
+            output_config: {
+                [key: string]: components["schemas"]["JsonValue"];
+            } | null;
+            /**
+             * System
+             * @description The system prompt.
+             * @default null
+             */
+            system: string | null;
+            /**
+             * Tool Choice
+             * @description {"type": "auto"}, when the request has tools.
+             * @default null
+             */
+            tool_choice: {
+                [key: string]: components["schemas"]["JsonValue"];
+            } | null;
+            /**
+             * Tools
+             * @description The tools that the LLM may call: a name, a description and an input_schema each.
+             * @default null
+             */
+            tools: {
+                [key: string]: components["schemas"]["JsonValue"];
+            }[] | null;
+        } & {
+            [key: string]: unknown;
+        };
+        /**
+         * PromptChatApiAttachment
+         * @description A file that the person attached to a message, as Smarter Chat shows it.
+         */
+        PromptChatApiAttachment: {
+            /**
+             * Error
+             * @description Why the file can't be read, in words for the person.
+             * @default null
+             */
+            error: string | null;
+            /**
+             * Height
+             * @description An image's height, in pixels.
+             * @default null
+             */
+            height: number | null;
+            /**
+             * Kind
+             * @description Whether the LLM sees the file as an image, or reads its text. Null until it is ready.
+             * @default null
+             */
+            kind: ("image" | "document") | null;
+            /**
+             * Name
+             * @description The file's name, e.g. budget.xlsx.
+             * @default null
+             */
+            name: string | null;
+            /**
+             * Number
+             * @description The file's number in the conversation, once it is sent, counting from 1.
+             * @default null
+             */
+            number: number | null;
+            /**
+             * Size
+             * @description The file's size, in bytes.
+             * @default null
+             */
+            size: number | null;
+            /**
+             * Status
+             * @description Whether Smarter has prepared the file for the LLM.
+             * @default ready
+             * @enum {string}
+             */
+            status: "processing" | "ready" | "failed";
+            /**
+             * Token
+             * @description The file's token, by which the chat names it.
+             */
+            token: string;
+            /**
+             * Url
+             * @description The link that shows the image, or downloads the document.
+             * @default null
+             */
+            url: string | null;
+            /**
+             * Width
+             * @description An image's width, in pixels.
+             * @default null
+             */
+            width: number | null;
+        } & {
+            [key: string]: unknown;
+        };
+        /**
+         * PromptChatApiAttachmentRequest
+         * @description The attachment api's request body, once a file is uploaded: which files are ready, or which one to delete.
+         *
+         *     The upload itself is a form (``multipart/form-data``), whose ``file`` is the file.
+         */
+        PromptChatApiAttachmentRequest: {
+            /**
+             * Session Key
+             * @description The chat session's key, unless the session_key query parameter has it.
+             * @default null
+             */
+            session_key: string | null;
+            /**
+             * Smarter Attachments
+             * @description The tokens of the files that the chat asks about.
+             */
+            smarter_attachments?: string[];
+            /**
+             * Smarter Remove Attachment
+             * @description The token of a file to delete, which the person removed before they sent it.
+             * @default null
+             */
+            smarter_remove_attachment: string | null;
+        } & {
+            [key: string]: unknown;
+        };
+        /**
+         * PromptChatApiAttachmentResponse
+         * @description The attachment api's response: the uploaded file, or the files that the chat asked about.
+         */
+        PromptChatApiAttachmentResponse: {
+            /**
+             * Api
+             * @description The api version, e.g. "smarter.sh/v1".
+             */
+            api: string;
+            data: components["schemas"]["PromptChatApiSmarterAttachments"];
+            /** @description The journal's command and thing. */
+            metadata?: components["schemas"]["PromptChatApiJournalMetadata"];
+        } & {
+            [key: string]: unknown;
+        };
+        /**
          * PromptChatApiAudioPart
          * @description A message's audio part.
          */
@@ -6941,6 +8568,86 @@ export interface components {
              * @enum {string}
              */
             type: "input_audio";
+        } & {
+            [key: string]: unknown;
+        };
+        /**
+         * PromptChatApiCart
+         * @description An order's cart, which an Interview's cart step fills from a Catalog, and Smarter prices.
+         *
+         *     The chat may show it beside the conversation. Its amounts are decimals written as strings, e.g. '33.50', so that
+         *     they are exact.
+         */
+        PromptChatApiCart: {
+            /**
+             * Currency
+             * @description The ISO 4217 code of the prices' currency.
+             */
+            currency: string;
+            /**
+             * Lines
+             * @description The lines, in the order added.
+             */
+            lines?: components["schemas"]["PromptChatApiCartLine"][];
+            /**
+             * Subtotal
+             * @description The sum of the lines' totals: a decimal.
+             */
+            subtotal: string;
+        } & {
+            [key: string]: unknown;
+        };
+        /**
+         * PromptChatApiCartLine
+         * @description One line of an order's cart: an item, its choices, how many, and what it costs.
+         */
+        PromptChatApiCartLine: {
+            /**
+             * Item Id
+             * @description The item's id in the Catalog.
+             */
+            item_id: string;
+            /**
+             * Line Id
+             * @description The line's id, by which the LLM changes or removes it.
+             */
+            line_id: number;
+            /**
+             * Name
+             * @description The item's name.
+             */
+            name: string;
+            /**
+             * Note
+             * @description What the person asked for that no option covers.
+             * @default
+             */
+            note: string;
+            /**
+             * Options
+             * @description The options that it picked, each with its group's name, e.g. 'Size: Large'.
+             */
+            options?: string[];
+            /**
+             * Quantity
+             * @description How many of it.
+             */
+            quantity: number;
+            /**
+             * Removals
+             * @description The ingredients that it leaves off.
+             */
+            removals?: string[];
+            /**
+             * Total
+             * @description The unit price times the quantity: a decimal.
+             */
+            total: string;
+            /**
+             * Unit Price
+             * @description What one costs, with its options: a decimal, e.g. '16.75'.
+             */
+            unit_price: string;
         } & {
             [key: string]: unknown;
         };
@@ -7063,8 +8770,14 @@ export interface components {
          */
         PromptChatApiConfigRequest: {
             /**
+             * New Session
+             * @description Start a new session, rather than continue an authenticated user's latest one.
+             * @default false
+             */
+            new_session: boolean;
+            /**
              * Session Key
-             * @description The chat session's key, or empty for a new session.
+             * @description The chat session's key. Without one, an authenticated user's latest session continues, and anyone else starts a new one.
              * @default null
              */
             session_key: string | null;
@@ -7084,6 +8797,150 @@ export interface components {
             data: components["schemas"]["PromptChatApiConfig"];
             /** @description The journal's command and thing. */
             metadata?: components["schemas"]["PromptChatApiJournalMetadata"];
+        } & {
+            [key: string]: unknown;
+        };
+        /**
+         * PromptChatApiContentChoice
+         * @description A question that the LLM or an Interview asks: the value of a ``smarter_content_choice`` key.
+         *
+         *     A ``pair`` is two things to compare, of which the person picks one, both or neither. A ``multiple_choice`` question
+         *     has 2 to 10 options. An Interview's steps also ask for a ``rating``, whose pick is a number from 1 to ``scale``,
+         *     or a ``text``, whose answer is the person's own (``other``), or show ``content``, which is answered with no
+         *     picks once the person has read it. A checklist's ``check`` picks exactly one of its options (pass, fail and doesn't
+         *     apply), and its ``other`` is the person's note, which a failure requires. The client answers with :class:`PromptChatApiContentChoiceAnswer`, in the
+         *     session's next prompt.
+         */
+        PromptChatApiContentChoice: {
+            /**
+             * Allow No Opinion
+             * @description Whether the person may answer a pair that they have no opinion either way, beside one, both or neither.
+             * @default false
+             */
+            allow_no_opinion: boolean;
+            /**
+             * Allow Other
+             * @description Whether the person may write an answer of their own.
+             * @default false
+             */
+            allow_other: boolean;
+            /**
+             * @description The person's answer, if its status is answered.
+             * @default null
+             */
+            answer: components["schemas"]["PromptChatApiContentChoiceAnswer"] | null;
+            /**
+             * Kind
+             * @enum {string}
+             */
+            kind: "pair" | "multiple_choice" | "rating" | "text" | "content" | "check";
+            /**
+             * Max Picks
+             * @description The most options that the person may pick. An answer of their own counts as one.
+             */
+            max_picks: number;
+            /**
+             * Min Picks
+             * @description The fewest options that the person may pick.
+             */
+            min_picks: number;
+            /**
+             * Options
+             * @description The options, numbered from 1.
+             */
+            options: components["schemas"]["PromptChatApiContentChoiceOption"][];
+            /** Question */
+            question: string;
+            /**
+             * Scale
+             * @description The highest number of a rating. Null for anything else.
+             * @default null
+             */
+            scale: number | null;
+            /**
+             * Side By Side
+             * @description Whether it is a pair of answers to the person's message, one of which an A/B test's variant wrote. The chat shows it in place of the message, and the person answers it with the feedback api.
+             * @default false
+             */
+            side_by_side: boolean;
+            /**
+             * Smarter Message Id
+             * @description The id of the LLM's message that asked it, which the message has under the same key.
+             */
+            smarter_message_id: string;
+            /**
+             * Status
+             * @default waiting
+             * @enum {string}
+             */
+            status: "waiting" | "answered" | "skipped";
+        } & {
+            [key: string]: unknown;
+        };
+        /**
+         * PromptChatApiContentChoiceAnswer
+         * @description A person's answer to a question that the LLM asked: the value of a ``smarter_content_choice_answer`` key.
+         */
+        PromptChatApiContentChoiceAnswer: {
+            /**
+             * No Opinion
+             * @description The person has no opinion either way about a pair whose allow_no_opinion is true. Its picks are then an empty list.
+             * @default false
+             */
+            no_opinion: boolean;
+            /**
+             * Other
+             * @description The answer that the person wrote themselves, if the question allows one. The prompt's message must contain it, because that is where the LLM reads it.
+             * @default
+             */
+            other: string;
+            /**
+             * Picks
+             * @description The numbers of the options that the person picked, from 1. For a pair, both are [1, 2], and neither is an empty list.
+             */
+            picks: number[];
+            /**
+             * Smarter Message Id
+             * @description The id of the LLM's message that asked the question.
+             */
+            smarter_message_id: string;
+        } & {
+            [key: string]: unknown;
+        };
+        /**
+         * PromptChatApiContentChoiceOption
+         * @description One of the options of a question that the LLM asks.
+         */
+        PromptChatApiContentChoiceOption: {
+            /**
+             * Content
+             * @description One of a pair, in full, in Markdown. Empty for a multiple choice question.
+             * @default
+             */
+            content: string;
+            /**
+             * Currency
+             * @description The ISO 4217 code of the price's currency, e.g. USD. Null without a price.
+             * @default null
+             */
+            currency: string | null;
+            /**
+             * Max Quantity
+             * @description How many of it the person may pick, by picking its number that many times: an order's item. Null for 1.
+             * @default null
+             */
+            max_quantity: number | null;
+            /**
+             * Price
+             * @description What one of it costs, in currency: an order's item. Null for anything else.
+             * @default null
+             */
+            price: number | null;
+            /**
+             * Title
+             * @description The option's short name.
+             */
+            title: string;
         } & {
             [key: string]: unknown;
         };
@@ -7127,6 +8984,40 @@ export interface components {
             [key: string]: unknown;
         };
         /**
+         * PromptChatApiExperimentVariant
+         * @description The variant of the LLMClient's A/B test that answered: the value of a ``smarter_experiment`` key.
+         *
+         *     In a split test, it is the variant that answers the session. In a side-by-side test, it is the variant that wrote
+         *     the second answer of the pair that the response shows, if it shows one. The chat doesn't show it. It is in the
+         *     response so that the journal records which settings wrote each answer.
+         */
+        PromptChatApiExperimentVariant: {
+            /**
+             * Experiment
+             * @description The name of the A/B test, the manifest's spec.config.experiment.name.
+             */
+            experiment: string;
+            /**
+             * Model
+             * @description The model that wrote the variant's answer.
+             * @default null
+             */
+            model: string | null;
+            /**
+             * Temperature
+             * @description The temperature of the variant's request.
+             * @default null
+             */
+            temperature: number | null;
+            /**
+             * Variant
+             * @description 'a', the LLMClient's own settings, or the name of one of the variants.
+             */
+            variant: string;
+        } & {
+            [key: string]: unknown;
+        };
+        /**
          * PromptChatApiExtensionList
          * @description The LLMClient's extensions.
          *
@@ -7136,6 +9027,85 @@ export interface components {
             /** Extensions */
             extensions?: components["schemas"]["PromptChatApiLLMClientExtension"][];
             meta_data: components["schemas"]["PromptChatApiListMetaData"];
+        } & {
+            [key: string]: unknown;
+        };
+        /**
+         * PromptChatApiFeedback
+         * @description A person's like or dislike of one of the LLM's messages: the value of a ``smarter_feedback`` key.
+         */
+        PromptChatApiFeedback: {
+            /**
+             * Smarter Message Id
+             * @description The message's id, which the message has under the same key.
+             */
+            smarter_message_id: string;
+            /**
+             * Vote
+             * @description like or dislike, or null when the person withdraws their vote.
+             */
+            vote: ("like" | "dislike" | "neutral") | null;
+        } & {
+            [key: string]: unknown;
+        };
+        /**
+         * PromptChatApiFeedbackRequest
+         * @description The feedback api's request body: a person's vote on one of the LLM's messages, which replaces their last.
+         */
+        PromptChatApiFeedbackRequest: {
+            /**
+             * Session Key
+             * @description The chat session's key, unless the session_key query parameter has it.
+             * @default null
+             */
+            session_key: string | null;
+            smarter_feedback: components["schemas"]["PromptChatApiFeedback"];
+        } & {
+            [key: string]: unknown;
+        };
+        /**
+         * PromptChatApiFeedbackResponse
+         * @description The feedback api's response.
+         *
+         *     It is the vote, as it was saved, the side-by-side pair, with the person's pick, or whether the visitor's profile
+         *     was deleted.
+         */
+        PromptChatApiFeedbackResponse: {
+            /**
+             * Api
+             * @description The api version, e.g. "smarter.sh/v1".
+             */
+            api: string;
+            /** Data */
+            data: components["schemas"]["PromptChatApiSmarterFeedback"] | components["schemas"]["PromptChatApiSmarterContentChoice"] | components["schemas"]["PromptChatApiSmarterForgotten"];
+            /** @description The journal's command and thing. */
+            metadata?: components["schemas"]["PromptChatApiJournalMetadata"];
+        } & {
+            [key: string]: unknown;
+        };
+        /**
+         * PromptChatApiFeedbackSettings
+         * @description How people say whether they like one of the LLM's messages: the manifest's ``spec.config.feedback``.
+         */
+        PromptChatApiFeedbackSettings: {
+            /**
+             * Buttons
+             * @description Show a like and a dislike button beneath each of them.
+             * @default false
+             */
+            buttons: boolean;
+            /**
+             * Profile
+             * @description The LLMClient keeps something about the visitors who agree to it: a profile of their tastes, from their likes and dislikes (the manifest's spec.config.profile), or facts that they told it (spec.config.memory). The chat then offers to forget the visitor.
+             * @default false
+             */
+            profile: boolean;
+            /**
+             * Swipe
+             * @description Dragging one to the right likes it, and to the left dislikes it.
+             * @default false
+             */
+            swipe: boolean;
         } & {
             [key: string]: unknown;
         };
@@ -7177,6 +9147,31 @@ export interface components {
             [key: string]: unknown;
         };
         /**
+         * PromptChatApiForgetRequest
+         * @description The feedback api's request body that asks the LLMClient to forget the visitor.
+         *
+         *     It deletes the visitor's profile, and the facts that the LLMClient remembers about them.
+         *
+         *     The visitor is the one whom the request's ``X-Smarter-Visitor`` header, or its user's token, names. Their chat
+         *     sessions and votes stay, and no longer name them.
+         */
+        PromptChatApiForgetRequest: {
+            /**
+             * Session Key
+             * @description The chat session's key, unless the session_key query parameter has it.
+             * @default null
+             */
+            session_key: string | null;
+            /**
+             * Smarter Forget Me
+             * @description Always true.
+             * @constant
+             */
+            smarter_forget_me: true;
+        } & {
+            [key: string]: unknown;
+        };
+        /**
          * PromptChatApiFunctionCall
          * @description The function that an assistant message calls.
          */
@@ -7200,10 +9195,30 @@ export interface components {
          */
         PromptChatApiHistory: {
             /**
+             * @description The tool call that waits for one of the LLMClient's approvers, if one does. The chat accepts no new message until it is decided, and may cancel it, which denies it.
+             * @default null
+             */
+            approval: components["schemas"]["PromptChatApiToolConfirmation"] | null;
+            /**
              * Chat History
              * @description The session's messages, which restore the chat thread.
              */
             chat_history?: components["schemas"]["PromptChatApiMessage"][];
+            /**
+             * Content Choices
+             * @description The questions with options that the LLM asked in the session, and the steps of the LLMClient's Interview that it showed, with the person's answers.
+             */
+            content_choices?: components["schemas"]["PromptChatApiSmarterContentChoice"][];
+            /**
+             * Feedback
+             * @description The person's likes and dislikes of the session's messages, if the LLMClient takes them.
+             */
+            feedback?: components["schemas"]["PromptChatApiSmarterFeedback"][];
+            /**
+             * @description How far the person is through the LLMClient's Interview, if the session started it.
+             * @default null
+             */
+            interview: components["schemas"]["PromptChatApiInterviewProgress"] | null;
             /**
              * Llmclient Request History
              * @default null
@@ -7270,6 +9285,71 @@ export interface components {
             [key: string]: unknown;
         };
         /**
+         * PromptChatApiInterviewProgress
+         * @description How far a person is through the LLMClient's Interview: the value of a ``smarter_interview`` key.
+         *
+         *     The chat shows it as a progress bar, and a quiz's time limit and score. The number of steps that remain depends on
+         *     the answers, so ``steps`` is the most that the Interview has.
+         */
+        PromptChatApiInterviewProgress: {
+            /**
+             * Answered
+             * @description The steps that the person has answered.
+             */
+            answered: number;
+            /**
+             * @description An order's cart, once the person reaches its cart step, or null.
+             * @default null
+             */
+            cart: components["schemas"]["PromptChatApiCart"] | null;
+            /**
+             * Deadline
+             * @description When a quiz with a time limit must be finished, in ISO 8601, or null.
+             * @default null
+             */
+            deadline: string | null;
+            /**
+             * Max Score
+             * @description The points of the steps that a quiz asked.
+             * @default null
+             */
+            max_score: number | null;
+            /**
+             * Mode
+             * @enum {string}
+             */
+            mode: "survey" | "quiz" | "order" | "booking" | "application" | "triage" | "attestation" | "poll" | "checklist";
+            /**
+             * Name
+             * @description The Interview's name.
+             */
+            name: string;
+            /**
+             * Passed
+             * @description Whether a finished quiz was passed.
+             * @default null
+             */
+            passed: boolean | null;
+            /**
+             * Score
+             * @description The points that a finished quiz's answers earned.
+             * @default null
+             */
+            score: number | null;
+            /**
+             * Status
+             * @enum {string}
+             */
+            status: "in_progress" | "finished" | "timed_out";
+            /**
+             * Steps
+             * @description The steps of the Interview.
+             */
+            steps: number;
+        } & {
+            [key: string]: unknown;
+        };
+        /**
          * PromptChatApiJournalMetadata
          * @description The journal's record of a request, which every journaled response carries.
          */
@@ -7300,13 +9380,19 @@ export interface components {
              */
             app_assistant: string | null;
             /**
+             * App Attachments
+             * @description Whether the person can attach files, which the attachment api prepares for the LLM: the LLMClient's spec.config.media.attachments.
+             * @default null
+             */
+            app_attachments: boolean | null;
+            /**
              * App Example Prompts
              * @default null
              */
             app_example_prompts: string[] | null;
             /**
              * App File Attachment
-             * @default null
+             * @default true
              */
             app_file_attachment: boolean | null;
             /**
@@ -7314,6 +9400,12 @@ export interface components {
              * @default null
              */
             app_info_url: string | null;
+            /**
+             * App Microphone
+             * @description Whether the chat shows a microphone, whose recordings the transcription api turns into text: the LLMClient's spec.config.media.transcription.
+             * @default null
+             */
+            app_microphone: boolean | null;
             /**
              * App Name
              * @default null
@@ -7345,6 +9437,11 @@ export interface components {
              * @default null
              */
             deployed: boolean | null;
+            /**
+             * @description Whether, and how, the chat asks people if they like the LLM's messages.
+             * @default null
+             */
+            feedback: components["schemas"]["PromptChatApiFeedbackSettings"] | null;
             /** Id */
             id: number;
             /** Name */
@@ -7380,7 +9477,7 @@ export interface components {
         };
         /**
          * PromptChatApiLLMClientExtension
-         * @description An extension of the LLMClient: a :class:`smarter.apps.llmclient.models.LLMClientExtensions`.
+         * @description An extension of the LLMClient: a :class:`smarter.apps.frontoffice.llmclient.models.LLMClientExtensions`.
          */
         PromptChatApiLLMClientExtension: {
             /**
@@ -7429,7 +9526,7 @@ export interface components {
         };
         /**
          * PromptChatApiLLMClientPlugin
-         * @description A plugin of the LLMClient: a :class:`smarter.apps.llmclient.models.LLMClientPlugin`.
+         * @description A plugin of the LLMClient: a :class:`smarter.apps.frontoffice.llmclient.models.LLMClientPlugin`.
          */
         PromptChatApiLLMClientPlugin: {
             /**
@@ -7459,7 +9556,7 @@ export interface components {
         };
         /**
          * PromptChatApiLLMClientRequest
-         * @description A request to the LLMClient's prompt api: a :class:`smarter.apps.llmclient.models.LLMClientRequests`.
+         * @description A request to the LLMClient's prompt api: a :class:`smarter.apps.frontoffice.llmclient.models.LLMClientRequests`.
          */
         PromptChatApiLLMClientRequest: {
             /**
@@ -7581,6 +9678,30 @@ export interface components {
              */
             role: string;
             /**
+             * Smarter Attachments
+             * @description The files that the person attached to the message. The content is then only what they wrote.
+             * @default null
+             */
+            smarter_attachments: components["schemas"]["PromptChatApiAttachment"][] | null;
+            /**
+             * Smarter Message Id
+             * @description The id that Smarter gave the LLM's message, which the feedback api takes. Other messages have none.
+             * @default null
+             */
+            smarter_message_id: string | null;
+            /**
+             * Smarter Sent At
+             * @description When the message was added to the conversation, in ISO 8601, which Smarter Chat displays. Messages that were saved before Smarter kept it have none.
+             * @default null
+             */
+            smarter_sent_at: string | null;
+            /**
+             * Smarter Source
+             * @description What wrote a smarter note, which Smarter Chat displays in a style of its own: interview, for the notes of the LLMClient's Interview, or team, for those that say which LLMClient of a run that the conversation started went to work. The platform's own notes have none.
+             * @default null
+             */
+            smarter_source: string | null;
+            /**
              * Tool Call Id
              * @description The tool call that a tool message answers.
              * @default null
@@ -7633,6 +9754,24 @@ export interface components {
             [key: string]: unknown;
         };
         /**
+         * PromptChatApiPickRequest
+         * @description The feedback api's request body for a side-by-side pair: the person's pick of one of its two answers, both, or.
+         *
+         *     neither, which is final.
+         */
+        PromptChatApiPickRequest: {
+            /**
+             * Session Key
+             * @description The chat session's key, unless the session_key query parameter has it.
+             * @default null
+             */
+            session_key: string | null;
+            /** @description The pick, whose smarter_message_id is that of the message that shows the pair. */
+            smarter_content_choice_answer: components["schemas"]["PromptChatApiContentChoiceAnswer"];
+        } & {
+            [key: string]: unknown;
+        };
+        /**
          * PromptChatApiPluginList
          * @description The LLMClient's plugins.
          *
@@ -7647,7 +9786,7 @@ export interface components {
         };
         /**
          * PromptChatApiPluginMeta
-         * @description A plugin's metadata: a :class:`smarter.apps.llmtool.models.PluginMeta`.
+         * @description A plugin's metadata: a :class:`smarter.apps.backoffice.llmtool.models.PluginMeta`.
          *
          *     Its owner is left out: the configuration never includes a user's profile.
          */
@@ -7687,7 +9826,7 @@ export interface components {
              * @description PluginMeta.plugin_class.
              * @enum {string}
              */
-            plugin_class: "api" | "skill" | "sql" | "static" | "websearch" | "imagesearch";
+            plugin_class: "static" | "api" | "skill" | "sql" | "websearch" | "imagesearch" | "filelibrary";
             /**
              * Tags
              * @description MetaDataModel.tags, by name.
@@ -7708,7 +9847,7 @@ export interface components {
         };
         /**
          * PromptChatApiPluginSelection
-         * @description A plugin selector's activation: a :class:`smarter.apps.llmtool.models.PluginSelectorHistory`.
+         * @description A plugin selector's activation: a :class:`smarter.apps.backoffice.llmtool.models.PluginSelectorHistory`.
          */
         PromptChatApiPluginSelection: {
             /**
@@ -7790,7 +9929,7 @@ export interface components {
         };
         /**
          * PromptChatApiPromptPluginUsage
-         * @description A plugin that the chat session used: a :class:`smarter.apps.prompt.models.PromptPluginUsage`.
+         * @description A plugin that the chat session used: a :class:`smarter.apps.backoffice.prompt.models.PromptPluginUsage`.
          */
         PromptChatApiPromptPluginUsage: {
             /**
@@ -7844,6 +9983,17 @@ export interface components {
              * @default null
              */
             session_key: string | null;
+            /**
+             * Smarter Attachments
+             * @description The tokens of the files that the last of the messages is sent with, once the attachment api says that they are ready.
+             * @default null
+             */
+            smarter_attachments: string[] | null;
+            /**
+             * @description The answer to the question that the session's last prompt ended with. The last of the messages says the same in the person's words, e.g. the title of the option that they picked. A prompt without an answer skips the question.
+             * @default null
+             */
+            smarter_content_choice_answer: components["schemas"]["PromptChatApiContentChoiceAnswer"] | null;
         } & {
             [key: string]: unknown;
         };
@@ -7917,6 +10067,27 @@ export interface components {
              */
             plugins?: string[];
             /**
+             * @description The question that the LLM asks instead of a reply, if the client lists content-choices in its X-Smarter-Capabilities header, and the LLMClient's manifest turns such questions on, or the step of the LLMClient's Interview that waits. The session's next prompt answers it.
+             * @default null
+             */
+            smarter_content_choice: components["schemas"]["PromptChatApiContentChoice"] | null;
+            /**
+             * @description The variant of the LLMClient's split A/B test that answered, if the session is part of one.
+             * @default null
+             */
+            smarter_experiment: components["schemas"]["PromptChatApiExperimentVariant"] | null;
+            /**
+             * @description How far the person is through the LLMClient's Interview, if it has one and the chat started it.
+             * @default null
+             */
+            smarter_interview: components["schemas"]["PromptChatApiInterviewProgress"] | null;
+            /**
+             * Smarter Provider Request
+             * @description The conversation, after this prompt, as the request body that Smarter sends to the LLM provider, in the Provider's own api: OpenAI's Chat Completions, or Anthropic's Messages. In the web console's workbench only.
+             * @default null
+             */
+            smarter_provider_request: (components["schemas"]["PromptChatApiProviderRequest"] | components["schemas"]["PromptChatApiAnthropicRequest"]) | null;
+            /**
              * Status
              * @description The prompt's http status: 200, or the LLM provider's error status.
              */
@@ -7931,7 +10102,7 @@ export interface components {
         };
         /**
          * PromptChatApiPromptToolCall
-         * @description A tool call of the chat session: a :class:`smarter.apps.prompt.models.PromptToolCall`.
+         * @description A tool call of the chat session: a :class:`smarter.apps.backoffice.prompt.models.PromptToolCall`.
          */
         PromptChatApiPromptToolCall: {
             /**
@@ -7958,6 +10129,18 @@ export interface components {
              */
             id: number;
             /**
+             * Message Id
+             * @description PromptToolCall.message_id: the smarter_message_id of the LLM's message that made it.
+             * @default
+             */
+            message_id: string;
+            /**
+             * Output
+             * @description PromptToolCall.output: what the tool returned.
+             * @default
+             */
+            output: string;
+            /**
              * Plugin
              * @description PromptToolCall.plugin: the PluginMeta's id, for a plugin.
              * @default null
@@ -7973,6 +10156,12 @@ export interface components {
              * @default null
              */
             request: components["schemas"]["JsonValue"] | null;
+            /**
+             * Resource Locator
+             * @description PromptToolCall.resource_locator: the record locator of the plugin, MCPClient, Extension or Vectorsearch that answered it.
+             * @default
+             */
+            resource_locator: string;
             /**
              * @description PromptToolCall.response: the tool's result.
              * @default null
@@ -7991,13 +10180,13 @@ export interface components {
          *
          *     It is a request to an OpenAI-compatible ``v1/chat/completions`` api, without any of Smarter's own
          *     content: no ``smarter`` or ``smarter_error`` messages, no ``smarter_*`` fields, no api url or key.
+         *     A Provider of Anthropic's api gets a :class:`PromptChatApiAnthropicRequest` instead.
          *     It can be sent with curl, or pasted into the Prompt Passthrough page. Its messages are the whole
          *     conversation, including the latest answer, so that a prompt engineer can add the next user
-         *     message. Its model, temperature, token limit and tools are those of the session's latest
-         *     prompt, or the LLMClient's, before its first prompt.
+         *     message. Its model, temperature, token limit and tools are the latest prompt's.
          *
-         *     The provider request api, ``/api/v1/llm-clients/<hashed_id>/provider-request/``, returns it, to
-         *     the workbench only. Fields without a value are left out.
+         *     A prompt's result includes it, as ``smarter_provider_request``, in the web console's workbench only, whose
+         *     Smarter Chat saves it as a JSON file. Fields without a value are left out.
          */
         PromptChatApiProviderRequest: {
             /**
@@ -8045,18 +10234,21 @@ export interface components {
             [key: string]: unknown;
         };
         /**
-         * PromptChatApiProviderRequestResponse
-         * @description The provider request api's response.
+         * PromptChatApiRecording
+         * @description A recording of what a person said into the chat's microphone.
          */
-        PromptChatApiProviderRequestResponse: {
+        PromptChatApiRecording: {
             /**
-             * Api
-             * @description The api version, e.g. "smarter.sh/v1".
+             * Data
+             * @description The recording, base64-encoded: at most about three minutes.
              */
-            api: string;
-            data: components["schemas"]["PromptChatApiProviderRequest"];
-            /** @description The journal's command and thing. */
-            metadata?: components["schemas"]["PromptChatApiJournalMetadata"];
+            data: string;
+            /**
+             * Format
+             * @description The recording's format, e.g. webm.
+             * @enum {string}
+             */
+            format: "webm" | "ogg" | "mp4" | "m4a" | "mp3" | "wav";
         } & {
             [key: string]: unknown;
         };
@@ -8076,6 +10268,16 @@ export interface components {
             [key: string]: unknown;
         };
         /**
+         * PromptChatApiSmarterAttachments
+         * @description The attachment api's data.
+         */
+        PromptChatApiSmarterAttachments: {
+            /** Smarter Attachments */
+            smarter_attachments: components["schemas"]["PromptChatApiAttachment"][];
+        } & {
+            [key: string]: unknown;
+        };
+        /**
          * PromptChatApiSmarterCompletionV1
          * @deprecated
          * @description Smarter's additions to a completion, version 1.
@@ -8091,11 +10293,54 @@ export interface components {
             [key: string]: unknown;
         };
         /**
+         * PromptChatApiSmarterContentChoice
+         * @description One of the questions in the session's history, whose ``smarter_content_choice`` key says what it is.
+         */
+        PromptChatApiSmarterContentChoice: {
+            smarter_content_choice: components["schemas"]["PromptChatApiContentChoice"];
+        } & {
+            [key: string]: unknown;
+        };
+        /**
+         * PromptChatApiSmarterFeedback
+         * @description A person's feedback, wherever the api sends or returns it.
+         *
+         *     The ``smarter_feedback`` key says what the object is, as ``smarter_plugin`` does in a tool call's meta data, so
+         *     that a reader needn't work it out from the other keys.
+         */
+        PromptChatApiSmarterFeedback: {
+            smarter_feedback: components["schemas"]["PromptChatApiFeedback"];
+        } & {
+            [key: string]: unknown;
+        };
+        /**
+         * PromptChatApiSmarterForgotten
+         * @description The answer to a request to forget the visitor.
+         */
+        PromptChatApiSmarterForgotten: {
+            /**
+             * Smarter Forgotten
+             * @description True if the LLMClient had a profile of the visitor, which it deleted.
+             */
+            smarter_forgotten: boolean;
+        } & {
+            [key: string]: unknown;
+        };
+        /**
+         * PromptChatApiSmarterTranscript
+         * @description The transcription api's data.
+         */
+        PromptChatApiSmarterTranscript: {
+            smarter_transcription: components["schemas"]["PromptChatApiTranscript"];
+        } & {
+            [key: string]: unknown;
+        };
+        /**
          * PromptChatApiStyleSection
          * @description A section of the LLMClient's styles: the colors of one of chatscope's components.
          *
          *     A section has only the settings that its component has, in the manifest's
-         *     ``spec.config.styles``. See :mod:`smarter.apps.llmclient.manifest.models.llmclient.styles`.
+         *     ``spec.config.styles``. See :mod:`smarter.apps.frontoffice.llmclient.manifest.models.llmclient.spec.config.styles`.
          */
         PromptChatApiStyleSection: {
             /**
@@ -8265,10 +10510,14 @@ export interface components {
         };
         /**
          * PromptChatApiToolConfirmation
-         * @description A tool call that waits for the user to allow or deny it, before it runs.
+         * @description A tool call that waits to be allowed or denied, before it runs.
          *
-         *     An MCPClient's ``requireConfirmation`` and ``confirmDestructive`` say which of its tools wait.
-         *     The client answers with :class:`PromptChatApiToolDecision`, in the session's next prompt.
+         *     The resource that offers a tool says whether its calls wait, e.g. an MCPClient's ``requireConfirmation``,
+         *     ``confirmDestructive`` and ``requireApproval``, and an LLMClient's ``approval.tools`` adds tools of any kind.
+         *     A call that waits for the user is answered by the client with :class:`PromptChatApiToolDecision`, in the
+         *     session's next prompt. A call that waits for an approver is decided by one of the LLMClient's approvers, in the
+         *     web console; meanwhile the client accepts no new message, and its only answer is a deny, which cancels the
+         *     request.
          */
         PromptChatApiToolConfirmation: {
             /**
@@ -8277,13 +10526,25 @@ export interface components {
              */
             arguments: components["schemas"]["JsonValue"];
             /**
+             * Canalwaysallow
+             * @description Whether the user may allow the call for good, with the decision's always, e.g. a command that App Builder runs on their computer.
+             * @default false
+             */
+            canAlwaysAllow: boolean;
+            /**
+             * Expiresat
+             * @description When a request for an approver expires, which denies it. Null while it waits for the user.
+             * @default null
+             */
+            expiresAt: string | null;
+            /**
              * Server
-             * @description The name of the MCPClient whose tool the LLM called.
+             * @description The name of the resource whose tool the LLM called, e.g. its MCPClient's or plugin's.
              */
             server: string;
             /**
              * Tool
-             * @description The tool's name, as the MCP server names it.
+             * @description The tool's name, as people know it, e.g. as the MCP server names it.
              */
             tool: string;
             /**
@@ -8291,6 +10552,13 @@ export interface components {
              * @description The id of the LLM's tool call.
              */
             toolCallId: string;
+            /**
+             * Waitsfor
+             * @description Who allows or denies the call: the person in the chat, or one of the LLMClient's approvers.
+             * @default user
+             * @enum {string}
+             */
+            waitsFor: "user" | "approver";
         } & {
             [key: string]: unknown;
         };
@@ -8303,6 +10571,12 @@ export interface components {
          */
         PromptChatApiToolDecision: {
             /**
+             * Always
+             * @description With allow, whether the user agrees to this call for good. Only for a confirmation whose canAlwaysAllow is true.
+             * @default false
+             */
+            always: boolean;
+            /**
              * Decision
              * @description allow runs the call. deny tells the LLM that the user declined it.
              * @enum {string}
@@ -8313,6 +10587,50 @@ export interface components {
              * @description The id of the tool call that waits: the confirmation's toolCallId.
              */
             toolCallId: string;
+        } & {
+            [key: string]: unknown;
+        };
+        /**
+         * PromptChatApiTranscript
+         * @description What a recording says, which the chat puts in the message box for the person to read and change.
+         */
+        PromptChatApiTranscript: {
+            /**
+             * Text
+             * @description The text.
+             */
+            text: string;
+        } & {
+            [key: string]: unknown;
+        };
+        /**
+         * PromptChatApiTranscriptionRequest
+         * @description The transcription api's request body: a recording, to turn into text.
+         */
+        PromptChatApiTranscriptionRequest: {
+            /**
+             * Session Key
+             * @description The chat session's key, unless the session_key query parameter has it.
+             * @default null
+             */
+            session_key: string | null;
+            smarter_transcription: components["schemas"]["PromptChatApiRecording"];
+        } & {
+            [key: string]: unknown;
+        };
+        /**
+         * PromptChatApiTranscriptionResponse
+         * @description The transcription api's response: the recording's text.
+         */
+        PromptChatApiTranscriptionResponse: {
+            /**
+             * Api
+             * @description The api version, e.g. "smarter.sh/v1".
+             */
+            api: string;
+            data: components["schemas"]["PromptChatApiSmarterTranscript"];
+            /** @description The journal's command and thing. */
+            metadata?: components["schemas"]["PromptChatApiJournalMetadata"];
         } & {
             [key: string]: unknown;
         };
@@ -8345,7 +10663,7 @@ export interface components {
         };
         /**
          * PromptHistoryApiPluginUsage
-         * @description A use of a plugin in a chat session: a :class:`smarter.apps.prompt.models.PromptPluginUsage`.
+         * @description A use of a plugin in a chat session: a :class:`smarter.apps.backoffice.prompt.models.PromptPluginUsage`.
          */
         PromptHistoryApiPluginUsage: {
             /**
@@ -8378,7 +10696,7 @@ export interface components {
         };
         /**
          * PromptHistoryApiSession
-         * @description A chat session: one conversation with an LLMClient, a :class:`smarter.apps.prompt.models.Prompt`.
+         * @description A chat session: one conversation with an LLMClient, a :class:`smarter.apps.backoffice.prompt.models.Prompt`.
          */
         PromptHistoryApiSession: {
             /**
@@ -8401,6 +10719,12 @@ export interface components {
              * @default null
              */
             description: string | null;
+            /**
+             * End User
+             * @description Prompt.end_user: a hash that stands for the user of the application that embeds the chat, the same for all of their sessions with the LLMClient, or empty for an anonymous session.
+             * @default
+             */
+            end_user: string;
             /**
              * Id
              * @description The row's primary key.
@@ -8457,7 +10781,7 @@ export interface components {
         };
         /**
          * PromptHistoryApiToolCall
-         * @description A tool call that the LLM made in a chat session: a :class:`smarter.apps.prompt.models.PromptToolCall`.
+         * @description A tool call that the LLM made in a chat session: a :class:`smarter.apps.backoffice.prompt.models.PromptToolCall`.
          */
         PromptHistoryApiToolCall: {
             /**
@@ -8484,6 +10808,18 @@ export interface components {
              */
             id: number;
             /**
+             * Message Id
+             * @description PromptToolCall.message_id: the smarter_message_id of the LLM's message that made the call.
+             * @default
+             */
+            message_id: string;
+            /**
+             * Output
+             * @description PromptToolCall.output: what the tool returned.
+             * @default
+             */
+            output: string;
+            /**
              * Plugin
              * @description PromptToolCall.plugin: the PluginMeta's id, for a plugin.
              * @default null
@@ -8496,6 +10832,12 @@ export interface components {
              * @default null
              */
             request: components["schemas"]["JsonValue"] | null;
+            /**
+             * Resource Locator
+             * @description PromptToolCall.resource_locator: the record locator of the plugin, MCPClient, Extension or Vectorsearch that answered the call.
+             * @default
+             */
+            resource_locator: string;
             /**
              * @description PromptToolCall.response: the tool's result.
              * @default null
@@ -8510,9 +10852,15 @@ export interface components {
         };
         /**
          * ProviderApiModel
-         * @description A model of an LLM provider: a :class:`smarter.apps.provider.models.ProviderModel`, with its provider.
+         * @description A model of an LLM provider: a :class:`smarter.apps.backoffice.provider.models.ProviderModel`, with its provider.
          */
         ProviderApiModel: {
+            /**
+             * Contextwindow
+             * @description The most tokens that one request and its answer may hold together, or null when unknown.
+             * @default null
+             */
+            contextWindow: number | null;
             /**
              * Createdat
              * @description TimestampedModel.created_at.
@@ -8588,7 +10936,7 @@ export interface components {
         };
         /**
          * ProviderApiProvider
-         * @description An LLM provider: a :class:`smarter.apps.provider.models.Provider`.
+         * @description An LLM provider: a :class:`smarter.apps.backoffice.provider.models.Provider`.
          */
         ProviderApiProvider: {
             /**
@@ -8723,6 +11071,12 @@ export interface components {
              * @default null
              */
             rfc1034CompliantName: string | null;
+            /**
+             * Sharing
+             * @description MetaDataWithOwnershipModel.sharing: who may see it.
+             * @enum {string}
+             */
+            sharing: "private" | "shared";
             /**
              * Status
              * @description The Provider's verification status.
@@ -8986,6 +11340,22 @@ export interface components {
             [key: string]: unknown;
         };
         /**
+         * ResultRequest
+         * @description A request that submits the result of an operation.
+         */
+        ResultRequest: {
+            /** Connectionid */
+            connectionId: string;
+            /** Operationid */
+            operationId: string;
+            /**
+             * Projectid
+             * @description The project's hashed id, as its page's url has it.
+             */
+            projectId: string;
+            result: components["schemas"]["OperationResult"];
+        };
+        /**
          * RollbackRequest
          * @description A request to make an earlier version the one that runs.
          */
@@ -8995,7 +11365,7 @@ export interface components {
         };
         /**
          * SAMAccount
-         * @description Smarter API Manifest - Account
+         * @description Smarter API Manifest - Account.
          */
         SAMAccount: {
             /**
@@ -9110,6 +11480,12 @@ export interface components {
              */
             currency: string;
             /**
+             * Hasstudents
+             * @description Account.spec.configuration.hasStudents[bool]. Optional. Whether this Account is a course's, whose users are students. Each of them is emailed an API key when they are added, and has at most one active key. Omitted means no.
+             * @default false
+             */
+            hasStudents: boolean;
+            /**
              * Language
              * @description Account.spec.configuration.language[str]. The primary BCP 47 language tag for the Account. Default: en-US.
              * @default en-US
@@ -9194,7 +11570,7 @@ export interface components {
         };
         /**
          * SAMApiConnection
-         * @description Smarter API Connection Manifest - ApiConnection Model
+         * @description Smarter API Connection Manifest - ApiConnection Model.
          */
         SAMApiConnection: {
             /**
@@ -9224,6 +11600,12 @@ export interface components {
         SAMApiConnectionSpec: {
             /** @description ApiConnection.spec.connection[obj]: the connection settings of the ApiConnection */
             connection: components["schemas"]["ApiConnection"];
+            /**
+             * Sharing
+             * @description Who may see the resource: private or shared. A private resource is visible to its owner only, not even to the admins of the owner's account. A shared resource is also visible to the members of the owner's account, and of the accounts that it shares its resources with. Optional. The default is private, so applying a manifest without it makes the resource private. Only the Smarter account's own resources default to shared. Example: shared.
+             * @default null
+             */
+            sharing: ("private" | "shared") | null;
         };
         /**
          * SAMApiPlugin
@@ -9266,6 +11648,12 @@ export interface components {
             prompt: components["schemas"]["SAMPluginCommonSpecPrompt"];
             /** @description Plugin.spec.selector[obj]: the selector logic to use for the Plugin */
             selector: components["schemas"]["SAMPluginCommonSpecSelector"];
+            /**
+             * Sharing
+             * @description Who may see the resource: private or shared. A private resource is visible to its owner only, not even to the admins of the owner's account. A shared resource is also visible to the members of the owner's account, and of the accounts that it shares its resources with. Optional. The default is private, so applying a manifest without it makes the resource private. Only the Smarter account's own resources default to shared. Example: shared.
+             * @default null
+             */
+            sharing: ("private" | "shared") | null;
         };
         /**
          * SAMBudget
@@ -9417,7 +11805,7 @@ export interface components {
              * @description Budget.spec.resources.kind: the resource's manifest kind, e.g. LLMClient.
              * @default null
              */
-            kind: ("Account" | "User" | "ApiConnection" | "SqlConnection" | "LLMClient" | "LLMHost" | "LLMHostCompute" | "MCPClient" | "Orchestrator" | "Provider" | "Proxy" | "Vectorsearch" | "ApiPlugin" | "SkillPlugin" | "SqlPlugin" | "StaticPlugin" | "WebsearchPlugin" | "ImageSearchPlugin" | "SmarterAuthToken") | null;
+            kind: ("Account" | "User" | "ApiConnection" | "SqlConnection" | "LLMClient" | "LLMHost" | "LLMHostCompute" | "MCPClient" | "Orchestrator" | "Provider" | "Proxy" | "Vectorsearch" | "ApiPlugin" | "SkillPlugin" | "SqlPlugin" | "StaticPlugin" | "WebsearchPlugin" | "ImageSearchPlugin" | "FileLibraryPlugin" | "SmarterAuthToken") | null;
             /**
              * Name
              * @description Budget.spec.resources.name: the resource's name. For an Account, its account number; for a User, the username.
@@ -9529,6 +11917,388 @@ export interface components {
              * @description Budget.status.resources.startDate: when the budget was attached.
              */
             startDate: string;
+        };
+        /**
+         * SAMCatalog
+         * @description Smarter API Manifest - Catalog.
+         */
+        SAMCatalog: {
+            /**
+             * Apiversion
+             * @description apiVersion[String]: Required. The API version of the AbstractSAMBase.
+             */
+            apiVersion: string;
+            /**
+             * @description kind[String]: Required. The kind of resource described by the manifest. (enum property replaced by openapi-typescript)
+             * @enum {string}
+             */
+            kind: "Catalog";
+            /** @description Catalog.metadata[obj]: Required, the Catalog metadata. */
+            metadata: components["schemas"]["SAMCatalogMetadata"];
+            /** @description Catalog.spec[obj]: Required, the Catalog specification. */
+            spec: components["schemas"]["SAMCatalogSpec"];
+            /**
+             * @description Catalog.status[obj]: Optional, Read-only. Stateful status information about the Catalog.
+             * @default null
+             */
+            status: components["schemas"]["SAMCatalogStatus"] | null;
+        };
+        /**
+         * SAMCatalogMetadata
+         * @description Smarter API Catalog Manifest - Metadata class.
+         */
+        SAMCatalogMetadata: {
+            /**
+             * Annotations
+             * @description Annotations, as in Kubernetes: a map of keys to string values that clients and integrations attach to a resource for their own purposes, e.g. to associate it with a resource in another system. A key is an optional DNS-subdomain prefix that names its owner, then a slash and a name of one or more slash-separated segments, e.g. 'acme.com/crm-account-id'. The prefix 'smarter.sh' and its subdomains are reserved for the Smarter Project. Values are strings: unquoted YAML scalars such as true, 42 or dates are converted to strings, and structured data belongs in a JSON string. All annotations together are limited to 256 KiB. The list of one-key maps of older manifests, e.g. [{'acme.com/crm-account-id': 'A-10042'}], is also accepted.
+             * @example {
+             *       "acme.com/crm-account-id": "A-10042",
+             *       "smarter.sh/llmclient/use-case": "customer support"
+             *     }
+             */
+            annotations?: {
+                [key: string]: string;
+            } | null;
+            /**
+             * Description
+             * @description The description for this resource. Be brief. Keep it under 255 characters.
+             */
+            description: string | null;
+            /**
+             * Name
+             * @description The camelCase name of the manifest resource
+             */
+            name: string;
+            /**
+             * Tags
+             * @description The tags of the manifest. Used for generic resource categorization and search. Example: ['tag1', 'tag2']
+             */
+            tags?: string[] | null;
+            /**
+             * Version
+             * @description The semantic version of the manifest. Example: 0.1.0
+             */
+            version: string | null;
+        };
+        /**
+         * SAMCatalogSpec
+         * @description Smarter API Catalog Manifest Catalog.spec.
+         */
+        SAMCatalogSpec: {
+            /**
+             * Categories
+             * @description Catalog.spec.categories[list]: the sections of the menu, in the order shown. Optional.
+             */
+            categories?: components["schemas"]["SAMCatalogSpecCategory"][];
+            /**
+             * Currency
+             * @description Catalog.spec.currency[str]: the ISO 4217 code of the prices' currency, e.g. EUR. Defaults to USD.
+             * @default USD
+             */
+            currency: string;
+            /**
+             * Items
+             * @description Catalog.spec.items[list]: what can be ordered, 1 to 1000 items. Required, unless the Catalog has a source.
+             */
+            items?: components["schemas"]["SAMCatalogSpecItem"][];
+            /**
+             * Modifiergroups
+             * @description Catalog.spec.modifierGroups[list]: the choices that change items. Optional.
+             */
+            modifierGroups?: components["schemas"]["SAMCatalogSpecModifierGroup"][];
+            /**
+             * Sharing
+             * @description Who may see the resource: private or shared. A private resource is visible to its owner only, not even to the admins of the owner's account. A shared resource is also visible to the members of the owner's account, and of the accounts that it shares its resources with. Optional. The default is private, so applying a manifest without it makes the resource private. Only the Smarter account's own resources default to shared. Example: shared.
+             * @default null
+             */
+            sharing: ("private" | "shared") | null;
+            /**
+             * @description Catalog.spec.source[obj]: where Smarter loads the categories, modifier groups and items from, instead of the manifest. Optional.
+             * @default null
+             */
+            source: components["schemas"]["SAMCatalogSpecSource"] | null;
+        };
+        /**
+         * SAMCatalogSpecCategory
+         * @description Smarter API Catalog Manifest Catalog.spec.categories[]: a section of the menu, e.g. Pizzas.
+         */
+        SAMCatalogSpecCategory: {
+            /**
+             * Description
+             * @description Catalog.spec.categories.description[str]: what it holds. Optional.
+             * @default null
+             */
+            description: string | null;
+            /**
+             * Id
+             * @description Catalog.spec.categories.id[str]: the category's id, which items name.
+             */
+            id: string;
+            /**
+             * Name
+             * @description Catalog.spec.categories.name[str]: its name.
+             */
+            name: string;
+        };
+        /**
+         * SAMCatalogSpecItem
+         * @description Smarter API Catalog Manifest Catalog.spec.items[]: something that a customer can order, e.g. a Margherita.
+         */
+        SAMCatalogSpecItem: {
+            /**
+             * Available
+             * @description Catalog.spec.items.available[bool]: whether a customer may order it today. Defaults to true.
+             * @default true
+             */
+            available: boolean;
+            /**
+             * Category
+             * @description Catalog.spec.items.category[str]: the id of its category. Optional.
+             * @default null
+             */
+            category: string | null;
+            /**
+             * Description
+             * @description Catalog.spec.items.description[str]: what it is, which the LLM reads to the customer. Optional.
+             * @default null
+             */
+            description: string | null;
+            /**
+             * Id
+             * @description Catalog.spec.items.id[str]: the item's id, which an order's lines name.
+             */
+            id: string;
+            /**
+             * Maxquantity
+             * @description Catalog.spec.items.maxQuantity[int]: the most of it, with the same choices, in one line of an order. Defaults to 20.
+             * @default 20
+             */
+            maxQuantity: number;
+            /**
+             * Modifiergroups
+             * @description Catalog.spec.items.modifierGroups[list]: the ids of the modifier groups that apply to it.
+             */
+            modifierGroups?: string[];
+            /**
+             * Name
+             * @description Catalog.spec.items.name[str]: its name.
+             */
+            name: string;
+            /**
+             * Price
+             * @description Catalog.spec.items.price[decimal]: what one costs, before its modifiers. A group whose pricing is replace sets the price instead.
+             */
+            price: number | string;
+            /**
+             * Removable
+             * @description Catalog.spec.items.removable[list]: the ingredients that a customer may leave off. Optional.
+             */
+            removable?: string[];
+            /**
+             * Tags
+             * @description Catalog.spec.items.tags[list]: words that describe it, e.g. vegetarian or spicy. Optional.
+             */
+            tags?: string[];
+        };
+        /**
+         * SAMCatalogSpecModifierGroup
+         * @description Smarter API Catalog Manifest Catalog.spec.modifierGroups[]: a choice that changes an item, e.g. Size or Toppings.
+         *
+         *     Items name the groups that apply to them, so that one group serves many items.
+         */
+        SAMCatalogSpecModifierGroup: {
+            /**
+             * Description
+             * @description Catalog.spec.modifierGroups.description[str]: what it asks the customer. Optional.
+             * @default null
+             */
+            description: string | null;
+            /**
+             * Id
+             * @description Catalog.spec.modifierGroups.id[str]: the group's id, which items name.
+             */
+            id: string;
+            /**
+             * Max
+             * @description Catalog.spec.modifierGroups.max[int]: the most options that a customer picks. Defaults to 1.
+             * @default 1
+             */
+            max: number;
+            /**
+             * Min
+             * @description Catalog.spec.modifierGroups.min[int]: the fewest options that a customer picks. Defaults to 0.
+             * @default 0
+             */
+            min: number;
+            /**
+             * Name
+             * @description Catalog.spec.modifierGroups.name[str]: its name.
+             */
+            name: string;
+            /**
+             * Options
+             * @description Catalog.spec.modifierGroups.options[list]: the choices, 1 to 50.
+             */
+            options: components["schemas"]["SAMCatalogSpecModifierOption"][];
+            /**
+             * Pricing
+             * @description Catalog.spec.modifierGroups.pricing[str]: how an option's price changes the item's: add adds it, and replace makes it the item's price, e.g. a size. One of: ['add', 'replace']. Defaults to add.
+             * @default add
+             * @enum {string}
+             */
+            pricing: "add" | "replace";
+        };
+        /**
+         * SAMCatalogSpecModifierOption
+         * @description Smarter API Catalog Manifest Catalog.spec.modifierGroups[].options[]: one choice, e.g. Large, or Mushrooms.
+         */
+        SAMCatalogSpecModifierOption: {
+            /**
+             * Available
+             * @description Catalog.spec.modifierGroups.options.available[bool]: whether a customer may pick it today. Defaults to true.
+             * @default true
+             */
+            available: boolean;
+            /**
+             * Id
+             * @description Catalog.spec.modifierGroups.options.id[str]: the option's id, unique in its group.
+             */
+            id: string;
+            /**
+             * Name
+             * @description Catalog.spec.modifierGroups.options.name[str]: its name.
+             */
+            name: string;
+            /**
+             * Price
+             * @description Catalog.spec.modifierGroups.options.price[decimal]: what it adds to the item's price, or, in a group whose pricing is replace, the item's price. Defaults to 0.
+             * @default 0
+             */
+            price: number | string;
+        };
+        /**
+         * SAMCatalogSpecSource
+         * @description Where Smarter loads a Catalog's contents from, and how often: a url, a Plugin, or a tool of an MCPClient.
+         *
+         *     Exactly one of ``url``, ``plugin`` and ``mcpClient`` is set. A Plugin and an MCPClient are found by name, as an
+         *     LLMClient finds them (:doc:`ADR-043 </adr/043-name-resolution>`), in the scopes of the Catalog's owner.
+         */
+        SAMCatalogSpecSource: {
+            /**
+             * Arguments
+             * @description Catalog.spec.source.arguments[obj]: the arguments of the Plugin's or the tool's call. Not with url. Optional.
+             */
+            arguments?: {
+                [key: string]: components["schemas"]["JsonValue"];
+            };
+            /**
+             * Mcpclient
+             * @description Catalog.spec.source.mcpClient[str]: the name of an MCPClient, one of whose tools returns the Catalog's contents. Requires tool. Optional.
+             * @default null
+             */
+            mcpClient: string | null;
+            /**
+             * Plugin
+             * @description Catalog.spec.source.plugin[str]: the name of a Plugin, e.g. a SqlPlugin or an ApiPlugin, whose result is the Catalog's contents. Optional.
+             * @default null
+             */
+            plugin: string | null;
+            /**
+             * Refreshminutes
+             * @description Catalog.spec.source.refreshMinutes[int]: how often the Catalog is loaded again, 5 to 10080 minutes. Defaults to 60.
+             * @default 60
+             */
+            refreshMinutes: number;
+            /**
+             * Tool
+             * @description Catalog.spec.source.tool[str]: the name of the MCPClient's tool. Only with mcpClient.
+             * @default null
+             */
+            tool: string | null;
+            /**
+             * Url
+             * @description Catalog.spec.source.url[str]: an https url that returns the Catalog's contents, as JSON or YAML, in the manifest's own schema. Optional.
+             * @default null
+             */
+            url: string | null;
+        };
+        /**
+         * SAMCatalogStatus
+         * @description Smarter API Catalog Manifest - Status class.
+         *
+         *     Read only. The Interviews that take their orders from the Catalog are reported in ``dependencies``.
+         */
+        SAMCatalogStatus: {
+            /**
+             * Accountnumber
+             * @description Catalog.status.account_number: The account owner of this Catalog. Read only.
+             */
+            accountNumber: string;
+            /**
+             * Created
+             * Format: date-time
+             * @description The date in which this resource was created. Read only.
+             */
+            created: string;
+            /**
+             * Dependencies
+             * @description dependencies[List]: The resources that depend on this resource, and that must be deleted, or stop referring to it, before it can be deleted. Lists only the resources that you can read. Read only.
+             * @default null
+             */
+            dependencies: components["schemas"]["SAMDependency"][] | null;
+            /**
+             * @description Catalog.status.load: what the loads of the contents from the Catalog's source did, or empty for a Catalog without a source. Read only.
+             * @default null
+             */
+            load: components["schemas"]["SAMCatalogStatusLoad"] | null;
+            /**
+             * Modified
+             * Format: date-time
+             * @description The date in which this resource was most recently changed. Read only.
+             */
+            modified: string;
+            /**
+             * Recordlocator
+             * @description recordLocator[String]: An optional identifier used to locate the resource record associated with this manifest. Read only.
+             */
+            recordLocator: string;
+            /**
+             * Username
+             * @description Catalog.status.username: The Smarter user who created this Catalog. Read only.
+             */
+            username: string;
+        };
+        /**
+         * SAMCatalogStatusLoad
+         * @description What the loads of a Catalog's contents from its source did.
+         *
+         *     Read only.
+         */
+        SAMCatalogStatusLoad: {
+            /**
+             * Error
+             * @description Catalog.status.load.error: why the last load failed, or empty if it succeeded. The Catalog keeps its last good contents. Read only.
+             * @default null
+             */
+            error: string | null;
+            /**
+             * Items
+             * @description Catalog.status.load.items: how many items the last good load read. Read only.
+             * @default 0
+             */
+            items: number;
+            /**
+             * Loadedat
+             * @description Catalog.status.load.loadedAt: when the contents were last loaded, or empty if never. Read only.
+             * @default null
+             */
+            loadedAt: string | null;
+            /**
+             * Nextloadat
+             * @description Catalog.status.load.nextLoadAt: when the contents are next loaded. Read only.
+             * @default null
+             */
+            nextLoadAt: string | null;
         };
         /**
          * SAMConnectionCommonMetadata
@@ -9675,6 +12445,12 @@ export interface components {
         SAMCustomDomainSpec: {
             /** @description CustomDomain.spec.config[object]. Required. The configuration of the CustomDomain. */
             config: components["schemas"]["SAMCustomDomainSpecConfig"];
+            /**
+             * Sharing
+             * @description Who may see the resource: private or shared. A private resource is visible to its owner only, not even to the admins of the owner's account. A shared resource is also visible to the members of the owner's account, and of the accounts that it shares its resources with. Optional. The default is private, so applying a manifest without it makes the resource private. Only the Smarter account's own resources default to shared. Example: shared.
+             * @default null
+             */
+            sharing: ("private" | "shared") | null;
         };
         /**
          * SAMCustomDomainSpecConfig
@@ -9760,6 +12536,265 @@ export interface components {
             verifiedAt: string | null;
         };
         /**
+         * SAMDatabase
+         * @description Smarter API Manifest - Database.
+         */
+        SAMDatabase: {
+            /**
+             * Apiversion
+             * @description apiVersion[String]: Required. The API version of the AbstractSAMBase.
+             */
+            apiVersion: string;
+            /**
+             * @description kind[String]: Required. The kind of resource described by the manifest. (enum property replaced by openapi-typescript)
+             * @enum {string}
+             */
+            kind: "Database";
+            /** @description Database.metadata[obj]: Required, the Database metadata. */
+            metadata: components["schemas"]["SAMDatabaseMetadata"];
+            /** @description Database.spec[obj]: Required, the Database specification. */
+            spec: components["schemas"]["SAMDatabaseSpec"];
+            /**
+             * @description Database.status[obj]: Optional, Read-only. Stateful status information about the Database.
+             * @default null
+             */
+            status: components["schemas"]["SAMDatabaseStatus"] | null;
+        };
+        /**
+         * SAMDatabaseMetadata
+         * @description Smarter API Database Manifest - Metadata class.
+         */
+        SAMDatabaseMetadata: {
+            /**
+             * Annotations
+             * @description Annotations, as in Kubernetes: a map of keys to string values that clients and integrations attach to a resource for their own purposes, e.g. to associate it with a resource in another system. A key is an optional DNS-subdomain prefix that names its owner, then a slash and a name of one or more slash-separated segments, e.g. 'acme.com/crm-account-id'. The prefix 'smarter.sh' and its subdomains are reserved for the Smarter Project. Values are strings: unquoted YAML scalars such as true, 42 or dates are converted to strings, and structured data belongs in a JSON string. All annotations together are limited to 256 KiB. The list of one-key maps of older manifests, e.g. [{'acme.com/crm-account-id': 'A-10042'}], is also accepted.
+             * @example {
+             *       "acme.com/crm-account-id": "A-10042",
+             *       "smarter.sh/llmclient/use-case": "customer support"
+             *     }
+             */
+            annotations?: {
+                [key: string]: string;
+            } | null;
+            /**
+             * Description
+             * @description The description for this resource. Be brief. Keep it under 255 characters.
+             */
+            description: string | null;
+            /**
+             * Name
+             * @description The camelCase name of the manifest resource
+             */
+            name: string;
+            /**
+             * Tags
+             * @description The tags of the manifest. Used for generic resource categorization and search. Example: ['tag1', 'tag2']
+             */
+            tags?: string[] | null;
+            /**
+             * Version
+             * @description The semantic version of the manifest. Example: 0.1.0
+             */
+            version: string | null;
+        };
+        /**
+         * SAMDatabaseSpec
+         * @description Smarter API Database Manifest - Spec class.
+         */
+        SAMDatabaseSpec: {
+            /** @description Database.spec.config[obj]: Required, the limit and the lifecycle of the Database. */
+            config: components["schemas"]["SAMDatabaseSpecConfig"];
+            /**
+             * Sharing
+             * @description Who may see the resource: private or shared. A private resource is visible to its owner only, not even to the admins of the owner's account. A shared resource is also visible to the members of the owner's account, and of the accounts that it shares its resources with. Optional. The default is private, so applying a manifest without it makes the resource private. Only the Smarter account's own resources default to shared. Example: shared.
+             * @default null
+             */
+            sharing: ("private" | "shared") | null;
+        };
+        /**
+         * SAMDatabaseSpecConfig
+         * @description The configuration of a Database: its size limit and its lifecycle.
+         */
+        SAMDatabaseSpecConfig: {
+            /** @description Database.spec.config.lifecycle[obj]: Required, when its data is deleted. */
+            lifecycle: components["schemas"]["SAMStorageLifecycle"];
+            /**
+             * Limitmb
+             * @description Database.spec.config.limitMb: how many megabytes it may hold. Optional. The platform sets the default and the largest limit. Example: 500.
+             * @default null
+             */
+            limitMb: number | null;
+        };
+        /**
+         * SAMDatabaseStatus
+         * @description Smarter API Database Manifest - Status class.
+         *
+         *     Read only. It includes the name of the Secret that holds the owner's password, but never a password itself.
+         */
+        SAMDatabaseStatus: {
+            /**
+             * Accountnumber
+             * @description The account number of the resource's owner. Read only.
+             */
+            accountNumber: string;
+            /**
+             * Connection
+             * @description The SqlConnection that your SqlPlugins name to use the database. Read only.
+             * @default null
+             */
+            connection: string | null;
+            /**
+             * Created
+             * Format: date-time
+             * @description The date in which this resource was created. Read only.
+             */
+            created: string;
+            /**
+             * Databasename
+             * @description The database's name on its server. Read only.
+             * @default null
+             */
+            databaseName: string | null;
+            /**
+             * Deleteson
+             * @description When its data will be deleted, as things stand, or empty for never. Read only.
+             * @default null
+             */
+            deletesOn: string | null;
+            /**
+             * Dependencies
+             * @description dependencies[List]: The resources that depend on this resource, and that must be deleted, or stop referring to it, before it can be deleted. Lists only the resources that you can read. Read only.
+             * @default null
+             */
+            dependencies: components["schemas"]["SAMDependency"][] | null;
+            /**
+             * Hostname
+             * @description The database's server. Read only.
+             * @default null
+             */
+            hostname: string | null;
+            /**
+             * Isfull
+             * @description Whether it takes no more data until some is deleted. Read only.
+             * @default false
+             */
+            isFull: boolean;
+            /**
+             * Lastusedat
+             * @description When it was last used. Read only.
+             * @default null
+             */
+            lastUsedAt: string | null;
+            /**
+             * Limitbytes
+             * @description How many bytes it may hold. Read only.
+             */
+            limitBytes: number;
+            /**
+             * Measuredat
+             * @description When it was last measured. Read only.
+             * @default null
+             */
+            measuredAt: string | null;
+            /**
+             * Modified
+             * Format: date-time
+             * @description The date in which this resource was most recently changed. Read only.
+             */
+            modified: string;
+            /**
+             * Ownerpasswordsecret
+             * @description The name of the Secret that holds your login's password. Read only.
+             * @default null
+             */
+            ownerPasswordSecret: string | null;
+            /**
+             * Ownerusername
+             * @description Your own login, which may do anything in this database. Read only.
+             * @default null
+             */
+            ownerUsername: string | null;
+            /**
+             * Percentused
+             * @description How full it was when last measured, in percent. Read only.
+             * @default 0
+             */
+            percentUsed: number;
+            /**
+             * Port
+             * @description The server's port. Read only.
+             * @default null
+             */
+            port: number | null;
+            /**
+             * Recordlocator
+             * @description recordLocator[String]: An optional identifier used to locate the resource record associated with this manifest. Read only.
+             */
+            recordLocator: string;
+            /**
+             * Scripts
+             * @description The SQL scripts that changed the database, in order. Read only.
+             */
+            scripts?: components["schemas"]["SAMDatabaseStatusScript"][];
+            /**
+             * Sizebytes
+             * @description How many bytes it held when last measured. Read only.
+             * @default 0
+             */
+            sizeBytes: number;
+            /**
+             * State
+             * @description pending, ready, failed, or deleted, once its lifecycle has ended. Read only.
+             */
+            state: string;
+            /**
+             * Statereason
+             * @description Why it can't be used, if it can't. Read only.
+             * @default null
+             */
+            stateReason: string | null;
+            /**
+             * Username
+             * @description The username of the resource's owner. Read only.
+             */
+            username: string;
+        };
+        /**
+         * SAMDatabaseStatusScript
+         * @description A numbered SQL script that defines or changes the structure of the database.
+         *
+         *     Read only.
+         */
+        SAMDatabaseStatusScript: {
+            /**
+             * Error
+             * @description Why it failed. Read only.
+             * @default null
+             */
+            error: string | null;
+            /**
+             * Finishedat
+             * @description When it finished. Read only.
+             * @default null
+             */
+            finishedAt: string | null;
+            /**
+             * Name
+             * @description What it does. Read only.
+             */
+            name: string;
+            /**
+             * Number
+             * @description Its place in the order in which the scripts run. Read only.
+             */
+            number: number;
+            /**
+             * Status
+             * @description proposed, approved, running, done or failed. Read only.
+             */
+            status: string;
+        };
+        /**
          * SAMDependency
          * @description A resource that depends on the resource that a manifest describes.
          */
@@ -9774,6 +12809,313 @@ export interface components {
              * @description name[String]: The name of the resource that depends on this resource. Read only.
              */
             name: string;
+        };
+        /**
+         * SAMFileLibraryPlugin
+         * @description Smarter API Manifest - FileLibraryPlugin Model.
+         */
+        SAMFileLibraryPlugin: {
+            /**
+             * Apiversion
+             * @description apiVersion[String]: Required. The API version of the AbstractSAMBase.
+             */
+            apiVersion: string;
+            /**
+             * @description kind[String]: Required. The kind of resource described by the manifest. (enum property replaced by openapi-typescript)
+             * @enum {string}
+             */
+            kind: "FileLibraryPlugin";
+            /** @description Plugin.metadata[obj]: Required, the Plugin metadata. */
+            metadata: components["schemas"]["SAMPluginCommonMetadata"];
+            /** @description FileLibraryPlugin.spec[obj]: Required, the FileLibraryPlugin specification. */
+            spec: components["schemas"]["SAMFileLibraryPluginSpec"];
+            /**
+             * @description FileLibraryPlugin.status[obj]: Optional, Read-only. Stateful status information about the FileLibraryPlugin, including the external id that its IAM role requires.
+             * @default null
+             */
+            status: components["schemas"]["SAMFileLibraryPluginStatus"] | null;
+        };
+        /**
+         * SAMFileLibraryPluginSpec
+         * @description Smarter API Manifest - FileLibraryPlugin.spec.
+         */
+        SAMFileLibraryPluginSpec: {
+            /** @description FileLibraryPlugin.spec.fileLibraryData[obj]: the files that the plugin shows, and how it chooses them. */
+            fileLibraryData: components["schemas"]["FileLibraryData"];
+            /** @description Plugin.spec.prompt[obj]: the LLM prompt engineering to apply to the Plugin */
+            prompt: components["schemas"]["SAMPluginCommonSpecPrompt"];
+            /** @description Plugin.spec.selector[obj]: the selector logic to use for the Plugin */
+            selector: components["schemas"]["SAMPluginCommonSpecSelector"];
+            /**
+             * Sharing
+             * @description Who may see the resource: private or shared. A private resource is visible to its owner only, not even to the admins of the owner's account. A shared resource is also visible to the members of the owner's account, and of the accounts that it shares its resources with. Optional. The default is private, so applying a manifest without it makes the resource private. Only the Smarter account's own resources default to shared. Example: shared.
+             * @default null
+             */
+            sharing: ("private" | "shared") | null;
+        };
+        /**
+         * SAMFileLibraryPluginStatus
+         * @description Smarter API Manifest - FileLibraryPlugin.status.
+         *
+         *     Adds what the operator needs to give Smarter access to the files (ADR-040). For a bucket, what the operator's IAM
+         *     role needs to trust Smarter: the platform's AWS account, and the external id that Smarter must present. For a cloud
+         *     drive that signs in with OAuth, e.g. Dropbox or OneDrive, whether the plugin is authorized, the url that authorizes
+         *     it, and the redirect url to register with the OAuth app. For Google Drive, the service account's email address,
+         *     with which to share the folder.
+         */
+        SAMFileLibraryPluginStatus: {
+            /**
+             * Accountnumber
+             * @description Plugin.status.account_number: The account owner of this Plugin. Read only.
+             */
+            accountNumber: string;
+            /**
+             * Authorizeurl
+             * @description FileLibraryPlugin.status.authorizeUrl[str]: for a cloud drive that signs in with OAuth, the url that authorizes this plugin: open it while signed in to Smarter, and sign in to the drive. Read only.
+             * @default null
+             */
+            authorizeUrl: string | null;
+            /**
+             * Authorized
+             * @description FileLibraryPlugin.status.authorized[bool]: for a cloud drive that signs in with OAuth, whether a person authorized this plugin to read the drive, and Smarter holds its refresh token. Read only.
+             * @default null
+             */
+            authorized: boolean | null;
+            /**
+             * Created
+             * Format: date-time
+             * @description The date in which this resource was created. Read only.
+             */
+            created: string;
+            /**
+             * Dependencies
+             * @description dependencies[List]: The resources that depend on this resource, and that must be deleted, or stop referring to it, before it can be deleted. Lists only the resources that you can read. Read only.
+             * @default null
+             */
+            dependencies: components["schemas"]["SAMDependency"][] | null;
+            /**
+             * Externalid
+             * @description FileLibraryPlugin.status.externalId[str]: the external id that Smarter generated for this FileLibraryPlugin. Your IAM role's trust policy requires it, as the condition sts:ExternalId, so that no other Smarter user can read your bucket through the role. Read only.
+             * @default null
+             */
+            externalId: string | null;
+            /**
+             * Modified
+             * Format: date-time
+             * @description The date in which this resource was most recently changed. Read only.
+             */
+            modified: string;
+            /**
+             * Platformaccountid
+             * @description FileLibraryPlugin.status.platformAccountId[str]: the AWS account of this Smarter platform, which your IAM role's trust policy names as the account that may assume it. Read only.
+             * @default null
+             */
+            platformAccountId: string | null;
+            /**
+             * Recordlocator
+             * @description recordLocator[String]: An optional identifier used to locate the resource record associated with this manifest. Read only.
+             */
+            recordLocator: string;
+            /**
+             * Redirecturl
+             * @description FileLibraryPlugin.status.redirectUrl[str]: for a cloud drive that signs in with OAuth, this platform's redirect url, which the OAuth app must list. Read only.
+             * @default null
+             */
+            redirectUrl: string | null;
+            /**
+             * Serviceaccountemail
+             * @description FileLibraryPlugin.status.serviceAccountEmail[str]: for Google Drive, the email address of the service account whose key the manifest names. Share the folder with it, as a Viewer. Read only.
+             * @default null
+             */
+            serviceAccountEmail: string | null;
+            /**
+             * Username
+             * @description Plugin.status.account_number: The Smarter user who created this Plugin. Read only.
+             */
+            username: string;
+        };
+        /**
+         * SAMFileStore
+         * @description Smarter API Manifest - FileStore.
+         */
+        SAMFileStore: {
+            /**
+             * Apiversion
+             * @description apiVersion[String]: Required. The API version of the AbstractSAMBase.
+             */
+            apiVersion: string;
+            /**
+             * @description kind[String]: Required. The kind of resource described by the manifest. (enum property replaced by openapi-typescript)
+             * @enum {string}
+             */
+            kind: "FileStore";
+            /** @description FileStore.metadata[obj]: Required, the FileStore metadata. */
+            metadata: components["schemas"]["SAMFileStoreMetadata"];
+            /** @description FileStore.spec[obj]: Required, the FileStore specification. */
+            spec: components["schemas"]["SAMFileStoreSpec"];
+            /**
+             * @description FileStore.status[obj]: Optional, Read-only. Stateful status information about the FileStore.
+             * @default null
+             */
+            status: components["schemas"]["SAMFileStoreStatus"] | null;
+        };
+        /**
+         * SAMFileStoreMetadata
+         * @description Smarter API FileStore Manifest - Metadata class.
+         */
+        SAMFileStoreMetadata: {
+            /**
+             * Annotations
+             * @description Annotations, as in Kubernetes: a map of keys to string values that clients and integrations attach to a resource for their own purposes, e.g. to associate it with a resource in another system. A key is an optional DNS-subdomain prefix that names its owner, then a slash and a name of one or more slash-separated segments, e.g. 'acme.com/crm-account-id'. The prefix 'smarter.sh' and its subdomains are reserved for the Smarter Project. Values are strings: unquoted YAML scalars such as true, 42 or dates are converted to strings, and structured data belongs in a JSON string. All annotations together are limited to 256 KiB. The list of one-key maps of older manifests, e.g. [{'acme.com/crm-account-id': 'A-10042'}], is also accepted.
+             * @example {
+             *       "acme.com/crm-account-id": "A-10042",
+             *       "smarter.sh/llmclient/use-case": "customer support"
+             *     }
+             */
+            annotations?: {
+                [key: string]: string;
+            } | null;
+            /**
+             * Description
+             * @description The description for this resource. Be brief. Keep it under 255 characters.
+             */
+            description: string | null;
+            /**
+             * Name
+             * @description The camelCase name of the manifest resource
+             */
+            name: string;
+            /**
+             * Tags
+             * @description The tags of the manifest. Used for generic resource categorization and search. Example: ['tag1', 'tag2']
+             */
+            tags?: string[] | null;
+            /**
+             * Version
+             * @description The semantic version of the manifest. Example: 0.1.0
+             */
+            version: string | null;
+        };
+        /**
+         * SAMFileStoreSpec
+         * @description Smarter API FileStore Manifest - Spec class.
+         */
+        SAMFileStoreSpec: {
+            /** @description FileStore.spec.config[obj]: Required, the limit and the lifecycle of the FileStore. */
+            config: components["schemas"]["SAMFileStoreSpecConfig"];
+            /**
+             * Sharing
+             * @description Who may see the resource: private or shared. A private resource is visible to its owner only, not even to the admins of the owner's account. A shared resource is also visible to the members of the owner's account, and of the accounts that it shares its resources with. Optional. The default is private, so applying a manifest without it makes the resource private. Only the Smarter account's own resources default to shared. Example: shared.
+             * @default null
+             */
+            sharing: ("private" | "shared") | null;
+        };
+        /**
+         * SAMFileStoreSpecConfig
+         * @description The configuration of a FileStore: its size limit and its lifecycle.
+         */
+        SAMFileStoreSpecConfig: {
+            /** @description FileStore.spec.config.lifecycle[obj]: Required, when its data is deleted. */
+            lifecycle: components["schemas"]["SAMStorageLifecycle"];
+            /**
+             * Limitmb
+             * @description FileStore.spec.config.limitMb: how many megabytes it may hold. Optional. The platform sets the default and the largest limit. Example: 500.
+             * @default null
+             */
+            limitMb: number | null;
+        };
+        /**
+         * SAMFileStoreStatus
+         * @description Smarter API FileStore Manifest - Status class.
+         *
+         *     Read only.
+         */
+        SAMFileStoreStatus: {
+            /**
+             * Accountnumber
+             * @description The account number of the resource's owner. Read only.
+             */
+            accountNumber: string;
+            /**
+             * Created
+             * Format: date-time
+             * @description The date in which this resource was created. Read only.
+             */
+            created: string;
+            /**
+             * Deleteson
+             * @description When its data will be deleted, as things stand, or empty for never. Read only.
+             * @default null
+             */
+            deletesOn: string | null;
+            /**
+             * Dependencies
+             * @description dependencies[List]: The resources that depend on this resource, and that must be deleted, or stop referring to it, before it can be deleted. Lists only the resources that you can read. Read only.
+             * @default null
+             */
+            dependencies: components["schemas"]["SAMDependency"][] | null;
+            /**
+             * Isfull
+             * @description Whether it takes no more data until some is deleted. Read only.
+             * @default false
+             */
+            isFull: boolean;
+            /**
+             * Lastusedat
+             * @description When it was last used. Read only.
+             * @default null
+             */
+            lastUsedAt: string | null;
+            /**
+             * Limitbytes
+             * @description How many bytes it may hold. Read only.
+             */
+            limitBytes: number;
+            /**
+             * Measuredat
+             * @description When it was last measured. Read only.
+             * @default null
+             */
+            measuredAt: string | null;
+            /**
+             * Modified
+             * Format: date-time
+             * @description The date in which this resource was most recently changed. Read only.
+             */
+            modified: string;
+            /**
+             * Percentused
+             * @description How full it was when last measured, in percent. Read only.
+             * @default 0
+             */
+            percentUsed: number;
+            /**
+             * Recordlocator
+             * @description recordLocator[String]: An optional identifier used to locate the resource record associated with this manifest. Read only.
+             */
+            recordLocator: string;
+            /**
+             * Sizebytes
+             * @description How many bytes it held when last measured. Read only.
+             * @default 0
+             */
+            sizeBytes: number;
+            /**
+             * State
+             * @description pending, ready, failed, or deleted, once its lifecycle has ended. Read only.
+             */
+            state: string;
+            /**
+             * Statereason
+             * @description Why it can't be used, if it can't. Read only.
+             * @default null
+             */
+            stateReason: string | null;
+            /**
+             * Username
+             * @description The username of the resource's owner. Read only.
+             */
+            username: string;
         };
         /**
          * SAMGuardrail
@@ -9844,6 +13186,12 @@ export interface components {
         SAMGuardrailSpec: {
             /** @description Guardrail.spec.config[object]. The configuration for the Guardrail. */
             config: components["schemas"]["SAMGuardrailSpecConfig"];
+            /**
+             * Sharing
+             * @description Who may see the resource: private or shared. A private resource is visible to its owner only, not even to the admins of the owner's account. A shared resource is also visible to the members of the owner's account, and of the accounts that it shares its resources with. Optional. The default is private, so applying a manifest without it makes the resource private. Only the Smarter account's own resources default to shared. Example: shared.
+             * @default null
+             */
+            sharing: ("private" | "shared") | null;
         };
         /**
          * SAMGuardrailSpecConfig
@@ -10094,12 +13442,466 @@ export interface components {
             prompt: components["schemas"]["SAMPluginCommonSpecPrompt"];
             /** @description Plugin.spec.selector[obj]: the selector logic to use for the Plugin */
             selector: components["schemas"]["SAMPluginCommonSpecSelector"];
+            /**
+             * Sharing
+             * @description Who may see the resource: private or shared. A private resource is visible to its owner only, not even to the admins of the owner's account. A shared resource is also visible to the members of the owner's account, and of the accounts that it shares its resources with. Optional. The default is private, so applying a manifest without it makes the resource private. Only the Smarter account's own resources default to shared. Example: shared.
+             * @default null
+             */
+            sharing: ("private" | "shared") | null;
+        };
+        /**
+         * SAMInterview
+         * @description Smarter API Manifest - Interview.
+         */
+        SAMInterview: {
+            /**
+             * Apiversion
+             * @description apiVersion[String]: Required. The API version of the AbstractSAMBase.
+             */
+            apiVersion: string;
+            /**
+             * @description kind[String]: Required. The kind of resource described by the manifest. (enum property replaced by openapi-typescript)
+             * @enum {string}
+             */
+            kind: "Interview";
+            /** @description Interview.metadata[obj]: Required, the Interview metadata. */
+            metadata: components["schemas"]["SAMInterviewMetadata"];
+            /** @description Interview.spec[obj]: Required, the Interview specification. */
+            spec: components["schemas"]["SAMInterviewSpec"];
+            /**
+             * @description Interview.status[obj]: Optional, Read-only. Stateful status information about the Interview.
+             * @default null
+             */
+            status: components["schemas"]["SAMInterviewStatus"] | null;
+        };
+        /**
+         * SAMInterviewMetadata
+         * @description Smarter API Interview Manifest - Metadata class.
+         */
+        SAMInterviewMetadata: {
+            /**
+             * Annotations
+             * @description Annotations, as in Kubernetes: a map of keys to string values that clients and integrations attach to a resource for their own purposes, e.g. to associate it with a resource in another system. A key is an optional DNS-subdomain prefix that names its owner, then a slash and a name of one or more slash-separated segments, e.g. 'acme.com/crm-account-id'. The prefix 'smarter.sh' and its subdomains are reserved for the Smarter Project. Values are strings: unquoted YAML scalars such as true, 42 or dates are converted to strings, and structured data belongs in a JSON string. All annotations together are limited to 256 KiB. The list of one-key maps of older manifests, e.g. [{'acme.com/crm-account-id': 'A-10042'}], is also accepted.
+             * @example {
+             *       "acme.com/crm-account-id": "A-10042",
+             *       "smarter.sh/llmclient/use-case": "customer support"
+             *     }
+             */
+            annotations?: {
+                [key: string]: string;
+            } | null;
+            /**
+             * Description
+             * @description The description for this resource. Be brief. Keep it under 255 characters.
+             */
+            description: string | null;
+            /**
+             * Name
+             * @description The camelCase name of the manifest resource
+             */
+            name: string;
+            /**
+             * Tags
+             * @description The tags of the manifest. Used for generic resource categorization and search. Example: ['tag1', 'tag2']
+             */
+            tags?: string[] | null;
+            /**
+             * Version
+             * @description The semantic version of the manifest. Example: 0.1.0
+             */
+            version: string | null;
+        };
+        /**
+         * SAMInterviewSpec
+         * @description Smarter API Interview Manifest Interview.spec.
+         */
+        SAMInterviewSpec: {
+            /**
+             * Mode
+             * @description Interview.spec.mode[str]: what the Interview is for. One of: ['survey', 'quiz', 'order', 'booking', 'application', 'triage', 'attestation', 'poll', 'checklist'].
+             * @enum {string}
+             */
+            mode: "survey" | "quiz" | "order" | "booking" | "application" | "triage" | "attestation" | "poll" | "checklist";
+            /**
+             * @description Interview.spec.order[object]: the currency of an order, or the Catalog that its cart sells from. Only for mode: order.
+             * @default null
+             */
+            order: components["schemas"]["SAMInterviewSpecOrder"] | null;
+            /**
+             * @description Interview.spec.poll[object]: when a poll shows its totals. Only for mode: poll.
+             * @default null
+             */
+            poll: components["schemas"]["SAMInterviewSpecPoll"] | null;
+            /**
+             * @description Interview.spec.quiz[object]: the rules of a quiz. Only for mode: quiz.
+             * @default null
+             */
+            quiz: components["schemas"]["SAMInterviewSpecQuiz"] | null;
+            /**
+             * @description Interview.spec.quote[object]: the tool that prices an order's fees and taxes before the person confirms it. Only for mode: order. Without it, the person confirms the order's total.
+             * @default null
+             */
+            quote: components["schemas"]["SAMInterviewSpecQuote"] | null;
+            /**
+             * Sharing
+             * @description Who may see the resource: private or shared. A private resource is visible to its owner only, not even to the admins of the owner's account. A shared resource is also visible to the members of the owner's account, and of the accounts that it shares its resources with. Optional. The default is private, so applying a manifest without it makes the resource private. Only the Smarter account's own resources default to shared. Example: shared.
+             * @default null
+             */
+            sharing: ("private" | "shared") | null;
+            /**
+             * Start
+             * @description Interview.spec.start[str]: the name of the first step. Defaults to the first one of steps.
+             * @default null
+             */
+            start: string | null;
+            /**
+             * Steps
+             * @description Interview.spec.steps[list]: what the Interview shows and asks. At most 200.
+             */
+            steps: components["schemas"]["SAMInterviewSpecStep"][];
+            /**
+             * @description Interview.spec.submit[object]: the tool that receives the record when the person finishes. Only for modes order, booking, application, triage, checklist. Without it, the record is only saved.
+             * @default null
+             */
+            submit: components["schemas"]["SAMInterviewSpecSubmit"] | null;
+        };
+        /**
+         * SAMInterviewSpecGenerate
+         * @description Smarter API Interview Manifest Interview.spec.steps[].generate.
+         */
+        SAMInterviewSpecGenerate: {
+            /**
+             * Instructions
+             * @description Interview.spec.steps.generate.instructions[str]: how the LLM fills the step in when the person reaches it, e.g. which tool to look the options up with.
+             */
+            instructions: string;
+        };
+        /**
+         * SAMInterviewSpecOption
+         * @description Smarter API Interview Manifest Interview.spec.steps[].options[], written as an object, with a price.
+         */
+        SAMInterviewSpecOption: {
+            /**
+             * Maxquantity
+             * @description Interview.spec.steps.options.maxQuantity[int]: how many of it the person may order. Defaults to 1. Only for mode: order.
+             * @default null
+             */
+            maxQuantity: number | null;
+            /**
+             * Price
+             * @description Interview.spec.steps.options.price[float]: what one of it costs, in order.currency. Only for mode: order.
+             * @default null
+             */
+            price: number | null;
+            /**
+             * Text
+             * @description Interview.spec.steps.options.text[str]: the option.
+             */
+            text: string;
+        };
+        /**
+         * SAMInterviewSpecOrder
+         * @description Smarter API Interview Manifest Interview.spec.order.
+         */
+        SAMInterviewSpecOrder: {
+            /**
+             * Catalog
+             * @description Interview.spec.order.catalog[str]: the name of the Catalog that the order's cart step sells from: the person's own, or one that is shared with their account. Smarter checks each line of the cart against it, and computes every price from it.
+             * @default null
+             */
+            catalog: string | null;
+            /**
+             * Currency
+             * @description Interview.spec.order.currency[str]: the ISO 4217 code of the prices' currency, e.g. EUR. Defaults to USD. An order with a catalog takes the Catalog's currency, and sets none.
+             * @default null
+             */
+            currency: string | null;
+        };
+        /**
+         * SAMInterviewSpecPoll
+         * @description Smarter API Interview Manifest Interview.spec.poll.
+         */
+        SAMInterviewSpecPoll: {
+            /**
+             * Anonymous
+             * @description Interview.spec.poll.anonymous[bool]: whether the record of each vote leaves out who voted. Defaults to false.
+             * @default false
+             */
+            anonymous: boolean;
+            /**
+             * Showresults
+             * @description Interview.spec.poll.showResults[str]: when the person sees the totals. One of: ['afterVote', 'atEnd', 'never']. Defaults to afterVote.
+             * @default afterVote
+             * @enum {string}
+             */
+            showResults: "afterVote" | "atEnd" | "never";
+        };
+        /**
+         * SAMInterviewSpecQuiz
+         * @description Smarter API Interview Manifest Interview.spec.quiz.
+         */
+        SAMInterviewSpecQuiz: {
+            /**
+             * Maxattempts
+             * @description Interview.spec.quiz.maxAttempts[int]: how often a signed-in person may take the quiz. An anonymous person's attempts are not counted: see requireSignIn. Defaults to any number.
+             * @default null
+             */
+            maxAttempts: number | null;
+            /**
+             * Passingscore
+             * @description Interview.spec.quiz.passingScore[int]: the percentage of the points that passes the quiz. Defaults to 70.
+             * @default 70
+             */
+            passingScore: number;
+            /**
+             * Requiresignin
+             * @description Interview.spec.quiz.requireSignIn[bool]: whether only a signed-in person may take the quiz, so that maxAttempts holds for everyone who takes it. An anonymous person is asked to sign in. Defaults to False.
+             * @default false
+             */
+            requireSignIn: boolean;
+            /**
+             * Showanswers
+             * @description Interview.spec.quiz.showAnswers[str]: when the quiz shows the right answers. One of: ['never', 'afterEach', 'atEnd']. Defaults to atEnd.
+             * @default atEnd
+             * @enum {string}
+             */
+            showAnswers: "never" | "afterEach" | "atEnd";
+            /**
+             * Timelimitminutes
+             * @description Interview.spec.quiz.timeLimitMinutes[int]: the minutes to finish the quiz in. Defaults to no limit.
+             * @default null
+             */
+            timeLimitMinutes: number | null;
+        };
+        /**
+         * SAMInterviewSpecQuote
+         * @description Smarter API Interview Manifest Interview.spec.quote.
+         */
+        SAMInterviewSpecQuote: {
+            /**
+             * Tool
+             * @description Interview.spec.quote.tool[str]: the name of one of the LLMClient's tools, e.g. a plugin, an MCP server's tool or an extension's tool, which Smarter calls with the order's record before the person confirms it. Its result is a JSON object whose status is quoted, with the charges to add to the order, e.g. delivery and taxes, each a label and an amount, or rejected, with a reason. Smarter adds the charges to the order's total itself.
+             */
+            tool: string;
+        };
+        /**
+         * SAMInterviewSpecRule
+         * @description Smarter API Interview Manifest Interview.spec.steps[].next[].
+         */
+        SAMInterviewSpecRule: {
+            /**
+             * Goto
+             * @description Interview.spec.steps.next.goTo[str]: the name of the step that comes next, or end to finish.
+             */
+            goTo: string;
+            /**
+             * When
+             * @description Interview.spec.steps.next.when[str or list]: the answers that the rule applies to: an option's text, a rating, or one of ['correct', 'incorrect', 'both', 'neither']. Without it, the rule applies to every answer.
+             * @default null
+             */
+            when: string[] | null;
+        };
+        /**
+         * SAMInterviewSpecStep
+         * @description Smarter API Interview Manifest Interview.spec.steps[].
+         */
+        SAMInterviewSpecStep: {
+            /**
+             * Allowother
+             * @description Interview.spec.steps.allowOther[bool]: whether the person may write an answer of their own to a multipleChoice. Defaults to false.
+             * @default false
+             */
+            allowOther: boolean;
+            /**
+             * Correct
+             * @description Interview.spec.steps.correct[list]: the right options of a quiz's multipleChoice. The answer is right if it picks all of them and no other.
+             * @default null
+             */
+            correct: string[] | null;
+            /**
+             * Format
+             * @description Interview.spec.steps.format[str]: the format of a field's answer, which Smarter checks. One of: ['text', 'email', 'phone', 'date', 'number', 'url', 'address', 'datetime']. Defaults to text.
+             * @default null
+             */
+            format: ("text" | "email" | "phone" | "date" | "number" | "url" | "address" | "datetime") | null;
+            /**
+             * Future
+             * @description Interview.spec.steps.future[bool]: whether a field whose format is datetime refuses a time that has passed, e.g. for a delivery or a pickup. Defaults to false.
+             * @default null
+             */
+            future: boolean | null;
+            /**
+             * @description Interview.spec.steps.generate[object]: how the LLM fills in a pair's or a multipleChoice's options, or a content's text, when the person reaches the step. The step's own are shown if it fails.
+             * @default null
+             */
+            generate: components["schemas"]["SAMInterviewSpecGenerate"] | null;
+            /**
+             * Instructions
+             * @description Interview.spec.steps.instructions[str]: what the LLM is told while it takes an order in a cart step, besides how to use the cart, e.g. to suggest a drink with every pizza.
+             * @default null
+             */
+            instructions: string | null;
+            /**
+             * Maxpicks
+             * @description Interview.spec.steps.maxPicks[int]: how many options of a multipleChoice the person may pick. Defaults to 1, or to all of them if the step has several correct options.
+             * @default null
+             */
+            maxPicks: number | null;
+            /**
+             * Maxvalue
+             * @description Interview.spec.steps.maxValue[float]: the largest answer to a field whose format is number.
+             * @default null
+             */
+            maxValue: number | null;
+            /**
+             * Minvalue
+             * @description Interview.spec.steps.minValue[float]: the smallest answer to a field whose format is number.
+             * @default null
+             */
+            minValue: number | null;
+            /**
+             * Name
+             * @description Interview.spec.steps.name[str]: the step's name, in snake_case, which goTo refers to. Unique.
+             */
+            name: string;
+            /**
+             * Next
+             * @description Interview.spec.steps.next[list]: the rules that choose the next step, the first that matches the answer first. Without one that matches, the following step of the list comes next.
+             */
+            next?: components["schemas"]["SAMInterviewSpecRule"][];
+            /**
+             * Options
+             * @description Interview.spec.steps.options[list]: the options of a pair (exactly 2, each at most 2000 characters of Markdown) or a multipleChoice (2 to 10, each at most 200 characters). An order's option may be an object, with its text, price and maxQuantity.
+             * @default null
+             */
+            options: (string | components["schemas"]["SAMInterviewSpecOption"])[] | null;
+            /**
+             * Pattern
+             * @description Interview.spec.steps.pattern[str]: a regular expression that the whole of a field's text answer must match.
+             * @default null
+             */
+            pattern: string | null;
+            /**
+             * Points
+             * @description Interview.spec.steps.points[int]: what the right answer earns, for a step with correct or rubric. Defaults to 1.
+             * @default null
+             */
+            points: number | null;
+            /**
+             * Prompt
+             * @description Interview.spec.steps.prompt[str]: the question, or the content to show, in Markdown.
+             */
+            prompt: string;
+            /**
+             * Required
+             * @description Interview.spec.steps.required[bool]: whether a field must be answered. Defaults to true. The person skips a field that isn't required by sending a message that says so, e.g. skip.
+             * @default null
+             */
+            required: boolean | null;
+            /**
+             * Route
+             * @description Interview.spec.steps.route[str]: where a triage's outcome sends the record, e.g. billing. It is saved with the record, and submit.tool receives it.
+             * @default null
+             */
+            route: string | null;
+            /**
+             * Rubric
+             * @description Interview.spec.steps.rubric[str]: what a good answer to a quiz's text says. The LLM grades the answer by it.
+             * @default null
+             */
+            rubric: string | null;
+            /**
+             * Scale
+             * @description Interview.spec.steps.scale[int]: the highest number of a rating. Defaults to 5.
+             * @default null
+             */
+            scale: number | null;
+            /**
+             * Timezone
+             * @description Interview.spec.steps.timezone[str]: the time zone in which a field whose format is datetime reads the person's answer, as an IANA name, e.g. America/Toronto. Defaults to UTC.
+             * @default null
+             */
+            timezone: string | null;
+            /**
+             * Type
+             * @description Interview.spec.steps.type[str]: what the step shows or asks. One of: ['content', 'pair', 'multipleChoice', 'rating', 'text', 'field', 'check', 'outcome', 'attest', 'cart'].
+             * @enum {string}
+             */
+            type: "content" | "pair" | "multipleChoice" | "rating" | "text" | "field" | "check" | "outcome" | "attest" | "cart";
+            /**
+             * @description Interview.spec.steps.validator[object]: the tool that checks a field's answer, e.g. an address against a geocoder. Smarter asks the step again when the tool refuses the answer, or can't be reached.
+             * @default null
+             */
+            validator: components["schemas"]["SAMInterviewSpecValidator"] | null;
+        };
+        /**
+         * SAMInterviewSpecSubmit
+         * @description Smarter API Interview Manifest Interview.spec.submit.
+         */
+        SAMInterviewSpecSubmit: {
+            /**
+             * Tool
+             * @description Interview.spec.submit.tool[str]: the name of one of the LLMClient's tools, e.g. a plugin, an MCP server's tool or an extension's tool, which Smarter calls with the run's record as JSON once the person finishes. If its result is a JSON object whose status is rejected, the submission failed, and its reason is shown.
+             */
+            tool: string;
+        };
+        /**
+         * SAMInterviewSpecValidator
+         * @description Smarter API Interview Manifest Interview.spec.steps[].validator.
+         */
+        SAMInterviewSpecValidator: {
+            /**
+             * Tool
+             * @description Interview.spec.steps.validator.tool[str]: the name of one of the LLMClient's tools, e.g. a plugin, an MCP server's tool or an extension's tool, which Smarter calls with a field's answer once it passes the format's own checks. Its result is a JSON object whose status is valid, invalid, with a reason, or suggestions, with the values to choose from. A valid result may give a value, e.g. the address that a geocoder found, which Smarter keeps in place of the answer's own.
+             */
+            tool: string;
+        };
+        /**
+         * SAMInterviewStatus
+         * @description Smarter API Interview Manifest - Status class.
+         *
+         *     Read only. The LLMClients that use the Interview are reported in ``dependencies``.
+         */
+        SAMInterviewStatus: {
+            /**
+             * Accountnumber
+             * @description Interview.status.account_number: The account owner of this Interview. Read only.
+             */
+            accountNumber: string;
+            /**
+             * Created
+             * Format: date-time
+             * @description The date in which this resource was created. Read only.
+             */
+            created: string;
+            /**
+             * Dependencies
+             * @description dependencies[List]: The resources that depend on this resource, and that must be deleted, or stop referring to it, before it can be deleted. Lists only the resources that you can read. Read only.
+             * @default null
+             */
+            dependencies: components["schemas"]["SAMDependency"][] | null;
+            /**
+             * Modified
+             * Format: date-time
+             * @description The date in which this resource was most recently changed. Read only.
+             */
+            modified: string;
+            /**
+             * Recordlocator
+             * @description recordLocator[String]: An optional identifier used to locate the resource record associated with this manifest. Read only.
+             */
+            recordLocator: string;
+            /**
+             * Username
+             * @description Interview.status.username: The Smarter user who created this Interview. Read only.
+             */
+            username: string;
         };
         /**
          * SAMJournalApiEntry
          * @description A journal entry, as the journal's REST api returns it by its key: with its request and response documents.
          *
-         *     It is the output of :class:`smarter.lib.journal.serializers.SAMJournalSerializer`, in camelCase.
+         *     It is the output of :class:`smarter.apps.core.journal.serializers.SAMJournalSerializer`, in camelCase.
          *     The request document holds the request's url, an allowlist of its headers, and its body, with its
          *     credentials redacted: never the caller's cookies or api key. See
          *     :class:`~smarter.lib.django.http.serializers.HttpAnonymousRequestSerializer`.
@@ -10110,7 +13912,7 @@ export interface components {
              * @description SAMJournal.command.
              * @enum {string}
              */
-            command: "apply" | "prompt" | "chat_config" | "delete" | "deploy" | "describe" | "get" | "journal" | "logs" | "example_manifest" | "status" | "json_schema" | "version" | "undeploy" | "validate" | "whoami" | "resources" | "documents" | "passthrough" | "approve" | "reject";
+            command: "apply" | "prompt" | "chat_config" | "delete" | "deploy" | "describe" | "get" | "journal" | "logs" | "example_manifest" | "status" | "json_schema" | "version" | "undeploy" | "validate" | "whoami" | "resources" | "documents" | "passthrough" | "approve" | "reject" | "feedback";
             /**
              * Createdat
              * @description SAMJournal.created_at.
@@ -10136,7 +13938,7 @@ export interface components {
              * @description SAMJournal.thing.
              * @enum {string}
              */
-            thing: "Account" | "ApiConnection" | "ApiPlugin" | "SmarterAuthToken" | "Budget" | "CustomDomain" | "Guardrail" | "ImageSearchPlugin" | "LLMClient" | "MCPClient" | "Orchestrator" | "Prompt" | "ChatConfig" | "Proxy" | "Provider" | "Secret" | "SkillPlugin" | "SqlConnection" | "SqlPlugin" | "Plugin" | "User" | "Vectorsearch" | "Vectorstore" | "WebsearchPlugin";
+            thing: "Account" | "ApiConnection" | "ApiPlugin" | "SmarterAuthToken" | "Budget" | "Catalog" | "CustomDomain" | "Database" | "FileLibraryPlugin" | "FileStore" | "Guardrail" | "ImageSearchPlugin" | "Interview" | "LLMClient" | "MCPClient" | "Orchestrator" | "Prompt" | "ChatConfig" | "Proxy" | "Provider" | "Secret" | "SkillPlugin" | "SqlConnection" | "SqlPlugin" | "Plugin" | "User" | "Vectorsearch" | "Vectorstore" | "WebsearchPlugin";
             /**
              * User
              * @description The username of the caller, or null for an anonymous request.
@@ -10148,7 +13950,7 @@ export interface components {
          * SAMJournalApiEntrySummary
          * @description A journal entry, as the journal's list returns it: without its request and response documents.
          *
-         *     It is the output of :class:`smarter.lib.journal.serializers.SAMJournalMiniSerializer`, in
+         *     It is the output of :class:`smarter.apps.core.journal.serializers.SAMJournalMiniSerializer`, in
          *     camelCase. Unlike :class:`SAMJournalApiOrmModel`, its ``user`` is the username.
          */
         SAMJournalApiEntrySummary: {
@@ -10157,7 +13959,7 @@ export interface components {
              * @description SAMJournal.command.
              * @enum {string}
              */
-            command: "apply" | "prompt" | "chat_config" | "delete" | "deploy" | "describe" | "get" | "journal" | "logs" | "example_manifest" | "status" | "json_schema" | "version" | "undeploy" | "validate" | "whoami" | "resources" | "documents" | "passthrough" | "approve" | "reject";
+            command: "apply" | "prompt" | "chat_config" | "delete" | "deploy" | "describe" | "get" | "journal" | "logs" | "example_manifest" | "status" | "json_schema" | "version" | "undeploy" | "validate" | "whoami" | "resources" | "documents" | "passthrough" | "approve" | "reject" | "feedback";
             /**
              * Createdat
              * @description SAMJournal.created_at.
@@ -10179,7 +13981,7 @@ export interface components {
              * @description SAMJournal.thing.
              * @enum {string}
              */
-            thing: "Account" | "ApiConnection" | "ApiPlugin" | "SmarterAuthToken" | "Budget" | "CustomDomain" | "Guardrail" | "ImageSearchPlugin" | "LLMClient" | "MCPClient" | "Orchestrator" | "Prompt" | "ChatConfig" | "Proxy" | "Provider" | "Secret" | "SkillPlugin" | "SqlConnection" | "SqlPlugin" | "Plugin" | "User" | "Vectorsearch" | "Vectorstore" | "WebsearchPlugin";
+            thing: "Account" | "ApiConnection" | "ApiPlugin" | "SmarterAuthToken" | "Budget" | "Catalog" | "CustomDomain" | "Database" | "FileLibraryPlugin" | "FileStore" | "Guardrail" | "ImageSearchPlugin" | "Interview" | "LLMClient" | "MCPClient" | "Orchestrator" | "Prompt" | "ChatConfig" | "Proxy" | "Provider" | "Secret" | "SkillPlugin" | "SqlConnection" | "SqlPlugin" | "Plugin" | "User" | "Vectorsearch" | "Vectorstore" | "WebsearchPlugin";
             /**
              * User
              * @description The username of the caller, or null for an anonymous request.
@@ -10207,7 +14009,7 @@ export interface components {
          * SAMJournalApiErrorBody
          * @description The ``error`` of a journaled error response: the same shape for every error of the cli and the other journaled apis.
          *
-         *     The field names are the values of :class:`smarter.lib.journal.enum.SmarterJournalApiResponseErrorKeys`.
+         *     The field names are the values of :class:`smarter.apps.core.journal.enum.SmarterJournalApiResponseErrorKeys`.
          */
         SAMJournalApiErrorBody: {
             /** @description The exception's arguments, or the request's url. */
@@ -10312,7 +14114,7 @@ export interface components {
          * @description A SAM manifest's kind.
          * @enum {string}
          */
-        SAMKind: "Account" | "ApiConnection" | "ApiPlugin" | "Budget" | "CustomDomain" | "Guardrail" | "ImageSearchPlugin" | "LLMClient" | "LLMHost" | "LLMHostCompute" | "MCPClient" | "Orchestrator" | "Plugin" | "Prompt" | "Provider" | "Proxy" | "Secret" | "SkillPlugin" | "SmarterAuthToken" | "SqlConnection" | "SqlPlugin" | "User" | "Vectorsearch" | "Vectorstore" | "WebsearchPlugin";
+        SAMKind: "Account" | "ApiConnection" | "ApiPlugin" | "Budget" | "Catalog" | "CustomDomain" | "Database" | "FileLibraryPlugin" | "FileStore" | "Guardrail" | "ImageSearchPlugin" | "Interview" | "LLMClient" | "LLMHost" | "LLMHostCompute" | "MCPClient" | "Orchestrator" | "Plugin" | "Prompt" | "Provider" | "Proxy" | "Secret" | "SkillPlugin" | "SmarterAuthToken" | "SqlConnection" | "SqlPlugin" | "User" | "Vectorsearch" | "Vectorstore" | "WebsearchPlugin";
         /**
          * SAMLLMClient
          * @description Smarter API Manifest - LLMClient.
@@ -10429,6 +14231,12 @@ export interface components {
              */
             plugins: string[] | null;
             /**
+             * Sharing
+             * @description Who may see the resource: private or shared. A private resource is visible to its owner only, not even to the admins of the owner's account. A shared resource is also visible to the members of the owner's account, and of the accounts that it shares its resources with. Optional. The default is private, so applying a manifest without it makes the resource private. Only the Smarter account's own resources default to shared. Example: shared.
+             * @default null
+             */
+            sharing: ("private" | "shared") | null;
+            /**
              * Vectorsearches
              * @description LLMClient.spec.vectorsearches[list]. Optional. The names of the Vectorsearches that the LLMClient offers the LLM, each as a tool that searches the documents of its Vectorstore. Example: ['stackademy_handbook']. Each must be a Vectorsearch that you own, or that is shared with you. The LLM calls one with a search query of its own, and answers from the passages that it returns.
              * @default null
@@ -10439,14 +14247,72 @@ export interface components {
          * SAMLLMClientSpecConfig
          * @description Smarter API LLMClient Manifest LLMClient.spec.config.
          *
-         *     ``prompt``, which is required, configures the LLMClient, and ``styles``, which is optional, the
-         *     look of its chat.
+         *     ``prompt``, which is required, configures the LLMClient. The rest is optional: ``styles`` is the look of its chat,
+         *     ``authentication`` how it recognizes the users of the application that embeds it, and ``feedback`` how people say
+         *     whether they like its answers, ``interview`` the survey or quiz that starts each chat, ``experiment`` an A/B
+         *     test of its prompt settings, and ``profile`` the profiles of its visitors' tastes, learned from their likes.
          *
          *     Manifests written before the split have their settings directly in ``spec.config``. Apply
          *     rejects them, with an error that says where each setting belongs now. See
-         *     :meth:`smarter.apps.llmclient.manifest.brokers.llmclient.SAMLLMClientBroker.raise_for_unknown_keys`.
+         *     :meth:`smarter.apps.frontoffice.llmclient.manifest.brokers.llmclient.SAMLLMClientBroker.raise_for_unknown_keys`.
          */
         SAMLLMClientSpecConfig: {
+            /**
+             * @description LLMClient.spec.configuration.actions[object]. Optional. Things that the LLM may do outside the chat, through the channels that the platform's operator set up, e.g. send an email to the addresses that the manifest gives. The LLM writes only what each one says. Without it, the LLM takes no actions.
+             * @default null
+             */
+            actions: components["schemas"]["SAMLLMClientSpecConfigActions"] | null;
+            /**
+             * @description LLMClient.spec.configuration.agents[object]. Optional. Other LLMClients that the LLM may ask a question, each as a tool, e.g. a department's assistant. Each answers as its owner, with its own tools, guardrails and budgets, and is charged for its answer. Without it, the LLM asks no other LLMClient.
+             * @default null
+             */
+            agents: components["schemas"]["SAMLLMClientSpecConfigAgents"] | null;
+            /**
+             * @description LLMClient.spec.configuration.approval[object]. Optional. Tool calls that an approver of the account must allow before they run, and who the approvers are. The prompt waits for the decision, and finishes when it comes. Without it, the account's admins approve the calls that the tools' own resources require them to.
+             * @default null
+             */
+            approval: components["schemas"]["SAMLLMClientSpecConfigApproval"] | null;
+            /**
+             * @description LLMClient.spec.configuration.authentication[object]. Optional. How the deployed LLMClient recognizes the users of the application that embeds its chat, so that each has chat sessions of their own. Without it, every chat session is anonymous.
+             * @default null
+             */
+            authentication: components["schemas"]["SAMLLMClientSpecConfigAuthentication"] | null;
+            /**
+             * @description LLMClient.spec.configuration.compaction[object]. Optional. How a long conversation is kept within what the LLM may read: the results of old tool calls are cleared, then the older turns are summarized, and the requests send the summary in their place, with the latest turns word for word. Without it, compaction is on, with its defaults and the platform's budget of tokens.
+             * @default null
+             */
+            compaction: components["schemas"]["SAMLLMClientSpecConfigCompaction"] | null;
+            /**
+             * @description LLMClient.spec.configuration.experiment[object]. Optional. An A/B test of the LLMClient: its prompt settings, the control, against variants that change some of them, side by side or split between chat sessions. Smarter reports which people liked better, and never applies the winner itself.
+             * @default null
+             */
+            experiment: components["schemas"]["SAMLLMClientSpecConfigExperiment"] | null;
+            /**
+             * @description LLMClient.spec.configuration.feedback[object]. Optional. How the people who chat with the LLMClient say whether they like an answer. Without it, the chat doesn't ask.
+             * @default null
+             */
+            feedback: components["schemas"]["SAMLLMClientSpecConfigFeedback"] | null;
+            /**
+             * Interview
+             * @description LLMClient.spec.configuration.interview[str]. Optional. The name of an Interview, a survey or a quiz, that the chat holds with each person before it chats freely. Smarter asks its steps, and the LLM chats once it is over.
+             * @default null
+             */
+            interview: string | null;
+            /**
+             * @description LLMClient.spec.configuration.media[object]. Optional. Images, speech, transcription and attachments: lets the LLM create or edit an image and read a text aloud, and adds a microphone and file attachments to the chat. The manifest chooses each one's settings. Without it, the LLM makes no media, and the chat takes no recordings or files.
+             * @default null
+             */
+            media: components["schemas"]["SAMLLMClientSpecConfigMedia"] | null;
+            /**
+             * @description LLMClient.spec.configuration.memory[object]. Optional. Facts that a visitor tells the LLMClient, which it remembers in their later chat sessions. Only visitors whose page says that they agreed to it are remembered. Without it, Smarter remembers nothing between chat sessions.
+             * @default null
+             */
+            memory: components["schemas"]["SAMLLMClientSpecConfigMemory"] | null;
+            /**
+             * @description LLMClient.spec.configuration.profile[object]. Optional. A profile of each visitor's tastes, learned from their likes and dislikes, that the LLMClient uses to choose what it shows them next. Only visitors whose page says that they agreed to it are profiled. Without it, Smarter keeps no profiles.
+             * @default null
+             */
+            profile: components["schemas"]["SAMLLMClientSpecConfigProfile"] | null;
             /** @description LLMClient.spec.configuration.prompt[object]. Required. The LLMClient's LLM provider, model and system prompt, the text of its chat, and where it is published. */
             prompt: components["schemas"]["SAMLLMClientSpecConfigPrompt"];
             /**
@@ -10454,6 +14320,632 @@ export interface components {
              * @default null
              */
             styles: components["schemas"]["SAMLLMClientSpecConfigStyles"] | null;
+        };
+        /**
+         * SAMLLMClientSpecConfigActions
+         * @description Smarter API LLMClient Manifest LLMClient.spec.config.actions.
+         *
+         *     Example::
+         *
+         *         actions:
+         *           email:
+         *             to:
+         *               - registrar@example.com
+         *             subjectPrefix: "[Stackademy]"
+         *           slack:
+         *             channel: registrar
+         *           maxPerConversation: 3
+         */
+        SAMLLMClientSpecConfigActions: {
+            /**
+             * @description LLMClient.spec.config.actions.email[object]. Optional. Lets the LLM send an email, whose subject and text it writes, to the addresses that the manifest gives, through the platform's email service.
+             * @default null
+             */
+            email: components["schemas"]["SAMLLMClientSpecConfigActionsEmail"] | null;
+            /**
+             * Maxperconversation
+             * @description LLMClient.spec.config.actions.maxPerConversation[int]. Optional. How many actions the LLM may take in one conversation, of every kind together. A call past it is refused. 3 by default, at most 20. Example: 1.
+             * @default 3
+             */
+            maxPerConversation: number;
+            /**
+             * @description LLMClient.spec.config.actions.slack[object]. Optional. Lets the LLM post a message, whose text it writes, to the Slack channel that the manifest gives, one of those that the platform's operator allows.
+             * @default null
+             */
+            slack: components["schemas"]["SAMLLMClientSpecConfigActionsSlack"] | null;
+        };
+        /**
+         * SAMLLMClientSpecConfigActionsEmail
+         * @description Smarter API LLMClient Manifest LLMClient.spec.config.actions.email.
+         *
+         *     Example::
+         *
+         *         email:
+         *           to:
+         *             - registrar@example.com
+         *           subjectPrefix: "[Stackademy]"
+         */
+        SAMLLMClientSpecConfigActionsEmail: {
+            /**
+             * Subjectprefix
+             * @description LLMClient.spec.config.actions.email.subjectPrefix[str]. Optional. Text that starts the subject of every email, before the LLM's, at most 60 characters. Example: '[Stackademy]'.
+             * @default
+             */
+            subjectPrefix: string;
+            /**
+             * To
+             * @description LLMClient.spec.config.actions.email.to[list]. Required. The addresses that every email goes to. The LLM can't change them. Example: ['registrar@example.com'].
+             */
+            to: string[];
+        };
+        /**
+         * SAMLLMClientSpecConfigActionsSlack
+         * @description Smarter API LLMClient Manifest LLMClient.spec.config.actions.slack.
+         *
+         *     The channel must be one of the platform's ``SMARTER_SUBSYSTEM_SLACK_ACTION_CHANNELS``, which the operator lists:
+         *     the bot token is the platform's, so a manifest can't choose where it posts.
+         *
+         *     Example::
+         *
+         *         slack:
+         *           channel: registrar
+         */
+        SAMLLMClientSpecConfigActionsSlack: {
+            /**
+             * Channel
+             * @description LLMClient.spec.config.actions.slack.channel[str]. Required. The Slack channel, by name, with or without its #, that every message goes to. It must be one of the channels that the platform's operator allows. The LLM can't change it. Example: 'registrar'.
+             */
+            channel: string;
+        };
+        /**
+         * SAMLLMClientSpecConfigAgents
+         * @description Smarter API LLMClient Manifest LLMClient.spec.config.agents.
+         *
+         *     Example::
+         *
+         *         agents:
+         *           llmClients:
+         *             - name: stackademy_registrar
+         *           maxPerConversation: 3
+         */
+        SAMLLMClientSpecConfigAgents: {
+            /**
+             * Llmclients
+             * @description LLMClient.spec.config.agents.llmClients[list]. Required. The LLMClients that the LLM may ask, each as a tool, at most 10. Each answers with its own tools, guardrails and budgets, and is charged for its answer.
+             */
+            llmClients: components["schemas"]["SAMLLMClientSpecConfigAgentsLLMClient"][];
+            /**
+             * Maxperconversation
+             * @description LLMClient.spec.config.agents.maxPerConversation[int]. Optional. How many questions the LLM may ask the LLMClients in one conversation, all of them together. A question past it is refused. 3 by default, at most 20. Example: 5.
+             * @default 3
+             */
+            maxPerConversation: number;
+        };
+        /**
+         * SAMLLMClientSpecConfigAgentsLLMClient
+         * @description Smarter API LLMClient Manifest LLMClient.spec.config.agents.llmClients[].
+         *
+         *     Example::
+         *
+         *         - name: stackademy_registrar
+         *           description: Knows the course catalog, and which courses have seats left.
+         */
+        SAMLLMClientSpecConfigAgentsLLMClient: {
+            /**
+             * Accountnumber
+             * @description LLMClient.spec.config.agents.llmClients.accountNumber[str]. Optional. The account that the LLMClient belongs to, e.g. a department's, which this LLMClient's owner must be able to read. Example: '2718-2818-0002'.
+             * @default null
+             */
+            accountNumber: string | null;
+            /**
+             * Description
+             * @description LLMClient.spec.config.agents.llmClients.description[str]. Optional. What the LLM reads about the LLMClient, to decide when to ask it. The LLMClient's own description by default. Example: 'Knows which courses have seats left.'
+             * @default null
+             */
+            description: string | null;
+            /**
+             * Name
+             * @description LLMClient.spec.config.agents.llmClients.name[str]. Required. The name of the LLMClient that the LLM may ask. Without accountNumber, the nearest LLMClient of that name in the owner's account tree. Example: 'stackademy_registrar'.
+             */
+            name: string;
+        };
+        /**
+         * SAMLLMClientSpecConfigApproval
+         * @description Smarter API LLMClient Manifest LLMClient.spec.config.approval.
+         *
+         *     Example::
+         *
+         *         approval:
+         *           tools:
+         *             - issue_refund
+         *             - send_*
+         *           approvers:
+         *             - jane_doe
+         *           expiresAfterHours: 24
+         */
+        SAMLLMClientSpecConfigApproval: {
+            /**
+             * Approvers
+             * @description LLMClient.spec.config.approval.approvers[list]. Optional. The usernames of the users of the LLMClient's account who may approve or deny its calls. Without them, the account's admins may. Nobody approves their own request. Example: ['jane_doe'].
+             */
+            approvers?: string[];
+            /**
+             * Expiresafterhours
+             * @description LLMClient.spec.config.approval.expiresAfterHours[int]. Optional. How long a request waits for an approver before it expires, and its call is denied. 24 by default, at most 720. Example: 4.
+             * @default 24
+             */
+            expiresAfterHours: number;
+            /**
+             * Tools
+             * @description LLMClient.spec.config.approval.tools[list]. Optional. Glob patterns of the names of the tools whose every call waits for an approver, whatever resource offers them: a plugin's name, an Extension's or an MCP server's tool. Example: ['issue_refund', 'send_*'].
+             */
+            tools?: string[];
+        };
+        /**
+         * SAMLLMClientSpecConfigAuthentication
+         * @description Smarter API LLMClient Manifest LLMClient.spec.config.authentication.
+         *
+         *     Example::
+         *
+         *         authentication:
+         *           mode: optional
+         *           secret: my_chat_signing_secret
+         *
+         *     or, with an identity provider::
+         *
+         *         authentication:
+         *           mode: required
+         *           issuer: https://login.example.com/
+         *           audience: my-application
+         */
+        SAMLLMClientSpecConfigAuthentication: {
+            /**
+             * Audience
+             * @description LLMClient.spec.config.authentication.audience[str]. Optional. The audience of your users' tokens, their aud claim, e.g. your application's client id with the identity provider. A token for anyone else is refused. Required with issuer. Example: my-application.
+             * @default null
+             */
+            audience: string | null;
+            /**
+             * Issuer
+             * @description LLMClient.spec.config.authentication.issuer[str]. Optional. The https url of the identity provider that issues your users' tokens, exactly as it is in their iss claim. Smarter reads the provider's public keys from its OpenID Connect configuration. Requires audience. Example: https://login.example.com/.
+             * @default null
+             */
+            issuer: string | null;
+            /**
+             * Mode
+             * @description LLMClient.spec.config.authentication.mode[str]. Optional. anonymous, the default: every chat session is anonymous. optional: a session is authenticated if the page that embeds the chat says who its user is, and anonymous otherwise. required: the chat answers only users whom the page identifies. Example: optional.
+             * @default anonymous
+             * @enum {string}
+             */
+            mode: "anonymous" | "optional" | "required";
+            /**
+             * Secret
+             * @description LLMClient.spec.config.authentication.secret[str]. Optional. The name of the Secret that your application's backend signs its users' tokens with, with the HS256 algorithm. Its value is at least 32 characters. Set either secret or issuer, unless mode is anonymous. Example: my_chat_signing_secret.
+             * @default null
+             */
+            secret: string | null;
+        };
+        /**
+         * SAMLLMClientSpecConfigCompaction
+         * @description Smarter API LLMClient Manifest LLMClient.spec.config.compaction.
+         *
+         *     Example::
+         *
+         *         compaction:
+         *           maxContextTokens: 64000
+         *           threshold: 0.8
+         *           keepRecentTurns: 2
+         *           model: gpt-5-mini
+         *           instructions: Keep every course code and price that the student asked about.
+         */
+        SAMLLMClientSpecConfigCompaction: {
+            /**
+             * Cleartoolresults
+             * @description LLMClient.spec.config.compaction.clearToolResults[bool]. Optional. Clears the results of old tool calls before anything is summarized: the LLM reads that the result was cleared, and may call the tool again. False keeps them until their turns are summarized. True by default. Example: false.
+             * @default true
+             */
+            clearToolResults: boolean;
+            /**
+             * Enabled
+             * @description LLMClient.spec.config.compaction.enabled[bool]. Optional. Compacts a long conversation before it passes the budget: the results of old tool calls are cleared, then the older turns are summarized. False cuts the oldest turns instead, without a summary. True by default. Example: false.
+             * @default true
+             */
+            enabled: boolean;
+            /**
+             * Instructions
+             * @description LLMClient.spec.config.compaction.instructions[str]. Optional. What the summaries must keep, in addition to what every summary keeps: the person's goals, the facts and numbers they gave, the decisions, and what is still open. Example: 'Keep every course code and price that the student asked about.'
+             * @default null
+             */
+            instructions: string | null;
+            /**
+             * Keeprecentturns
+             * @description LLMClient.spec.config.compaction.keepRecentTurns[int]. Optional. How many of the latest turns (a person's message, and everything that answers it) a compaction keeps word for word, with their tool results. Fewer are kept when they alone pass the budget. 2 by default, at most 20. Example: 3.
+             * @default 2
+             */
+            keepRecentTurns: number;
+            /**
+             * Maxcontexttokens
+             * @description LLMClient.spec.config.compaction.maxContextTokens[int]. Optional. The most tokens of the conversation that one request sends the LLM. More keeps more of a long chat word for word, and costs more per prompt. The model's context window, less its answer's tokens, is the most that it can be. The platform's SMARTER_LLM_MAX_CONTEXT_TOKENS by default. At least 2000. Example: 64000.
+             * @default null
+             */
+            maxContextTokens: number | null;
+            /**
+             * Model
+             * @description LLMClient.spec.config.compaction.model[str]. Optional. The model that writes the summaries, one of the LLMClient's Provider's models, e.g. a smaller and cheaper one. The LLMClient's own model by default. Example: 'gpt-5-mini'.
+             * @default null
+             */
+            model: string | null;
+            /**
+             * Threshold
+             * @description LLMClient.spec.config.compaction.threshold[float]. Optional. The share of maxContextTokens at which the conversation is compacted. 0.8 by default, from 0.5 to 0.95. Example: 0.75.
+             * @default 0.8
+             */
+            threshold: number;
+        };
+        /**
+         * SAMLLMClientSpecConfigExperiment
+         * @description Smarter API LLMClient Manifest LLMClient.spec.config.experiment.
+         *
+         *     Example::
+         *
+         *         experiment:
+         *           name: luna_vs_sol
+         *           mode: split
+         *           variants:
+         *             - name: b
+         *               weight: 50
+         *               prompt:
+         *                 defaultModel: gpt-6-sol
+         *                 defaultTemperature: 0.3
+         */
+        SAMLLMClientSpecConfigExperiment: {
+            /**
+             * Mode
+             * @description LLMClient.spec.config.experiment.mode[str]. Required. 'sideBySide': a share of the person's messages get two answers, the control's and a variant's, unnamed and in random order, and the person picks the better one. 'split': each new chat session is answered by the control or one variant, chosen by the variants' weights, and keeps it.
+             * @enum {string}
+             */
+            mode: "sideBySide" | "split";
+            /**
+             * Name
+             * @description LLMClient.spec.config.experiment.name[str]. Required. The experiment's name. A new name starts a new experiment, whose results are counted from the start, and the old experiment's results stay readable. Example: luna_vs_sol.
+             */
+            name: string;
+            /**
+             * @description LLMClient.spec.config.experiment.sideBySide[object]. Optional, side by side only. How many messages get two answers.
+             * @default null
+             */
+            sideBySide: components["schemas"]["SAMLLMClientSpecConfigExperimentSideBySide"] | null;
+            /**
+             * Variants
+             * @description LLMClient.spec.config.experiment.variants[list]. Required. The variants that the control is compared with. Side by side, each sampled message compares the control with one of them, chosen at random.
+             */
+            variants: components["schemas"]["SAMLLMClientSpecConfigExperimentVariant"][];
+        };
+        /**
+         * SAMLLMClientSpecConfigExperimentPrompt
+         * @description Smarter API LLMClient Manifest LLMClient.spec.config.experiment.variants.prompt.
+         *
+         *     The settings of ``spec.config.prompt`` that a variant changes. Every setting that it leaves out is the control's.
+         *
+         *     Example::
+         *
+         *         prompt:
+         *           defaultModel: gpt-6-sol
+         *           defaultTemperature: 0.3
+         */
+        SAMLLMClientSpecConfigExperimentPrompt: {
+            /**
+             * Defaultmaxtokens
+             * @description LLMClient.spec.config.experiment.variants.prompt.defaultMaxTokens[int]. Optional. The most tokens of the variant's answers. Example: 1024.
+             * @default null
+             */
+            defaultMaxTokens: number | null;
+            /**
+             * Defaultmodel
+             * @description LLMClient.spec.config.experiment.variants.prompt.defaultModel[str]. Optional. The variant's model. Example: gpt-6-sol.
+             * @default null
+             */
+            defaultModel: string | null;
+            /**
+             * Defaultsystemrole
+             * @description LLMClient.spec.config.experiment.variants.prompt.defaultSystemRole[str]. Optional. The variant's system prompt, in place of the control's whole system prompt.
+             * @default null
+             */
+            defaultSystemRole: string | null;
+            /**
+             * Defaulttemperature
+             * @description LLMClient.spec.config.experiment.variants.prompt.defaultTemperature[float]. Optional. The variant's temperature. Example: 0.3.
+             * @default null
+             */
+            defaultTemperature: number | null;
+            /**
+             * Provider
+             * @description LLMClient.spec.config.experiment.variants.prompt.provider[str]. Optional. The variant's LLM provider. Example: openai.
+             * @default null
+             */
+            provider: string | null;
+        };
+        /**
+         * SAMLLMClientSpecConfigExperimentSideBySide
+         * @description Smarter API LLMClient Manifest LLMClient.spec.config.experiment.sideBySide.
+         *
+         *     Example::
+         *
+         *         sideBySide:
+         *           percent: 10
+         */
+        SAMLLMClientSpecConfigExperimentSideBySide: {
+            /**
+             * Percent
+             * @description LLMClient.spec.config.experiment.sideBySide.percent[int]. Optional. The share of a person's messages, in percent, that get two answers to choose from. Each of them costs about twice as much as a message with one answer. 10 by default. Example: 10.
+             * @default 10
+             */
+            percent: number;
+        };
+        /**
+         * SAMLLMClientSpecConfigExperimentVariant
+         * @description Smarter API LLMClient Manifest LLMClient.spec.config.experiment.variants.
+         *
+         *     Example::
+         *
+         *         - name: b
+         *           weight: 50
+         *           prompt:
+         *             defaultModel: gpt-6-sol
+         */
+        SAMLLMClientSpecConfigExperimentVariant: {
+            /**
+             * Name
+             * @description LLMClient.spec.config.experiment.variants.name[str]. Required. The variant's name, which the report shows. Any name but 'a', the control's. Example: b.
+             */
+            name: string;
+            /** @description LLMClient.spec.config.experiment.variants.prompt[object]. Required. The settings of spec.config.prompt that the variant changes: provider, defaultModel, defaultSystemRole, defaultTemperature and defaultMaxTokens. */
+            prompt: components["schemas"]["SAMLLMClientSpecConfigExperimentPrompt"];
+            /**
+             * Weight
+             * @description LLMClient.spec.config.experiment.variants.weight[int]. Required in a split experiment, and not used side by side. The share of new chat sessions, in percent, that the variant answers. The control answers the rest. Example: 50.
+             * @default null
+             */
+            weight: number | null;
+        };
+        /**
+         * SAMLLMClientSpecConfigFeedback
+         * @description Smarter API LLMClient Manifest LLMClient.spec.config.feedback.
+         *
+         *     Example::
+         *
+         *         feedback:
+         *           buttons: true
+         *           swipe: true
+         */
+        SAMLLMClientSpecConfigFeedback: {
+            /**
+             * Buttons
+             * @description LLMClient.spec.config.feedback.buttons[bool]. Optional. Shows a like and a dislike button beneath each of the LLM's answers. False by default. Example: true.
+             * @default false
+             */
+            buttons: boolean;
+            /**
+             * Swipe
+             * @description LLMClient.spec.config.feedback.swipe[bool]. Optional. Lets people drag one of the LLM's answers to the right to like it, or to the left to dislike it, with a finger or a pen. A mouse's drag selects text, so a device whose main pointer is a mouse shows the buttons instead. Turn on buttons too, for the people who use a screen reader on a phone. False by default. Example: true.
+             * @default false
+             */
+            swipe: boolean;
+        };
+        /**
+         * SAMLLMClientSpecConfigMedia
+         * @description Smarter API LLMClient Manifest LLMClient.spec.config.media.
+         *
+         *     Example::
+         *
+         *         media:
+         *           images:
+         *             size: 1024x1024
+         *             quality: low
+         *           speech:
+         *             voice: alloy
+         *           transcription: {}
+         *           attachments: {}
+         *           maxPerConversation: 3
+         */
+        SAMLLMClientSpecConfigMedia: {
+            /**
+             * @description LLMClient.spec.config.media.attachments[object]. Optional. Lets the person attach files to their messages: images, which the LLM sees, and documents and recordings, whose text it reads.
+             * @default null
+             */
+            attachments: components["schemas"]["SAMLLMClientSpecConfigMediaAttachments"] | null;
+            /**
+             * @description LLMClient.spec.config.media.images[object]. Optional. Lets the LLM create an image, or edit an image that the person uploaded or that it created, from a description that it writes.
+             * @default null
+             */
+            images: components["schemas"]["SAMLLMClientSpecConfigMediaImages"] | null;
+            /**
+             * Maxperconversation
+             * @description LLMClient.spec.config.media.maxPerConversation[int]. Optional. How many images and recordings the LLM may make in one conversation, of every kind together. A call past it is refused. Transcriptions and attachments don't count. 3 by default, at most 20. Example: 5.
+             * @default 3
+             */
+            maxPerConversation: number;
+            /**
+             * @description LLMClient.spec.config.media.speech[object]. Optional. Lets the LLM read a text that it writes aloud, as a recording that the chat plays.
+             * @default null
+             */
+            speech: components["schemas"]["SAMLLMClientSpecConfigMediaSpeech"] | null;
+            /**
+             * @description LLMClient.spec.config.media.transcription[object]. Optional. Adds a microphone to the chat, whose recording becomes the text of the person's message.
+             * @default null
+             */
+            transcription: components["schemas"]["SAMLLMClientSpecConfigMediaTranscription"] | null;
+        };
+        /**
+         * SAMLLMClientSpecConfigMediaAttachments
+         * @description Smarter API LLMClient Manifest LLMClient.spec.config.media.attachments.
+         *
+         *     It lets the person attach files to their messages. The LLM sees an image, which takes a model that reads images, and
+         *     reads the text of a document: a PDF, an office document, an email, or any file of text, e.g. a CSV, SQL or Python
+         *     file. With ``transcription``, it also reads what is said in a recording.
+         *
+         *     Example::
+         *
+         *         attachments:
+         *           maxPerConversation: 50
+         */
+        SAMLLMClientSpecConfigMediaAttachments: {
+            /**
+             * Maxperconversation
+             * @description LLMClient.spec.config.media.attachments.maxPerConversation[int]. Optional. How many files the person may attach in one conversation. 50 by default, at most 200. Example: 50.
+             * @default 50
+             */
+            maxPerConversation: number;
+        };
+        /**
+         * SAMLLMClientSpecConfigMediaImages
+         * @description Smarter API LLMClient Manifest LLMClient.spec.config.media.images.
+         *
+         *     Example::
+         *
+         *         images:
+         *           model: gpt-image-2
+         *           size: 1024x1024
+         *           quality: low
+         */
+        SAMLLMClientSpecConfigMediaImages: {
+            /**
+             * Model
+             * @description LLMClient.spec.config.media.images.model[str]. Optional. The image model, one that the provider lists. Example: 'gpt-image-2'.
+             * @default gpt-image-2
+             */
+            model: string;
+            /**
+             * Provider
+             * @description LLMClient.spec.config.media.images.provider[str]. Optional. The Provider that creates the images, one that speaks OpenAI's api. The LLMClient's own provider by default. Example: 'openai'.
+             * @default null
+             */
+            provider: string | null;
+            /**
+             * Quality
+             * @description LLMClient.spec.config.media.images.quality[str]. Optional. The quality of every image: low, medium, high, or auto. A higher quality takes longer, and costs more. Example: 'low'.
+             * @default low
+             * @enum {string}
+             */
+            quality: "auto" | "low" | "medium" | "high";
+            /**
+             * Size
+             * @description LLMClient.spec.config.media.images.size[str]. Optional. The size of every image: 1024x1024, 1536x1024 (landscape), 1024x1536 (portrait), or auto, the model's choice. Example: '1024x1024'.
+             * @default 1024x1024
+             * @enum {string}
+             */
+            size: "auto" | "1024x1024" | "1536x1024" | "1024x1536";
+        };
+        /**
+         * SAMLLMClientSpecConfigMediaSpeech
+         * @description Smarter API LLMClient Manifest LLMClient.spec.config.media.speech.
+         *
+         *     Example::
+         *
+         *         speech:
+         *           model: gpt-audio-mini
+         *           voice: alloy
+         */
+        SAMLLMClientSpecConfigMediaSpeech: {
+            /**
+             * Model
+             * @description LLMClient.spec.config.media.speech.model[str]. Optional. A chat model that answers with audio, one that the provider lists. Example: 'gpt-audio-mini'.
+             * @default gpt-audio-mini
+             */
+            model: string;
+            /**
+             * Provider
+             * @description LLMClient.spec.config.media.speech.provider[str]. Optional. The Provider that reads the texts aloud, one that speaks OpenAI's api. The LLMClient's own provider by default. Example: 'openai'.
+             * @default null
+             */
+            provider: string | null;
+            /**
+             * Voice
+             * @description LLMClient.spec.config.media.speech.voice[str]. Optional. The voice, one of the model's. Example: 'alloy'.
+             * @default alloy
+             */
+            voice: string;
+        };
+        /**
+         * SAMLLMClientSpecConfigMediaTranscription
+         * @description Smarter API LLMClient Manifest LLMClient.spec.config.media.transcription.
+         *
+         *     It adds a microphone to the chat. The person's recording is turned into text, which they can read and change
+         *     before they send it.
+         *
+         *     Example::
+         *
+         *         transcription:
+         *           model: gpt-transcribe
+         */
+        SAMLLMClientSpecConfigMediaTranscription: {
+            /**
+             * Model
+             * @description LLMClient.spec.config.media.transcription.model[str]. Optional. The transcription model, one that the provider lists. Example: 'gpt-transcribe'.
+             * @default gpt-transcribe
+             */
+            model: string;
+            /**
+             * Provider
+             * @description LLMClient.spec.config.media.transcription.provider[str]. Optional. The Provider that transcribes the recordings, one that speaks OpenAI's api. The LLMClient's own provider by default. Example: 'openai'.
+             * @default null
+             */
+            provider: string | null;
+        };
+        /**
+         * SAMLLMClientSpecConfigMemory
+         * @description Smarter API LLMClient Manifest LLMClient.spec.config.memory.
+         *
+         *     Example::
+         *
+         *         memory:
+         *           enabled: true
+         *           maxMemories: 50
+         */
+        SAMLLMClientSpecConfigMemory: {
+            /**
+             * Enabled
+             * @description LLMClient.spec.config.memory.enabled[bool]. Optional. Lets the LLM remember facts that a visitor tells it, and read them in the visitor's later chat sessions. Smarter remembers a visitor only when the page that embeds the chat says that they agreed to it. False by default. Example: true.
+             * @default false
+             */
+            enabled: boolean;
+            /**
+             * Maxmemories
+             * @description LLMClient.spec.config.memory.maxMemories[int]. Optional. How many of a visitor's facts, the newest, the LLM reads in each prompt. Older facts are deleted when a new one is saved. 50 by default, at most 200. Example: 20.
+             * @default 50
+             */
+            maxMemories: number;
+        };
+        /**
+         * SAMLLMClientSpecConfigProfile
+         * @description Smarter API LLMClient Manifest LLMClient.spec.config.profile.
+         *
+         *     Example::
+         *
+         *         profile:
+         *           enabled: true
+         *           retentionDays: 90
+         *           rankedTools:
+         *             - generate_image
+         */
+        SAMLLMClientSpecConfigProfile: {
+            /**
+             * Enabled
+             * @description LLMClient.spec.config.profile.enabled[bool]. Optional. Builds a profile of each visitor's tastes from their likes and dislikes, and uses it to choose what the LLMClient shows them next. Smarter profiles a visitor only when the page that embeds the chat says that they agreed to it. Needs spec.config.feedback's buttons or swipe. False by default. Example: true.
+             * @default false
+             */
+            enabled: boolean;
+            /**
+             * Rankedtools
+             * @description LLMClient.spec.config.profile.rankedTools[list]. Optional. The names of tools whose parameters the profile ranks, in addition to the tools that only read, e.g. an MCP tool that creates an image. The LLM is told which values a visitor liked, and chooses for itself. Example: ['generate_image'].
+             */
+            rankedTools?: string[];
+            /**
+             * Retentiondays
+             * @description LLMClient.spec.config.profile.retentionDays[int]. Optional. How many days after a visitor's last visit Smarter keeps their profile. 90 by default, at most 730. Example: 30.
+             * @default 90
+             */
+            retentionDays: number;
         };
         /**
          * SAMLLMClientSpecConfigPrompt
@@ -10482,8 +14974,8 @@ export interface components {
             appExamplePrompts: string[] | null;
             /**
              * Appfileattachment
-             * @description LLMClient.spec.configuration.prompt.app_file_attachment[bool]. Optional. Whether the llmclient supports file attachments. Defaults to False. When set to True, a file attachment button will be displayed in the prompt input box of the Smarter Prompt Engineer Workbench, as well as any production UI that leverages the SmarterChat React.js Component - https://www.npmjs.com/package/@smarter.sh/ui-prompt.
-             * @default false
+             * @description LLMClient.spec.configuration.prompt.app_file_attachment[bool]. Optional. Whether the llmclient supports file attachments. Defaults to True. When it is True, a file attachment button is displayed in the prompt input box of the Smarter Prompt Engineer Workbench, as well as any production UI that leverages the SmarterChat React.js Component - https://www.npmjs.com/package/@smarter.sh/ui-prompt.
+             * @default true
              */
             appFileAttachment: boolean | null;
             /**
@@ -11161,6 +15653,12 @@ export interface components {
             node: components["schemas"]["SAMLLMHostComputeNode"];
             /** @description LLMHostCompute.spec.nodeGroup[object]: the node group of the nodes. */
             nodeGroup?: components["schemas"]["SAMLLMHostComputeNodeGroup"];
+            /**
+             * Sharing
+             * @description Who may see the resource: private or shared. A private resource is visible to its owner only, not even to the admins of the owner's account. A shared resource is also visible to the members of the owner's account, and of the accounts that it shares its resources with. Optional. The default is private, so applying a manifest without it makes the resource private. Only the Smarter account's own resources default to shared. Example: shared.
+             * @default null
+             */
+            sharing: ("private" | "shared") | null;
         };
         /**
          * SAMLLMHostComputeStatus
@@ -11649,6 +16147,12 @@ export interface components {
             resources?: components["schemas"]["SAMLLMHostResources"];
             /** @description LLMHost.spec.scaling[object]: replicas. */
             scaling?: components["schemas"]["SAMLLMHostScaling"];
+            /**
+             * Sharing
+             * @description Who may see the resource: private or shared. A private resource is visible to its owner only, not even to the admins of the owner's account. A shared resource is also visible to the members of the owner's account, and of the accounts that it shares its resources with. Optional. The default is private, so applying a manifest without it makes the resource private. Only the Smarter account's own resources default to shared. Example: shared.
+             * @default null
+             */
+            sharing: ("private" | "shared") | null;
             /** @description LLMHost.spec.storage[object]: the model volume. */
             storage?: components["schemas"]["SAMLLMHostStorage"];
         };
@@ -11875,7 +16379,7 @@ export interface components {
          *     The console's Authorize action runs the MCP authorization specification's flow: OAuth 2.1 with PKCE, the
          *     server's protected resource metadata (RFC 9728) and its authorization server's metadata (RFC 8414), and tokens
          *     bound to the server (RFC 8707). Smarter registers itself as a client (RFC 7591) unless ``clientId`` is set. See
-         *     :mod:`smarter.apps.mcpclient.oauth`.
+         *     :mod:`smarter.apps.backoffice.mcpclient.oauth`.
          */
         SAMMCPClientOAuthConfig: {
             /**
@@ -11904,6 +16408,12 @@ export interface components {
         SAMMCPClientSpec: {
             /** @description MCPClient.spec.config[object]. The configuration for the MCPClient. */
             config: components["schemas"]["SAMMCPClientSpecConfig"];
+            /**
+             * Sharing
+             * @description Who may see the resource: private or shared. A private resource is visible to its owner only, not even to the admins of the owner's account. A shared resource is also visible to the members of the owner's account, and of the accounts that it shares its resources with. Optional. The default is private, so applying a manifest without it makes the resource private. Only the Smarter account's own resources default to shared. Example: shared.
+             * @default null
+             */
+            sharing: ("private" | "shared") | null;
         };
         /**
          * SAMMCPClientSpecConfig
@@ -11993,10 +16503,21 @@ export interface components {
              */
             priority: number;
             /**
+             * Requireapproval
+             * @description MCPClient.spec.config.requireApproval[list]: glob patterns of the tool names whose every call waits for an approver of the LLMClient's account, e.g. delete_* . The prompt waits until an approver allows or denies the call in the web console, or the request expires; a denied call never runs. The LLMClient's spec.config.approval says who the approvers are.
+             */
+            requireApproval?: string[] | null;
+            /**
              * Requireconfirmation
              * @description MCPClient.spec.config.requireConfirmation[list]: glob patterns of the tool names that run only after the user allows each call, e.g. create_* . Smarter pauses the prompt and asks; a denied call never runs.
              */
             requireConfirmation?: string[] | null;
+            /**
+             * Senduserid
+             * @description MCPClient.spec.config.sendUserId[bool]: tell the MCP server who the chat's signed-in user is, with the X-Smarter-User-ID header of each tool call and resource read. The server's tools are then offered to the LLM only in authenticated sessions. Turn it on only for a server that you trust with your users' ids.
+             * @default false
+             */
+            sendUserId: boolean;
             /**
              * Timeout
              * @description MCPClient.spec.config.timeout[int]: seconds to wait for the MCP server to connect and respond.
@@ -12095,7 +16616,7 @@ export interface components {
             username: string;
         };
         /** @description A SAM manifest of any kind. Its kind selects its schema. */
-        SAMManifest: components["schemas"]["SAMAccount"] | components["schemas"]["SAMApiConnection"] | components["schemas"]["SAMApiPlugin"] | components["schemas"]["SAMBudget"] | components["schemas"]["SAMCustomDomain"] | components["schemas"]["SAMGuardrail"] | components["schemas"]["SAMImageSearchPlugin"] | components["schemas"]["SAMLLMClient"] | components["schemas"]["SAMLLMHost"] | components["schemas"]["SAMLLMHostCompute"] | components["schemas"]["SAMMCPClient"] | components["schemas"]["SAMOrchestrator"] | components["schemas"]["SAMStaticPlugin"] | components["schemas"]["SAMPrompt"] | components["schemas"]["SAMProvider"] | components["schemas"]["SAMProxy"] | components["schemas"]["SAMSecret"] | components["schemas"]["SAMSkillPlugin"] | components["schemas"]["SAMSmarterAuthToken"] | components["schemas"]["SAMSqlConnection"] | components["schemas"]["SAMSqlPlugin"] | components["schemas"]["SAMUser"] | components["schemas"]["SAMVectorsearch"] | components["schemas"]["SAMVectorstore"] | components["schemas"]["SAMWebsearchPlugin"];
+        SAMManifest: components["schemas"]["SAMAccount"] | components["schemas"]["SAMApiConnection"] | components["schemas"]["SAMApiPlugin"] | components["schemas"]["SAMBudget"] | components["schemas"]["SAMCatalog"] | components["schemas"]["SAMCustomDomain"] | components["schemas"]["SAMDatabase"] | components["schemas"]["SAMFileLibraryPlugin"] | components["schemas"]["SAMFileStore"] | components["schemas"]["SAMGuardrail"] | components["schemas"]["SAMImageSearchPlugin"] | components["schemas"]["SAMInterview"] | components["schemas"]["SAMLLMClient"] | components["schemas"]["SAMLLMHost"] | components["schemas"]["SAMLLMHostCompute"] | components["schemas"]["SAMMCPClient"] | components["schemas"]["SAMOrchestrator"] | components["schemas"]["SAMStaticPlugin"] | components["schemas"]["SAMPrompt"] | components["schemas"]["SAMProvider"] | components["schemas"]["SAMProxy"] | components["schemas"]["SAMSecret"] | components["schemas"]["SAMSkillPlugin"] | components["schemas"]["SAMSmarterAuthToken"] | components["schemas"]["SAMSqlConnection"] | components["schemas"]["SAMSqlPlugin"] | components["schemas"]["SAMUser"] | components["schemas"]["SAMVectorsearch"] | components["schemas"]["SAMVectorstore"] | components["schemas"]["SAMWebsearchPlugin"];
         /**
          * SAMOrchestrator
          * @description Smarter API Manifest - Orchestrator.
@@ -12125,7 +16646,7 @@ export interface components {
          * SAMOrchestratorHarnessConfig
          * @description A single LLMClient (Harness) membership within the Orchestrator.
          *
-         *     Mirrors smarter.apps.orchestrator.models.OrchestratorHarness. The
+         *     Mirrors smarter.apps.backoffice.orchestrator.models.OrchestratorHarness. The
          *     llmClientName is a reference by name, not by primary key, resolved at
          *     apply time: in accountNumber's account if given, which may be another
          *     account, e.g. a department's, otherwise the nearest of the owner's account
@@ -12212,12 +16733,18 @@ export interface components {
         SAMOrchestratorSpec: {
             /** @description Orchestrator.spec.config[object]. The configuration for the Orchestrator. */
             config: components["schemas"]["SAMOrchestratorSpecConfig"];
+            /**
+             * Sharing
+             * @description Who may see the resource: private or shared. A private resource is visible to its owner only, not even to the admins of the owner's account. A shared resource is also visible to the members of the owner's account, and of the accounts that it shares its resources with. Optional. The default is private, so applying a manifest without it makes the resource private. Only the Smarter account's own resources default to shared. Example: shared.
+             * @default null
+             */
+            sharing: ("private" | "shared") | null;
         };
         /**
          * SAMOrchestratorSpecConfig
          * @description Spec block for an Orchestrator SAM manifest.
          *
-         *     Mirrors smarter.apps.orchestrator.models.Orchestrator. Consumed by the
+         *     Mirrors smarter.apps.backoffice.orchestrator.models.Orchestrator. Consumed by the
          *     manifest controller to create/update the corresponding Orchestrator
          *     model instance and its OrchestratorHarness memberships.
          */
@@ -12312,7 +16839,7 @@ export interface components {
             name: string;
             /**
              * Pluginclass
-             * @description The class of the plugin. one of: ['api', 'imagesearch', 'skill', 'sql', 'static', 'websearch']
+             * @description The class of the plugin. one of: ['static', 'api', 'skill', 'sql', 'websearch', 'imagesearch', 'filelibrary']
              */
             pluginClass: string;
             /**
@@ -12422,12 +16949,18 @@ export interface components {
          * @description Smarter API Plugin Manifest Plugin.spec.
          */
         SAMPluginStaticSpec: {
-            /** @description Plugin.spec.data[obj]: the json data returned by the Plugin. This should be one of the following kinds: ['api', 'static', 'skill', 'static', 'sql', 'websearch', 'imagesearch'] */
+            /** @description Plugin.spec.data[obj]: the json data returned by the Plugin. This should be one of the following kinds: ['static', 'api', 'skill', 'sql', 'websearch', 'imagesearch', 'filelibrary'] */
             data: components["schemas"]["SAMPluginStaticSpecData"];
             /** @description Plugin.spec.prompt[obj]: the LLM prompt engineering to apply to the Plugin */
             prompt: components["schemas"]["SAMPluginCommonSpecPrompt"];
             /** @description Plugin.spec.selector[obj]: the selector logic to use for the Plugin */
             selector: components["schemas"]["SAMPluginCommonSpecSelector"];
+            /**
+             * Sharing
+             * @description Who may see the resource: private or shared. A private resource is visible to its owner only, not even to the admins of the owner's account. A shared resource is also visible to the members of the owner's account, and of the accounts that it shares its resources with. Optional. The default is private, so applying a manifest without it makes the resource private. Only the Smarter account's own resources default to shared. Example: shared.
+             * @default null
+             */
+            sharing: ("private" | "shared") | null;
         };
         /**
          * SAMPluginStaticSpecData
@@ -12571,7 +17104,7 @@ export interface components {
         };
         /**
          * SAMProvider
-         * @description Smarter API Manifest - Account
+         * @description A Provider manifest: its metadata, its spec and its read-only status.
          */
         SAMProvider: {
             /**
@@ -12596,7 +17129,7 @@ export interface components {
         };
         /**
          * SAMProviderMetadata
-         * @description Smarter API Provider Manifest - Metadata class.
+         * @description The ``metadata`` of a Provider manifest: the fields that every SAM kind's metadata has.
          */
         SAMProviderMetadata: {
             /**
@@ -12633,17 +17166,35 @@ export interface components {
         };
         /**
          * SAMProviderSpec
-         * @description Smarter API Api Connection Manifest ApiConnection.spec.
+         * @description The ``spec`` of a ``Provider`` manifest.
+         *
+         *     Its one field, ``provider``, is a :class:`SAMProviderSpecProvider`.
          */
         SAMProviderSpec: {
             /** @description Provider.spec.provider[obj]: the spec for the Provider */
             provider: components["schemas"]["SAMProviderSpecProvider"];
+            /**
+             * Sharing
+             * @description Who may see the resource: private or shared. A private resource is visible to its owner only, not even to the admins of the owner's account. A shared resource is also visible to the members of the owner's account, and of the accounts that it shares its resources with. Optional. The default is private, so applying a manifest without it makes the resource private. Only the Smarter account's own resources default to shared. Example: shared.
+             * @default null
+             */
+            sharing: ("private" | "shared") | null;
         };
         /**
          * SAMProviderSpecProvider
-         * @description Smarter API - generic API Connection class.
+         * @description The fields of a Provider: the vendor, its api, its API key's Secret, its default model, and its terms.
+         *
+         *     Each one is copied into the field of the same name, in snake case, of
+         *     :class:`~smarter.apps.backoffice.provider.models.Provider`.
          */
         SAMProviderSpecProvider: {
+            /**
+             * Api
+             * @description The api that the Provider speaks: 'openai-chat-completions', OpenAI's v1/chat/completions, which most providers offer, or 'anthropic-messages', Anthropic's v1/messages. Smarter translates its requests into it.
+             * @default openai-chat-completions
+             * @enum {string}
+             */
+            api: "openai-chat-completions" | "anthropic-messages";
             /**
              * Api Key
              * @description The name of the Smarter Secret containing the API key to use for verification tests.
@@ -12718,7 +17269,7 @@ export interface components {
         };
         /**
          * SAMProviderStatus
-         * @description Smarter API Provider Manifest - Status class.
+         * @description The read-only status of a Provider: its state and its verifications, as the broker describes it.
          */
         SAMProviderStatus: {
             /**
@@ -12929,6 +17480,12 @@ export interface components {
              */
             provider: string;
             /**
+             * Sharing
+             * @description Who may see the resource: private or shared. A private resource is visible to its owner only, not even to the admins of the owner's account. A shared resource is also visible to the members of the owner's account, and of the accounts that it shares its resources with. Optional. The default is private, so applying a manifest without it makes the resource private. Only the Smarter account's own resources default to shared. Example: shared.
+             * @default null
+             */
+            sharing: ("private" | "shared") | null;
+            /**
              * Timeout
              * @description Proxy.spec.timeout[int]: the most seconds to wait for the provider's response.
              * @default 120
@@ -13014,7 +17571,7 @@ export interface components {
         };
         /**
          * SAMSecret
-         * @description Smarter API Manifest - Secret
+         * @description Smarter API Manifest - Secret.
          */
         SAMSecret: {
             /**
@@ -13081,6 +17638,12 @@ export interface components {
         SAMSecretSpec: {
             /** @description Secret.spec.config[object]. The configuration for the Secret. */
             config: components["schemas"]["SAMSecretSpecConfig"];
+            /**
+             * Sharing
+             * @description Who may see the resource: private or shared. A private resource is visible to its owner only, not even to the admins of the owner's account. A shared resource is also visible to the members of the owner's account, and of the accounts that it shares its resources with. Optional. The default is private, so applying a manifest without it makes the resource private. Only the Smarter account's own resources default to shared. Example: shared.
+             * @default null
+             */
+            sharing: ("private" | "shared") | null;
         };
         /**
          * SAMSecretSpecConfig
@@ -13178,6 +17741,12 @@ export interface components {
             prompt: components["schemas"]["SAMPluginCommonSpecPrompt"];
             /** @description Plugin.spec.selector[obj]: the selector logic to use for the Plugin */
             selector: components["schemas"]["SAMPluginCommonSpecSelector"];
+            /**
+             * Sharing
+             * @description Who may see the resource: private or shared. A private resource is visible to its owner only, not even to the admins of the owner's account. A shared resource is also visible to the members of the owner's account, and of the accounts that it shares its resources with. Optional. The default is private, so applying a manifest without it makes the resource private. Only the Smarter account's own resources default to shared. Example: shared.
+             * @default null
+             */
+            sharing: ("private" | "shared") | null;
             /** @description SkillPlugin.spec.skillData[obj]: the Agent Skill that the SkillPlugin provides to the LLM. */
             skillData: components["schemas"]["SkillData"];
         };
@@ -13344,6 +17913,12 @@ export interface components {
         SAMSqlConnectionSpec: {
             /** @description SqlConnection.spec.connection[obj]: the connection settings of the SqlConnection */
             connection: components["schemas"]["Connection"];
+            /**
+             * Sharing
+             * @description Who may see the resource: private or shared. A private resource is visible to its owner only, not even to the admins of the owner's account. A shared resource is also visible to the members of the owner's account, and of the accounts that it shares its resources with. Optional. The default is private, so applying a manifest without it makes the resource private. Only the Smarter account's own resources default to shared. Example: shared.
+             * @default null
+             */
+            sharing: ("private" | "shared") | null;
         };
         /**
          * SAMSqlPlugin
@@ -13384,6 +17959,12 @@ export interface components {
             prompt: components["schemas"]["SAMPluginCommonSpecPrompt"];
             /** @description Plugin.spec.selector[obj]: the selector logic to use for the Plugin */
             selector: components["schemas"]["SAMPluginCommonSpecSelector"];
+            /**
+             * Sharing
+             * @description Who may see the resource: private or shared. A private resource is visible to its owner only, not even to the admins of the owner's account. A shared resource is also visible to the members of the owner's account, and of the accounts that it shares its resources with. Optional. The default is private, so applying a manifest without it makes the resource private. Only the Smarter account's own resources default to shared. Example: shared.
+             * @default null
+             */
+            sharing: ("private" | "shared") | null;
             /** @description SqlPlugin.spec.sqlData[obj]: the SqlData to use for the SqlPlugin */
             sqlData: components["schemas"]["SqlData"];
         };
@@ -13413,8 +17994,35 @@ export interface components {
             status: components["schemas"]["SAMPluginCommonStatus"] | null;
         };
         /**
+         * SAMStorageLifecycle
+         * @description The lifecycle of the stored data, which determines when Smarter deletes it.
+         *
+         *     There is no default, so that the retention of data is always a deliberate decision by the app's author. The owner is
+         *     notified by email 30 days and 7 days before a deletion, and a final backup is retained for 30 days after it.
+         */
+        SAMStorageLifecycle: {
+            /**
+             * Deleteafterdaysunused
+             * @description Delete the data after this many days in which nobody used it, at least 60. Each use starts the count again. Example: 180.
+             * @default null
+             */
+            deleteAfterDaysUnused: number | null;
+            /**
+             * Deleteon
+             * @description Delete the data on this date, e.g. when a course ends. Example: 2027-06-30.
+             * @default null
+             */
+            deleteOn: string | null;
+            /**
+             * Keepforever
+             * @description true to never delete the data. Example: true.
+             * @default null
+             */
+            keepForever: boolean | null;
+        };
+        /**
          * SAMUser
-         * @description Smarter API Manifest - User
+         * @description Smarter API Manifest - User.
          */
         SAMUser: {
             /**
@@ -13658,6 +18266,12 @@ export interface components {
         SAMVectorsearchSpec: {
             /** @description Vectorsearch.spec.config[object]. The configuration for the Vectorsearch. */
             config: components["schemas"]["SAMVectorsearchSpecConfig"];
+            /**
+             * Sharing
+             * @description Who may see the resource: private or shared. A private resource is visible to its owner only, not even to the admins of the owner's account. A shared resource is also visible to the members of the owner's account, and of the accounts that it shares its resources with. Optional. The default is private, so applying a manifest without it makes the resource private. Only the Smarter account's own resources default to shared. Example: shared.
+             * @default null
+             */
+            sharing: ("private" | "shared") | null;
         };
         /**
          * SAMVectorsearchSpecConfig
@@ -14059,6 +18673,12 @@ export interface components {
              * @default null
              */
             selfHosted: components["schemas"]["SAMVectorstoreSelfHosted"] | null;
+            /**
+             * Sharing
+             * @description Who may see the resource: private or shared. A private resource is visible to its owner only, not even to the admins of the owner's account. A shared resource is also visible to the members of the owner's account, and of the accounts that it shares its resources with. Optional. The default is private, so applying a manifest without it makes the resource private. Only the Smarter account's own resources default to shared. Example: shared.
+             * @default null
+             */
+            sharing: ("private" | "shared") | null;
         };
         /**
          * SAMVectorstoreStatus
@@ -14235,12 +18855,18 @@ export interface components {
             prompt: components["schemas"]["SAMPluginCommonSpecPrompt"];
             /** @description Plugin.spec.selector[obj]: the selector logic to use for the Plugin */
             selector: components["schemas"]["SAMPluginCommonSpecSelector"];
+            /**
+             * Sharing
+             * @description Who may see the resource: private or shared. A private resource is visible to its owner only, not even to the admins of the owner's account. A shared resource is also visible to the members of the owner's account, and of the accounts that it shares its resources with. Optional. The default is private, so applying a manifest without it makes the resource private. Only the Smarter account's own resources default to shared. Example: shared.
+             * @default null
+             */
+            sharing: ("private" | "shared") | null;
             /** @description WebsearchPlugin.spec.websearchData[obj]: the web search and web fetch configuration of the WebsearchPlugin. */
             websearchData: components["schemas"]["WebsearchData"];
         };
         /**
          * SecretApiSecret
-         * @description A Secret's metadata: a :class:`smarter.apps.secret.models.Secret`, without its value.
+         * @description A Secret's metadata: a :class:`smarter.apps.core.secret.models.Secret`, without its value.
          */
         SecretApiSecret: {
             /**
@@ -14307,6 +18933,12 @@ export interface components {
              * @description Whether the Secret has a value that can be decrypted.
              */
             ready: boolean;
+            /**
+             * Sharing
+             * @description MetaDataWithOwnershipModel.sharing: who may see it.
+             * @enum {string}
+             */
+            sharing: "private" | "shared";
             /**
              * Tags
              * @description MetaDataModel.tags, by name.
@@ -14437,6 +19069,13 @@ export interface components {
          */
         SqlData: {
             /**
+             * Access
+             * @description Whether the query reads rows (read) or changes them (write). A write is one INSERT, UPDATE, DELETE or REPLACE statement. The LLM is told how many rows it changed, or why it failed.
+             * @default read
+             * @enum {string}
+             */
+            access: "read" | "write";
+            /**
              * Limit
              * @description The maximum number of rows to return from the query. Must be a non-negative integer.
              * @default 100
@@ -14450,7 +19089,7 @@ export interface components {
             parameters: components["schemas"]["Parameter"][] | null;
             /**
              * Sqlquery
-             * @description The SQL query that this plugin will execute when invoked by the user prompt.
+             * @description The SQL query that this plugin will execute when invoked by the user prompt. {name} stands for the value of a parameter, and {smarter_user_id} for the id of the chat's signed-in user, which Smarter supplies. A plugin that uses it is offered to the LLM only in authenticated sessions.
              */
             sqlQuery: string;
             /**
@@ -14459,6 +19098,59 @@ export interface components {
              * @default null
              */
             testValues: components["schemas"]["TestValue"][] | null;
+        };
+        /**
+         * SyncRequest
+         * @description The current state of the folder.
+         */
+        SyncRequest: {
+            /** Connectionid */
+            connectionId: string;
+            /**
+             * Contents
+             * @description The files that the last answer asked for.
+             */
+            contents?: components["schemas"]["FolderFile"][];
+            /**
+             * Files
+             * @description The digest of each file that git doesn't ignore, by its path, with the permissions' own.
+             */
+            files: {
+                [key: string]: string;
+            };
+            git?: components["schemas"]["GitState"];
+            /**
+             * Projectid
+             * @description The project's hashed id, as its page's url has it.
+             */
+            projectId: string;
+            /** @description The permissions on this computer, which only the cli enforces. */
+            rules?: components["schemas"]["PermissionRules"];
+            /**
+             * Skipped
+             * @description The paths of the files that are left alone on both sides: too long, not text, denied by the rules on this computer, or impossible to write there.
+             */
+            skipped?: string[];
+        };
+        /**
+         * SyncResponse
+         * @description The changes that the CLI must make to the folder, and the files that it must send.
+         */
+        SyncResponse: {
+            /**
+             * Conflicts
+             * @description The paths of the files that changed on both sides, which App Builder asks the person about.
+             */
+            conflicts: string[];
+            /** Delete */
+            delete: components["schemas"]["FileToDelete"][];
+            /**
+             * Send
+             * @description The paths of the files whose text the next request sends.
+             */
+            send: string[];
+            /** Write */
+            write: components["schemas"]["FileToWrite"][];
         };
         /**
          * TestValue
@@ -14592,7 +19284,7 @@ export interface components {
         };
         /**
          * VectorsearchApiVectorsearch
-         * @description A Vectorsearch, a retrieval pipeline over a vectorstore: a :class:`smarter.apps.vectorsearch.models.Vectorsearch`.
+         * @description A Vectorsearch, a retrieval pipeline over a vectorstore: a :class:`smarter.apps.backoffice.vectorsearch.models.Vectorsearch`.
          */
         VectorsearchApiVectorsearch: {
             /**
@@ -14692,6 +19384,12 @@ export interface components {
              */
             searchType: "similarity" | "similarity_score_threshold" | "mmr";
             /**
+             * Sharing
+             * @description MetaDataWithOwnershipModel.sharing: who may see it.
+             * @enum {string}
+             */
+            sharing: "private" | "shared";
+            /**
              * Tags
              * @description MetaDataModel.tags, by name.
              */
@@ -14761,7 +19459,7 @@ export interface components {
          * @description One of the things that a vectorstore's database needs before it is ready, and whether it has it.
          *
          *     The same as the Vectorstore manifest's ``status.conditions``: see
-         *     :class:`smarter.apps.vectorstore.manifest.models.vectorstore.status.SAMVectorstoreCondition`.
+         *     :class:`smarter.apps.backoffice.vectorstore.manifest.models.vectorstore.status.SAMVectorstoreCondition`.
          */
         VectorstoreApiCondition: {
             /**
@@ -14795,7 +19493,7 @@ export interface components {
         };
         /**
          * VectorstoreApiDocument
-         * @description A document of a vectorstore: a :class:`smarter.apps.vectorstore.models.VectorstoreDocument`, without its content.
+         * @description A document of a vectorstore: a :class:`smarter.apps.backoffice.vectorstore.models.VectorstoreDocument`, without its content.
          */
         VectorstoreApiDocument: {
             /**
@@ -15043,7 +19741,7 @@ export interface components {
         };
         /**
          * VectorstoreApiSnapshot
-         * @description A snapshot of a vectorstore: a :class:`smarter.apps.vectorstore.models.VectorstoreSnapshot`, a Qdrant snapshot or Pinecone backup.
+         * @description A snapshot of a vectorstore: a :class:`smarter.apps.backoffice.vectorstore.models.VectorstoreSnapshot`, a Qdrant snapshot or Pinecone backup.
          */
         VectorstoreApiSnapshot: {
             /**
@@ -15145,7 +19843,7 @@ export interface components {
         };
         /**
          * VectorstoreApiVectorstore
-         * @description A vectorstore: a :class:`smarter.apps.vectorstore.models.VectorstoreMeta`.
+         * @description A vectorstore: a :class:`smarter.apps.backoffice.vectorstore.models.VectorstoreMeta`.
          *
          *     Its related rows are their names.
          */
@@ -15325,6 +20023,12 @@ export interface components {
              * @default null
              */
             nextRetryAt: string | null;
+            /**
+             * Sharing
+             * @description MetaDataWithOwnershipModel.sharing: who may see it.
+             * @enum {string}
+             */
+            sharing: "private" | "shared";
             /**
              * Snapshotcount
              * @description The number of its snapshots.
@@ -15869,6 +20573,472 @@ export interface operations {
                 };
             };
             /** @description An error, e.g. 404 for a row that does not exist, or 403 for a user who is not a superuser. */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RestApiErrorResponse"];
+                };
+            };
+        };
+    };
+    appbuilder_project_list: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description The list. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AppBuilderApiProject"][];
+                };
+            };
+            /** @description An error, e.g. 404 for a row that does not exist, or that the user may not read. */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RestApiErrorResponse"];
+                };
+            };
+        };
+    };
+    appbuilder_project_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AppProjectNameRequest"];
+            };
+        };
+        responses: {
+            /** @description Success. */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AppBuilderApiProject"];
+                };
+            };
+            /** @description An error, e.g. 400 for an invalid request, or 404 for a row that the user may not read or own. */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RestApiErrorResponse"];
+                };
+            };
+        };
+    };
+    appbuilder_project_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The project's hashed id, e.g. rMTAwMDAxMgx. */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description The row. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AppBuilderApiProjectDetail"];
+                };
+            };
+            /** @description An error, e.g. 404 for a row that does not exist, or that the user may not read. */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RestApiErrorResponse"];
+                };
+            };
+        };
+    };
+    appbuilder_project_apply: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The project's hashed id, e.g. rMTAwMDAxMgx. */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AppApplyRequest"];
+            };
+        };
+        responses: {
+            /** @description Success. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AppApplyResult"];
+                };
+            };
+            /** @description An error, e.g. 400 for an invalid request, or 404 for a row that the user may not read or own. */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RestApiErrorResponse"];
+                };
+            };
+        };
+    };
+    appbuilder_project_events: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The project's hashed id, e.g. rMTAwMDAxMgx. */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description The stream. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "text/event-stream": string;
+                };
+            };
+            /** @description An error, e.g. 404 for a row that does not exist, or that the user may not read. */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RestApiErrorResponse"];
+                };
+            };
+        };
+    };
+    appbuilder_project_file: {
+        parameters: {
+            query: {
+                /** @description The file's path, e.g. docs/Design.md. */
+                path: string;
+            };
+            header?: never;
+            path: {
+                /** @description The project's hashed id, e.g. rMTAwMDAxMgx. */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description The row. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AppFileContent"];
+                };
+            };
+            /** @description An error, e.g. 404 for a row that does not exist, or that the user may not read. */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RestApiErrorResponse"];
+                };
+            };
+        };
+    };
+    appbuilder_project_rename: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The project's hashed id, e.g. rMTAwMDAxMgx. */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AppProjectNameRequest"];
+            };
+        };
+        responses: {
+            /** @description Success. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AppBuilderApiProject"];
+                };
+            };
+            /** @description An error, e.g. 400 for an invalid request, or 404 for a row that the user may not read or own. */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RestApiErrorResponse"];
+                };
+            };
+        };
+    };
+    appbuilder_project_save_secret: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The project's hashed id, e.g. rMTAwMDAxMgx. */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AppSecretRequest"];
+            };
+        };
+        responses: {
+            /** @description Success. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AppSecretItem"];
+                };
+            };
+            /** @description An error, e.g. 400 for an invalid request, or 404 for a row that the user may not read or own. */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RestApiErrorResponse"];
+                };
+            };
+        };
+    };
+    appbuilder_project_cancel_team: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The project's hashed id, e.g. rMTAwMDAxMgx. */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Success. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AppTeamRun"];
+                };
+            };
+            /** @description An error, e.g. 400 for an invalid request, or 404 for a row that the user may not read or own. */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RestApiErrorResponse"];
+                };
+            };
+        };
+    };
+    appbuilder_connect: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ConnectRequest"];
+            };
+        };
+        responses: {
+            /** @description Success. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ConnectResponse"];
+                };
+            };
+            /** @description An error, e.g. 400 for an invalid request, or 404 for a row that the user may not read or own. */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RestApiErrorResponse"];
+                };
+            };
+        };
+    };
+    appbuilder_disconnect: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ConnectedRequest"];
+            };
+        };
+        responses: {
+            /** @description Success. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["FolderAccepted"];
+                };
+            };
+            /** @description An error, e.g. 400 for an invalid request, or 404 for a row that the user may not read or own. */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RestApiErrorResponse"];
+                };
+            };
+        };
+    };
+    appbuilder_next: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ConnectedRequest"];
+            };
+        };
+        responses: {
+            /** @description Success. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["NextResponse"];
+                };
+            };
+            /** @description An error, e.g. 400 for an invalid request, or 404 for a row that the user may not read or own. */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RestApiErrorResponse"];
+                };
+            };
+        };
+    };
+    appbuilder_result: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ResultRequest"];
+            };
+        };
+        responses: {
+            /** @description Success. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["FolderAccepted"];
+                };
+            };
+            /** @description An error, e.g. 400 for an invalid request, or 404 for a row that the user may not read or own. */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RestApiErrorResponse"];
+                };
+            };
+        };
+    };
+    appbuilder_sync: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SyncRequest"];
+            };
+        };
+        responses: {
+            /** @description Success. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SyncResponse"];
+                };
+            };
+            /** @description An error, e.g. 400 for an invalid request, or 404 for a row that the user may not read or own. */
             default: {
                 headers: {
                     [name: string]: unknown;
@@ -17233,6 +22403,52 @@ export interface operations {
             };
         };
     };
+    llmclient_attachments: {
+        parameters: {
+            query?: {
+                /** @description The chat session's key. The platform looks for it in this parameter, then in the request body, a header and a cookie, in that order. */
+                session_key?: string;
+            };
+            header?: {
+                /** @description The JSON Web Token of the user who is chatting: a user of the application that embeds the chat. The application's backend, or its identity provider, issues it, and its sub claim is the user's id. See spec.config.authentication in the LLMClient's manifest, which may require it. A missing one is then a 401, and so is one that isn't valid. */
+                "X-Smarter-User-Token"?: string;
+            };
+            path: {
+                /** @description The LLMClient's numeric id, e.g. 12, or its hashed id, e.g. rMTAwMDAxMgx. */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PromptChatApiAttachmentRequest"];
+                "multipart/form-data": {
+                    /** Format: binary */
+                    file: string;
+                };
+            };
+        };
+        responses: {
+            /** @description The uploaded file, or the files that were asked about. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PromptChatApiAttachmentResponse"];
+                };
+            };
+            /** @description An error, e.g. 400 for a file that is too large, or 404 for a chat session that is somebody else's. */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PromptChatApiErrorResponse"];
+                };
+            };
+        };
+    };
     llmclient_config: {
         parameters: {
             query?: {
@@ -17242,8 +22458,10 @@ export interface operations {
                 verbose?: boolean;
             };
             header?: {
-                /** @description A comma-separated list of the client's capabilities. chat-contract-v2 asks for version 2 of the Smarter Chat api contract, which this document describes, and which is also the default. chat-contract-v1 asks for the deprecated version 1. */
+                /** @description A comma-separated list of the client's capabilities. chat-contract-v2 asks for version 2 of the Smarter Chat api contract, which this document describes, and which is also the default. chat-contract-v1 asks for the deprecated version 1. content-choices says that the client can display the LLM's questions that have options to pick from (smarter_content_choice). */
                 "X-Smarter-Capabilities"?: string;
+                /** @description The JSON Web Token of the user who is chatting: a user of the application that embeds the chat. The application's backend, or its identity provider, issues it, and its sub claim is the user's id. See spec.config.authentication in the LLMClient's manifest, which may require it. A missing one is then a 401, and so is one that isn't valid. */
+                "X-Smarter-User-Token"?: string;
             };
             path: {
                 /** @description The LLMClient's numeric id, e.g. 12, or its hashed id, e.g. rMTAwMDAxMgx. */
@@ -17409,6 +22627,48 @@ export interface operations {
             };
         };
     };
+    llmclient_feedback: {
+        parameters: {
+            query?: {
+                /** @description The chat session's key. The platform looks for it in this parameter, then in the request body, a header and a cookie, in that order. */
+                session_key?: string;
+            };
+            header?: {
+                /** @description The JSON Web Token of the user who is chatting: a user of the application that embeds the chat. The application's backend, or its identity provider, issues it, and its sub claim is the user's id. See spec.config.authentication in the LLMClient's manifest, which may require it. A missing one is then a 401, and so is one that isn't valid. */
+                "X-Smarter-User-Token"?: string;
+            };
+            path: {
+                /** @description The LLMClient's numeric id, e.g. 12, or its hashed id, e.g. rMTAwMDAxMgx. */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PromptChatApiFeedbackRequest"] | components["schemas"]["PromptChatApiPickRequest"] | components["schemas"]["PromptChatApiForgetRequest"];
+            };
+        };
+        responses: {
+            /** @description The vote, as it was saved, the pair, with the pick, or whether the visitor's profile was deleted. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PromptChatApiFeedbackResponse"];
+                };
+            };
+            /** @description An error, e.g. 404 for a chat session or a message that does not exist, or is somebody else's. */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PromptChatApiErrorResponse"];
+                };
+            };
+        };
+    };
     llmclient_plugin_list: {
         parameters: {
             query?: never;
@@ -17482,8 +22742,10 @@ export interface operations {
                 session_key?: string;
             };
             header?: {
-                /** @description A comma-separated list of the client's capabilities. chat-contract-v2 asks for version 2 of the Smarter Chat api contract, which this document describes, and which is also the default. chat-contract-v1 asks for the deprecated version 1. */
+                /** @description A comma-separated list of the client's capabilities. chat-contract-v2 asks for version 2 of the Smarter Chat api contract, which this document describes, and which is also the default. chat-contract-v1 asks for the deprecated version 1. content-choices says that the client can display the LLM's questions that have options to pick from (smarter_content_choice). */
                 "X-Smarter-Capabilities"?: string;
+                /** @description The JSON Web Token of the user who is chatting: a user of the application that embeds the chat. The application's backend, or its identity provider, issues it, and its sub claim is the user's id. See spec.config.authentication in the LLMClient's manifest, which may require it. A missing one is then a 401, and so is one that isn't valid. */
+                "X-Smarter-User-Token"?: string;
                 /** @description text/event-stream streams the prompt's progress as Server-Sent Events. Otherwise, the response is the prompt's JSON. */
                 Accept?: string;
             };
@@ -17520,35 +22782,38 @@ export interface operations {
             };
         };
     };
-    llmclient_provider_request: {
+    llmclient_transcription: {
         parameters: {
             query?: {
                 /** @description The chat session's key. The platform looks for it in this parameter, then in the request body, a header and a cookie, in that order. */
                 session_key?: string;
             };
-            header?: never;
+            header?: {
+                /** @description The JSON Web Token of the user who is chatting: a user of the application that embeds the chat. The application's backend, or its identity provider, issues it, and its sub claim is the user's id. See spec.config.authentication in the LLMClient's manifest, which may require it. A missing one is then a 401, and so is one that isn't valid. */
+                "X-Smarter-User-Token"?: string;
+            };
             path: {
                 /** @description The LLMClient's numeric id, e.g. 12, or its hashed id, e.g. rMTAwMDAxMgx. */
                 id: string;
             };
             cookie?: never;
         };
-        requestBody?: {
+        requestBody: {
             content: {
-                "application/json": components["schemas"]["PromptChatApiConfigRequest"];
+                "application/json": components["schemas"]["PromptChatApiTranscriptionRequest"];
             };
         };
         responses: {
-            /** @description The request body. */
+            /** @description The recording's text. */
             200: {
                 headers: {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["PromptChatApiProviderRequestResponse"];
+                    "application/json": components["schemas"]["PromptChatApiTranscriptionResponse"];
                 };
             };
-            /** @description An error, e.g. 404 for an LLMClient that does not exist, or that the user may not read. */
+            /** @description An error, e.g. 400 for a recording that is too long, 403 for a used-up budget, or 502 for a Provider that failed. */
             default: {
                 headers: {
                     [name: string]: unknown;

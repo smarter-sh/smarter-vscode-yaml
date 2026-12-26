@@ -1,4 +1,4 @@
-# Smarter Manifest for VS Code
+# Smarter for VS Code
 
 ![Test Status](https://github.com/smarter-sh/smarter-vscode-yaml/actions/workflows/test.yml/badge.svg?branch=main)
 [![VS Marketplace](https://vsmarketplacebadges.dev/version-short/Querium.smarter-manifest.svg)](https://marketplace.visualstudio.com/items?itemName=Querium.smarter-manifest)
@@ -9,7 +9,7 @@
 [![License: GNU AGPL v3](https://img.shields.io/badge/License-AGPL_v3-blue.svg)](https://www.gnu.org/licenses/agpl-3.0)
 [![Slack](https://img.shields.io/badge/Slack-The%20Smarter%20Project-4A154B?logo=slack&logoColor=white)](https://join.slack.com/t/thesmarterproject/shared_invite/zt-4f0t6v46q-e2c5Of4hS4fBr_XwfQARCw)
 
-A [Visual Studio Code extension](https://marketplace.visualstudio.com/items/?itemName=Querium.smarter-manifest) for [Smarter](https://smarter.sh) manifests: the YAML files that declare Smarter resources such as LLMClients, Plugins, Guardrails, Secrets and Custom Domains. Any YAML file whose `apiVersion` is `smarter.sh/v1` is a manifest:
+A [Visual Studio Code extension](https://marketplace.visualstudio.com/items/?itemName=Querium.smarter-manifest) for [Smarter](https://smarter.sh), the platform for building and teaching AI applications without code. Design an app in a conversation with [App Builder](#app-builder), in the sidebar, and write Smarter manifests with validation, completion and help: the YAML files that declare Smarter resources such as LLMClients, Plugins, Guardrails, Secrets and Custom Domains. Any YAML file whose `apiVersion` is `smarter.sh/v1` is a manifest:
 
 ```yaml
 apiVersion: smarter.sh/v1
@@ -24,6 +24,17 @@ spec:
 ```
 
 ## Features
+
+### App Builder
+
+Describe the AI app that you want, and App Builder designs it with you and writes its manifests. It is in the right sidebar: run **Smarter: Open App Builder**. Your apps are the same ones as in the web console, so a conversation that you start in one goes on in the other.
+
+- **Connect a folder** to have the app's files on your computer. What App Builder writes appears there, and what you change reaches App Builder. This needs the [smarter cli](https://docs.smarter.sh/en/latest/smarter-framework/smarter-cli.html). App Builder runs a command there only if a rule in the folder's `.claude/settings.local.json` allows it, or you do in the conversation.
+- **Follow the work**: the plan of App Builder's team and how far it is, the app's design document, and each manifest's state on the platform.
+- **Apply** the app's manifests to your platform, after you confirm.
+- **Enter a Secret** that the app needs in an input box. It goes to your platform encrypted, and App Builder never sees it.
+
+It needs VS Code 1.106 or later, an API key, and a platform that has App Builder. In a workspace that you don't trust (Restricted Mode), you can talk with App Builder, but it connects no folder. Each message costs an LLM request on the platform, as in the web console.
 
 ### Validation as you type
 
@@ -78,6 +89,12 @@ With an API key, the extension runs the Smarter cli api's commands for the manif
 | **Show Platform Status**              | Opens the platform's version, infrastructure and compute.                                                                                                                |
 | **Show Journal...**                   | Lists your account's 50 newest api requests, and opens one with its request and response.                                                                                |
 | **Open Resource from Platform...**    | Picks a kind and a resource, and opens its manifest in a new editor.                                                                                                     |
+| **Open App Builder**                  | Opens [App Builder](#app-builder) in the right sidebar.                                                                                                                  |
+| **New App...**                        | Creates an app, and opens its conversation with App Builder.                                                                                                             |
+| **Show All Apps**                     | Closes the open app, and lists yours.                                                                                                                                    |
+| **Rename App...**                     | Renames the open app.                                                                                                                                                    |
+| **Open App Builder in Web Console**   | Opens the app's page in your browser, e.g. for its architecture or to delete it.                                                                                         |
+| **Refresh App Builder**               | Reads the app, or the list of apps, again.                                                                                                                               |
 | **Get Started**                       | Opens a walkthrough of the extension: choosing a platform, the API key, a first manifest, validating, comparing, applying and the Smarter view.                          |
 | **New Manifest...**                   | Opens a new manifest of any kind, from the platform's example.                                                                                                           |
 | **Open Documentation for This Kind**  | Opens the kind's page on [docs.smarter.sh](https://docs.smarter.sh).                                                                                                     |
@@ -111,6 +128,8 @@ The tools only read: applying, deploying and deleting stay with you. A tool that
 
 API keys are kept in VS Code's secret storage (your operating system's keychain), one per platform. If you use the [smarter cli](https://github.com/smarter-sh/smarter-cli), you don't need to enter one: the extension uses the key that `smarter configure` saved in `~/.smarter/config.yaml` for the platform's environment (`local` for `http://localhost:9357`, `prod` otherwise, or `alpha`, `beta` and `next` for urls that start with them).
 
+`SMARTER_CONFIG_FILE` names another file, as it does for the cli.
+
 New to the extension? Run **Smarter: Get Started**, or open it from **Help > Welcome**, for a walkthrough of each step from a first manifest to the platform.
 
 ## Settings
@@ -125,12 +144,13 @@ New to the extension? Run **Smarter: Get Started**, or open it from **Help > Wel
 | `smarterYaml.unknownKeys`        | `warning`                | How to report a key that the schema doesn't declare: `warning`, `information` or `off`.                                                                        |
 | `smarterYaml.codeLens`           | `true`                   | Show the Validate, Apply, Compare and docs links above each manifest.                                                                                          |
 | `smarterYaml.requestTimeout`     | `10000`                  | Timeout of a request to the platform, in milliseconds.                                                                                                         |
+| `smarterYaml.cliPath`            | `smarter`                | The path of the smarter cli, with which App Builder connects a folder. A setting of your computer: a workspace can't change it.                                |
 
 The extension's log is in the **Output** panel, under **Smarter**.
 
 ## The Smarter api contract
 
-The extension is built on the api contract that the Smarter Project publishes in [`smarter/smarter/apps/api/v1/contract/`](https://github.com/smarter-sh/smarter/tree/main/smarter/smarter/apps/api/v1/contract), and copies it into [`contract/`](contract/):
+The extension is built on the api contract that the Smarter Project publishes in [`smarter/smarter/apps/backoffice/api/v1/contract/`](https://github.com/smarter-sh/smarter/tree/main/smarter/smarter/apps/backoffice/api/v1/contract), and copies it into [`contract/`](contract/):
 
 - `contract/sam/<Kind>.schema.json`: the JSON Schema of every kind, bundled with the extension for offline use. They are the same schemas that each platform serves at `/api/v1/cli/json-schema/<Kind>/`.
 - `contract/sam/<Kind>.example.json`: an example manifest of every kind, for New Manifest and the `smarter` completions.
@@ -160,4 +180,4 @@ npm run contract:types
 npm test
 ```
 
-The code is in `src/`: `core/` has the parts that don't depend on VS Code (YAML positions, schema navigation, validation, completion, the api client), which the unit tests in `test/` exercise, and the rest wires them into VS Code.
+The code is in `src/`: `webview/` is App Builder's page, which runs in a webview and is bundled separately, and `appBuilder/` is the extension's side of it. `core/` has the parts that don't depend on VS Code (YAML positions, schema navigation, validation, completion, the api client), which the unit tests in `test/` exercise, and the rest wires them into VS Code.

@@ -1,7 +1,7 @@
 {
   "$defs": {
     "HarnessRole": {
-      "description": "Role an LLMClient (Harness) plays within an Orchestrator.\n\nValues must stay aligned with\nsmarter.apps.orchestrator.models.OrchestratorHarness.Role.",
+      "description": "Role an LLMClient (Harness) plays within an Orchestrator.\n\nValues must stay aligned with\nsmarter.apps.backoffice.orchestrator.models.OrchestratorHarness.Role.",
       "enum": [
         "planner",
         "executor",
@@ -14,7 +14,7 @@
       "type": "string"
     },
     "OrchestrationStrategy": {
-      "description": "Coordination pattern the Orchestrator applies across its member LLMClients.\n\nValues must stay aligned with\nsmarter.apps.orchestrator.models.OrchestrationStrategy.",
+      "description": "Coordination pattern the Orchestrator applies across its member LLMClients.\n\nValues must stay aligned with\nsmarter.apps.backoffice.orchestrator.models.OrchestrationStrategy.",
       "enum": [
         "sequential",
         "parallel",
@@ -49,7 +49,7 @@
       "type": "object"
     },
     "SAMOrchestratorHarnessConfig": {
-      "description": "A single LLMClient (Harness) membership within the Orchestrator.\n\nMirrors smarter.apps.orchestrator.models.OrchestratorHarness. The\nllmClientName is a reference by name, not by primary key, resolved at\napply time: in accountNumber's account if given, which may be another\naccount, e.g. a department's, otherwise the nearest of the owner's account\ntree (ADR-036, ADR-037).",
+      "description": "A single LLMClient (Harness) membership within the Orchestrator.\n\nMirrors smarter.apps.backoffice.orchestrator.models.OrchestratorHarness. The\nllmClientName is a reference by name, not by primary key, resolved at\napply time: in accountNumber's account if given, which may be another\naccount, e.g. a department's, otherwise the nearest of the owner's account\ntree (ADR-036, ADR-037).",
       "properties": {
         "accountNumber": {
           "anyOf": [
@@ -183,6 +183,23 @@
         "config": {
           "$ref": "#/$defs/SAMOrchestratorSpecConfig",
           "description": "Orchestrator.spec.config[object]. The configuration for the Orchestrator."
+        },
+        "sharing": {
+          "anyOf": [
+            {
+              "enum": [
+                "private",
+                "shared"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Who may see the resource: private or shared. A private resource is visible to its owner only, not even to the admins of the owner's account. A shared resource is also visible to the members of the owner's account, and of the accounts that it shares its resources with. Optional. The default is private, so applying a manifest without it makes the resource private. Only the Smarter account's own resources default to shared. Example: shared.",
+          "title": "Sharing"
         }
       },
       "required": [
@@ -192,7 +209,7 @@
       "type": "object"
     },
     "SAMOrchestratorSpecConfig": {
-      "description": "Spec block for an Orchestrator SAM manifest.\n\nMirrors smarter.apps.orchestrator.models.Orchestrator. Consumed by the\nmanifest controller to create/update the corresponding Orchestrator\nmodel instance and its OrchestratorHarness memberships.",
+      "description": "Spec block for an Orchestrator SAM manifest.\n\nMirrors smarter.apps.backoffice.orchestrator.models.Orchestrator. Consumed by the\nmanifest controller to create/update the corresponding Orchestrator\nmodel instance and its OrchestratorHarness memberships.",
       "properties": {
         "harnesses": {
           "description": "LLMClients (Harnesses) that participate in this Orchestrator.",

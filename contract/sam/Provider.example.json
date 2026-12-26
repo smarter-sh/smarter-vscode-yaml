@@ -17,6 +17,7 @@
   },
   "spec": {
     "provider": {
+      "api": "openai-chat-completions",
       "api_key": "sk-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
       "base_url": "https://api.acme-llm.com",
       "connectivity_test_path": "/https://api.acme-llm.com/api/v1/ping/",
@@ -29,6 +30,7 @@
       "support_email": "support@acme-llm.com",
       "terms_of_service_url": "https://www.acme-llm.com/terms",
       "website_url": "https://www.acme-llm.com"
-    }
+    },
+    "sharing": null
   }
 }

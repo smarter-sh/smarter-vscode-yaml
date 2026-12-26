@@ -5,6 +5,8 @@
 import assert from "node:assert/strict";
 import * as vscode from "vscode";
 
+import { appBuilderTests } from "./appBuilder";
+
 const MANIFEST = `apiVersion: smarter.sh/v1
 kind: Budget
 metadata:
@@ -314,7 +316,7 @@ test("contributes a walkthrough, with a page for each step", async () => {
     (w) => w.id === "smarter.gettingStarted",
   );
   assert.ok(walkthrough);
-  assert.equal(walkthrough.steps.length, 6);
+  assert.equal(walkthrough.steps.length, 7);
   for (const step of walkthrough.steps) {
     const page = vscode.Uri.joinPath(
       extension.extensionUri,
@@ -368,6 +370,8 @@ test("ignores YAML that isn't a manifest", async () => {
     [],
   );
 });
+
+appBuilderTests(test, waitFor);
 
 export async function run(): Promise<void> {
   const failures: string[] = [];

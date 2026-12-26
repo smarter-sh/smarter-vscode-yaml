@@ -163,6 +163,12 @@
           "title": "Currency",
           "type": "string"
         },
+        "hasStudents": {
+          "default": false,
+          "description": "Account.spec.configuration.hasStudents[bool]. Optional. Whether this Account is a course's, whose users are students. Each of them is emailed an API key when they are added, and has at most one active key. Omitted means no.",
+          "title": "Hasstudents",
+          "type": "boolean"
+        },
         "language": {
           "default": "en-US",
           "description": "Account.spec.configuration.language[str]. The primary BCP 47 language tag for the Account. Default: en-US.",
@@ -326,7 +332,7 @@
       "type": "object"
     }
   },
-  "description": "Smarter API Manifest - Account",
+  "description": "Smarter API Manifest - Account.",
   "properties": {
     "apiVersion": {
       "description": "apiVersion[String]: Required. The API version of the AbstractSAMBase.",
