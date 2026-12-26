@@ -286,7 +286,7 @@
       "type": "object"
     }
   },
-  "description": "Smarter API Manifest - User",
+  "description": "Smarter API Manifest - User.",
   "properties": {
     "apiVersion": {
       "description": "apiVersion[String]: Required. The API version of the AbstractSAMBase.",

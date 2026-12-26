@@ -27,6 +27,13 @@ export type CliStatus = Schemas["CliApiStatus"];
 export type CliPrompt = Schemas["CliApiPrompt"];
 export type JournalPage = Schemas["SAMJournalApiPage"];
 export type JournalEntry = Schemas["SAMJournalApiEntry"];
+export type AppProject = Schemas["AppBuilderApiProject"];
+export type AppProjectDetail = Schemas["AppBuilderApiProjectDetail"];
+export type AppApplyResult = Schemas["AppApplyResult"];
+export type AppEvent = Schemas["AppEvent"];
+
+/** Applying an app's manifests, or creating its repository, takes longer than other requests. */
+const SLOW_REQUEST_MILLISECONDS = 120000;
 
 /** An error of a cli api request: the platform's journaled error, or a network failure. */
 export class SmarterApiError extends Error {
@@ -112,6 +119,7 @@ export class SmarterApi {
     method: "GET" | "POST",
     url: string,
     body?: unknown,
+    timeout = this.timeout,
   ): Promise<T> {
     const headers: Record<string, string> = { Accept: "application/json" };
     if (body !== undefined)
@@ -130,7 +138,7 @@ export class SmarterApi {
             : typeof body === "string"
               ? body
               : JSON.stringify(body),
-        signal: AbortSignal.timeout(this.timeout),
+        signal: AbortSignal.timeout(timeout),
       });
     } catch (error) {
       const reason =
@@ -281,6 +289,113 @@ export class SmarterApi {
       "GET",
       this.restUrl(`journal/${encodeURIComponent(key)}/`),
     );
+  }
+
+  /** The url of App Builder's api, for one project or for all of them. */
+  private appUrl(
+    id?: string,
+    route = "",
+    query?: Record<string, string>,
+  ): string {
+    const project = id ? `${encodeURIComponent(id)}/${route}` : "";
+    return this.restUrl(`app-builder/${project}`, query);
+  }
+
+  /** The api key's user's App Builder projects, the one that they worked on last first. */
+  async appProjects(): Promise<AppProject[]> {
+    return this.request<Ok<"appbuilder_project_list">>("GET", this.appUrl());
+  }
+
+  async createAppProject(name: string): Promise<AppProject> {
+    const body: Schemas["AppProjectNameRequest"] = { name };
+    return this.request<AppProject>(
+      "POST",
+      this.appUrl(),
+      body,
+      Math.max(this.timeout, SLOW_REQUEST_MILLISECONDS),
+    );
+  }
+
+  async renameAppProject(id: string, name: string): Promise<AppProject> {
+    const body: Schemas["AppProjectNameRequest"] = { name };
+    return this.post<Ok<"appbuilder_project_rename">>(
+      this.appUrl(id, "rename/"),
+      body,
+    );
+  }
+
+  /** A project, with its chat, files, Secrets, folder and team. */
+  async appProject(id: string): Promise<AppProjectDetail> {
+    return this.request<Ok<"appbuilder_project_retrieve">>(
+      "GET",
+      this.appUrl(id),
+    );
+  }
+
+  /** The text of one of a project's files. */
+  async appFile(id: string, path: string): Promise<string> {
+    const file = await this.request<Ok<"appbuilder_project_file">>(
+      "GET",
+      this.appUrl(id, "file/", { path }),
+    );
+    return file.content;
+  }
+
+  /** Save the value of a Secret that the app requires. */
+  async saveAppSecret(id: string, name: string, secret: string): Promise<void> {
+    const body: Schemas["AppSecretRequest"] = { name, secret };
+    await this.post<unknown>(this.appUrl(id, "secrets/"), body);
+  }
+
+  /** Apply some of a project's manifests, by path. */
+  async applyApp(id: string, manifests: string[]): Promise<AppApplyResult> {
+    const body: Schemas["AppApplyRequest"] = { manifests };
+    return this.request<Ok<"appbuilder_project_apply">>(
+      "POST",
+      this.appUrl(id, "apply/"),
+      body,
+      Math.max(this.timeout, SLOW_REQUEST_MILLISECONDS),
+    );
+  }
+
+  /** Stop App Builder's team. */
+  async cancelAppTeam(id: string): Promise<void> {
+    await this.post<unknown>(this.appUrl(id, "team/cancel/"));
+  }
+
+  /**
+   * Send a request whose response is a stream, and return the response as it is. It has no timeout: the
+   * caller ends it with the signal. The key is never sent on to another host, because a redirect fails.
+   */
+  async stream(
+    path: string,
+    init: {
+      method: "GET" | "POST";
+      headers?: Record<string, string>;
+      body?: Uint8Array;
+      signal: AbortSignal;
+    },
+  ): Promise<Response> {
+    const headers: Record<string, string> = { ...init.headers };
+    if (this.apiKey) headers.Authorization = `Token ${this.apiKey}`;
+    if (this.userAgent) headers["User-Agent"] = this.userAgent;
+    return this.fetchImpl(`${this.rootUrl}${path}`, {
+      method: init.method,
+      headers,
+      body: init.body as RequestInit["body"],
+      redirect: "error",
+      signal: init.signal,
+    });
+  }
+
+  /** Follow a project's events, until the signal ends it. */
+  appEvents(id: string, signal: AbortSignal): Promise<Response> {
+    const path = this.appUrl(id, "events/").slice(this.rootUrl.length);
+    return this.stream(path, {
+      method: "GET",
+      headers: { Accept: "text/event-stream" },
+      signal,
+    });
   }
 
   /** The platform's version. */

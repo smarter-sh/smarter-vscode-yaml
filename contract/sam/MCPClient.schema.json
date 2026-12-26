@@ -98,12 +98,75 @@
       "title": "SAMMCPClientMetadata",
       "type": "object"
     },
+    "SAMMCPClientOAuthConfig": {
+      "description": "Smarter API MCPClient Manifest MCPClient.spec.config.oauth: how Smarter authorizes an oauth2 MCPClient.\n\nThe console's Authorize action runs the MCP authorization specification's flow: OAuth 2.1 with PKCE, the\nserver's protected resource metadata (RFC 9728) and its authorization server's metadata (RFC 8414), and tokens\nbound to the server (RFC 8707). Smarter registers itself as a client (RFC 7591) unless ``clientId`` is set. See\n:mod:`smarter.apps.backoffice.mcpclient.oauth`.",
+      "properties": {
+        "clientId": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "MCPClient.spec.config.oauth.clientId[str]: the client id that the authorization server issued to Smarter, for a server without Dynamic Client Registration. By default, Smarter registers itself.",
+          "title": "Clientid"
+        },
+        "clientSecret": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "MCPClient.spec.config.oauth.clientSecret[str]: the name of the Smarter Secret that holds clientId's client secret, if it has one.",
+          "title": "Clientsecret"
+        },
+        "scope": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "MCPClient.spec.config.oauth.scope[str]: the scopes to request, separated by spaces. By default, those that the MCP server asks for.",
+          "title": "Scope"
+        }
+      },
+      "title": "SAMMCPClientOAuthConfig",
+      "type": "object"
+    },
     "SAMMCPClientSpec": {
       "description": "Smarter API MCPClient Manifest MCPClient.spec.",
       "properties": {
         "config": {
           "$ref": "#/$defs/SAMMCPClientSpecConfig",
           "description": "MCPClient.spec.config[object]. The configuration for the MCPClient."
+        },
+        "sharing": {
+          "anyOf": [
+            {
+              "enum": [
+                "private",
+                "shared"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Who may see the resource: private or shared. A private resource is visible to its owner only, not even to the admins of the owner's account. A shared resource is also visible to the members of the owner's account, and of the accounts that it shares its resources with. Optional. The default is private, so applying a manifest without it makes the resource private. Only the Smarter account's own resources default to shared. Example: shared.",
+          "title": "Sharing"
         }
       },
       "required": [
@@ -160,7 +223,7 @@
         },
         "authType": {
           "default": "none",
-          "description": "MCPClient.spec.config.authType[str]: how to authenticate with the MCP server. One of: ['none', 'api_key', 'bearer_token', 'oauth2']. oauth2 sends an OAuth access token, obtained elsewhere, as a bearer token.",
+          "description": "MCPClient.spec.config.authType[str]: how to authenticate with the MCP server. One of: ['none', 'api_key', 'bearer_token', 'oauth2']. oauth2 sends an OAuth access token as a bearer token: one that Smarter obtains and refreshes when the owner authorizes the MCPClient in the console, or one that the credentials Secret holds.",
           "enum": [
             "none",
             "api_key",
@@ -177,6 +240,12 @@
           "minimum": 0,
           "title": "Cachettl",
           "type": "integer"
+        },
+        "confirmDestructive": {
+          "default": true,
+          "description": "MCPClient.spec.config.confirmDestructive[bool]: also ask the user before each call of a tool that the server doesn't mark read-only (readOnlyHint), or marks destructive (destructiveHint). The hints come from the server, so they can only add tools to requireConfirmation, never remove one.",
+          "title": "Confirmdestructive",
+          "type": "boolean"
         },
         "credentials": {
           "anyOf": [
@@ -223,12 +292,66 @@
           "title": "Isactive",
           "type": "boolean"
         },
+        "oauth": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SAMMCPClientOAuthConfig"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "MCPClient.spec.config.oauth[object]: for authType oauth2, how Smarter authorizes the MCPClient when its owner chooses Authorize in the console. Optional: without it, Smarter registers itself and requests the scopes that the server asks for."
+        },
+        "pinTools": {
+          "default": true,
+          "description": "MCPClient.spec.config.pinTools[bool]: offer the LLM a tool, and the server's instructions, only in a definition that was approved. The first definitions that Smarter reads are approved on sight; a tool whose description, schema or hints change later, or a new tool, waits for the owner's approval.",
+          "title": "Pintools",
+          "type": "boolean"
+        },
         "priority": {
           "default": 100,
           "description": "MCPClient.spec.config.priority[int]: the order in which an LLMClient's MCPClients are offered to the LLM. Lower runs first.",
           "minimum": 0,
           "title": "Priority",
           "type": "integer"
+        },
+        "requireApproval": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "MCPClient.spec.config.requireApproval[list]: glob patterns of the tool names whose every call waits for an approver of the LLMClient's account, e.g. delete_* . The prompt waits until an approver allows or denies the call in the web console, or the request expires; a denied call never runs. The LLMClient's spec.config.approval says who the approvers are.",
+          "title": "Requireapproval"
+        },
+        "requireConfirmation": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "MCPClient.spec.config.requireConfirmation[list]: glob patterns of the tool names that run only after the user allows each call, e.g. create_* . Smarter pauses the prompt and asks; a denied call never runs.",
+          "title": "Requireconfirmation"
+        },
+        "sendUserId": {
+          "default": false,
+          "description": "MCPClient.spec.config.sendUserId[bool]: tell the MCP server who the chat's signed-in user is, with the X-Smarter-User-ID header of each tool call and resource read. The server's tools are then offered to the LLM only in authenticated sessions. Turn it on only for a server that you trust with your users' ids.",
+          "title": "Senduserid",
+          "type": "boolean"
         },
         "timeout": {
           "default": 30,

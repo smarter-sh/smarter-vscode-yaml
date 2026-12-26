@@ -43,6 +43,13 @@ function extraFields(kind: string, kinds: string[]): ReferenceField[] {
           kinds: kinds.filter((k) => k.endsWith("Plugin")),
         },
       ];
+    case "Catalog": // "the name of a Plugin, e.g. a SqlPlugin or an ApiPlugin"
+      return [
+        {
+          path: ["spec", "source", "plugin"],
+          kinds: kinds.filter((k) => k.endsWith("Plugin")),
+        },
+      ];
     case "SqlPlugin": // "the name of an existing SqlConnector"
       return [{ path: ["spec", "connection"], kinds: ["SqlConnection"] }];
     default:
@@ -57,8 +64,9 @@ function escape(text: string): string {
 /**
  * The fields of a kind's schema that name other resources. A description that says "the name of
  * an existing ApiConnection", "the name of the Smarter Secret" or "the names of the Guardrails"
- * makes its field a reference to that kind. "first name of the User" is not one, nor is a field
- * that names the manifest's own kind, a read-only status field, or metadata.
+ * makes its field a reference to that kind. "first name of the User" and "the name of the
+ * MCPClient's tool" are not, nor is a field that names the manifest's own kind, a read-only status
+ * field, or metadata.
  */
 export function referenceFields(
   kind: string,
@@ -71,7 +79,7 @@ export function referenceFields(
     .join("|");
   if (!alternation) return extraFields(kind, kinds);
   const pattern = new RegExp(
-    `(?<!(?:[Ff]irst|[Ll]ast) )\\bnames? of (?:an? |the |one or more )?(?:existing |Smarter |LLM )*(${alternation})(?:e?s)?\\b`,
+    `(?<!(?:[Ff]irst|[Ll]ast) )\\bnames? of (?:an? |the |one or more )?(?:existing |Smarter |LLM )*(${alternation})(?:e?s)?\\b(?!'s)`,
   );
   const defs = (schema.$defs ?? {}) as Record<string, JsonSchema>;
   const fields = new Map<string, ReferenceField>();

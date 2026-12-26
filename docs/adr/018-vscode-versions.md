@@ -2,7 +2,7 @@
 
 ## Status
 
-Accepted
+Accepted. Changed by [ADR-027](027-app-builder.md): the version is now 1.106.0.
 
 ## Context
 

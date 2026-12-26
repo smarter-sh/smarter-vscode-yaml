@@ -35,6 +35,9 @@ export const settings = {
   codeLens(): boolean {
     return config().get<boolean>("codeLens") ?? true;
   },
+  cliPath(): string {
+    return (config().get<string>("cliPath") ?? "").trim() || "smarter";
+  },
   requestTimeout(): number {
     return Math.max(1000, config().get<number>("requestTimeout") ?? 10000);
   },

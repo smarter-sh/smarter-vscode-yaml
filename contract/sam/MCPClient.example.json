@@ -24,6 +24,7 @@
       "apiKeyHeader": "X-API-Key",
       "authType": "bearer_token",
       "cacheTtl": 3600,
+      "confirmDestructive": true,
       "credentials": "github_personal_access_token",
       "endpointUrl": "https://api.githubcopilot.com/mcp/",
       "headers": {
@@ -31,9 +32,15 @@
       },
       "includeInstructions": true,
       "isActive": true,
+      "oauth": null,
+      "pinTools": true,
       "priority": 100,
+      "requireApproval": [],
+      "requireConfirmation": [],
+      "sendUserId": false,
       "timeout": 30,
       "transport": "http"
-    }
+    },
+    "sharing": null
   }
 }

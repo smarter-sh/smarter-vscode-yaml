@@ -2,7 +2,7 @@
 
 ## Status
 
-Accepted
+Accepted. Changed by [ADR-027](027-app-builder.md): the webview's bundle has the chat component, React and KaTeX.
 
 Adapts the platform's [ADR-015: Dependency Management](https://github.com/smarter-sh/smarter/blob/main/docs/source/adr/015-dependency-management.rst).
 
