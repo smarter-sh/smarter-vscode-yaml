@@ -728,7 +728,7 @@
     "typescript": "^6.0.3"
   },
   "dependencies": {
-    "@smarter.sh/ui-chat": "^1.17.0",
+    "@smarter.sh/ui-chat": "^1.17.2",
     "ajv": "^8.20.0",
     "ajv-formats": "^3.0.1",
     "katex": "^0.18.10",
