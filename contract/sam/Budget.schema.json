@@ -233,7 +233,9 @@
                 "SqlPlugin",
                 "StaticPlugin",
                 "WebsearchPlugin",
-                "ImageSearchPlugin"
+                "ImageSearchPlugin",
+                "FileLibraryPlugin",
+                "SmarterAuthToken"
               ],
               "type": "string"
             },

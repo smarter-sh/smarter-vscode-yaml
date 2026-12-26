@@ -96,5 +96,8 @@ jobs:
           git config --local user.email "action@github.com"
           git config --local user.name "GitHub Action"
           git add .pre-commit-config.yaml
-          git commit -m "chore: [gh] version bumps in .pre-commit-config.yaml [skip ci]"
+          # No CI skip tag: this commit can become the head of the pull
+          # request from alpha to main, whose required checks would then
+          # never start, and the pull request could never merge.
+          git commit -m "chore: [gh] version bumps in .pre-commit-config.yaml"
           git push https://${{ secrets.PAT }}@github.com/${{ github.repository }}.git HEAD:main

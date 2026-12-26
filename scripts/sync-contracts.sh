@@ -2,7 +2,7 @@
 # Copy the Smarter Project's published api contract into the extension.
 #
 # The platform commits its api contract, generated from its Pydantic models, in
-# smarter/smarter/apps/api/v1/contract/:
+# smarter/smarter/apps/backoffice/api/v1/contract/ (smarter/smarter/apps/api/v1/contract/ in older versions):
 #
 # - sam/<Kind>.schema.json: the JSON Schema of every SAM kind. The extension bundles them, and
 #   uses them when the platform can't be reached, or when smarterYaml.schemaSource is "bundled".
@@ -21,12 +21,25 @@ set -euo pipefail
 
 SMARTER="${1:-../smarter}"
 REF="${2:-}"
-API_CONTRACT="smarter/smarter/apps/api/v1/contract"
+API_CONTRACT="smarter/smarter/apps/backoffice/api/v1/contract"
+OLDER_API_CONTRACT="smarter/smarter/apps/api/v1/contract"
 TARGET="contract"
 SAM_TARGET="$TARGET/sam"
 
-if [ ! -d "$SMARTER/$API_CONTRACT" ]; then
-  echo "No smarter checkout at $SMARTER" >&2
+# whether the checkout, at REF if there is one, has the contract in a folder.
+has_contract() {
+  if [ -n "$REF" ]; then
+    git -C "$SMARTER" cat-file -e "$REF:$1/openapi.json" 2>/dev/null
+  else
+    [ -f "$SMARTER/$1/openapi.json" ]
+  fi
+}
+
+if ! has_contract "$API_CONTRACT"; then
+  API_CONTRACT="$OLDER_API_CONTRACT"
+fi
+if ! has_contract "$API_CONTRACT"; then
+  echo "No api contract in $SMARTER${REF:+ at $REF}" >&2
   exit 1
 fi
 

@@ -1,15 +1,16 @@
 {
   "name": "smarter-manifest",
-  "displayName": "Smarter Manifest",
-  "description": "Edit, validate and apply Smarter YAML manifests: schema validation with exact error positions, context-aware completion and hover help, quick fixes, example manifests, and the Smarter cli api's validate, apply, deploy and describe commands.",
+  "displayName": "Smarter",
+  "description": "Design AI apps with Smarter App Builder in the sidebar, and edit, validate and apply Smarter YAML manifests: schema validation with exact error positions, context-aware completion and hover help, quick fixes, example manifests, and the Smarter cli api's validate, apply, deploy and describe commands.",
   "version": "0.4.0",
   "icon": "images/logo.png",
   "publisher": "Querium",
   "license": "AGPL-3.0",
   "engines": {
-    "vscode": "^1.101.0"
+    "vscode": "^1.106.0"
   },
   "categories": [
+    "AI",
     "Programming Languages",
     "Linters",
     "Snippets"
@@ -19,7 +20,8 @@
     "yaml",
     "manifest",
     "llm",
-    "json schema"
+    "json schema",
+    "app builder"
   ],
   "activationEvents": [
     "onLanguage:yaml",
@@ -155,6 +157,40 @@
         "title": "Get Started",
         "category": "Smarter",
         "icon": "$(rocket)"
+      },
+      {
+        "command": "smarter.openAppBuilder",
+        "title": "Open App Builder",
+        "category": "Smarter"
+      },
+      {
+        "command": "smarter.appBuilder.newApp",
+        "title": "New App...",
+        "category": "Smarter",
+        "icon": "$(add)"
+      },
+      {
+        "command": "smarter.appBuilder.showApps",
+        "title": "Show All Apps",
+        "category": "Smarter",
+        "icon": "$(list-unordered)"
+      },
+      {
+        "command": "smarter.appBuilder.renameApp",
+        "title": "Rename App...",
+        "category": "Smarter"
+      },
+      {
+        "command": "smarter.appBuilder.openInConsole",
+        "title": "Open App Builder in Web Console",
+        "category": "Smarter",
+        "icon": "$(link-external)"
+      },
+      {
+        "command": "smarter.appBuilder.refresh",
+        "title": "Refresh App Builder",
+        "category": "Smarter",
+        "icon": "$(refresh)"
       }
     ],
     "menus": {
@@ -198,6 +234,10 @@
         {
           "command": "smarter.showLogs",
           "when": "smarter.isManifest"
+        },
+        {
+          "command": "smarter.appBuilder.renameApp",
+          "when": "smarter.appBuilder.isProjectOpen"
         }
       ],
       "editor/title": [
@@ -266,6 +306,31 @@
           "command": "smarter.showJournal",
           "when": "view == smarter.resources",
           "group": "1_platform@2"
+        },
+        {
+          "command": "smarter.appBuilder.showApps",
+          "when": "view == smarter.appBuilder && smarter.appBuilder.isProjectOpen",
+          "group": "navigation@1"
+        },
+        {
+          "command": "smarter.appBuilder.newApp",
+          "when": "view == smarter.appBuilder",
+          "group": "navigation@2"
+        },
+        {
+          "command": "smarter.appBuilder.openInConsole",
+          "when": "view == smarter.appBuilder",
+          "group": "1_app@1"
+        },
+        {
+          "command": "smarter.appBuilder.renameApp",
+          "when": "view == smarter.appBuilder && smarter.appBuilder.isProjectOpen",
+          "group": "1_app@2"
+        },
+        {
+          "command": "smarter.appBuilder.refresh",
+          "when": "view == smarter.appBuilder",
+          "group": "1_app@3"
         }
       ],
       "view/item/context": [
@@ -313,7 +378,7 @@
     },
     "configuration": {
       "type": "object",
-      "title": "Smarter Manifest",
+      "title": "Smarter",
       "properties": {
         "smarterYaml.rootUrl": {
           "type": "string",
@@ -369,6 +434,12 @@
           "default": 10000,
           "minimum": 1000,
           "description": "Timeout of a request to the platform, in milliseconds."
+        },
+        "smarterYaml.cliPath": {
+          "type": "string",
+          "default": "smarter",
+          "scope": "machine",
+          "markdownDescription": "The path of the [smarter cli](https://docs.smarter.sh/en/latest/smarter-framework/smarter-cli.html), with which App Builder connects a folder. By default, the `smarter` that your `PATH` has."
         }
       }
     },
@@ -377,6 +448,13 @@
         {
           "id": "smarter",
           "title": "Smarter",
+          "icon": "images/activitybar.svg"
+        }
+      ],
+      "secondarySidebar": [
+        {
+          "id": "smarterAppBuilder",
+          "title": "App Builder",
           "icon": "images/activitybar.svg"
         }
       ]
@@ -389,6 +467,15 @@
           "icon": "images/activitybar.svg",
           "contextualTitle": "Smarter"
         }
+      ],
+      "smarterAppBuilder": [
+        {
+          "type": "webview",
+          "id": "smarter.appBuilder",
+          "name": "App Builder",
+          "icon": "images/activitybar.svg",
+          "contextualTitle": "App Builder"
+        }
       ]
     },
     "viewsWelcome": [
@@ -400,8 +487,8 @@
     "walkthroughs": [
       {
         "id": "smarter.gettingStarted",
-        "title": "Get Started with Smarter Manifest",
-        "description": "Write, validate and apply Smarter manifests, and work with your Smarter platform, from VS Code.",
+        "title": "Get Started with Smarter",
+        "description": "Write, validate and apply Smarter manifests, and design apps with App Builder, from VS Code.",
         "steps": [
           {
             "id": "platform",
@@ -469,6 +556,17 @@
             },
             "completionEvents": [
               "onView:smarter.resources"
+            ]
+          },
+          {
+            "id": "appBuilder",
+            "title": "Design an app",
+            "description": "App Builder designs an AI app with you in a conversation, and writes its manifests.\n[Open App Builder](command:smarter.openAppBuilder)",
+            "media": {
+              "markdown": "walkthrough/app-builder.md"
+            },
+            "completionEvents": [
+              "onCommand:smarter.openAppBuilder"
             ]
           }
         ]
@@ -603,7 +701,7 @@
   "scripts": {
     "build": "npm run typecheck && node esbuild.mjs --production",
     "watch": "node esbuild.mjs --watch",
-    "typecheck": "tsc -p ./ --noEmit",
+    "typecheck": "tsc -p ./ --noEmit && tsc -p src/webview --noEmit",
     "compile-tests": "tsc -p ./tsconfig.test.json",
     "test": "npm run compile-tests && node --test 'out/test/**/*.test.js'",
     "test:integration": "npm run build && npm run compile-tests && node out/integration/runTests.js",
@@ -620,7 +718,9 @@
     "@semantic-release/github": "^12.0.11",
     "@semantic-release/release-notes-generator": "^14.1.0",
     "@types/node": "^26.6.11",
-    "@types/vscode": "1.101.0",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@types/vscode": "1.106.0",
     "@vscode/test-electron": "^3.1.0",
     "@vscode/vsce": "^4.1.1",
     "conventional-changelog-conventionalcommits": "^9.3.1",
@@ -628,8 +728,22 @@
     "typescript": "^6.0.3"
   },
   "dependencies": {
+    "@smarter.sh/ui-chat": "^1.17.2",
     "ajv": "^8.20.0",
     "ajv-formats": "^3.0.1",
+    "katex": "^0.18.10",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
     "yaml": "^2.9.1"
+  },
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": "limited",
+      "description": "In Restricted Mode, App Builder connects no folder, and the workspace's settings can't choose the platform or the smarter cli's path.",
+      "restrictedConfigurations": [
+        "smarterYaml.rootUrl",
+        "smarterYaml.cliPath"
+      ]
+    }
   }
 }

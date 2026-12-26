@@ -19,6 +19,25 @@
   "spec": {
     "apiKey": "snake_case_api_key_name",
     "config": {
+      "actions": null,
+      "agents": null,
+      "approval": null,
+      "authentication": {
+        "audience": null,
+        "issuer": null,
+        "mode": "anonymous",
+        "secret": null
+      },
+      "compaction": null,
+      "experiment": null,
+      "feedback": {
+        "buttons": true,
+        "swipe": false
+      },
+      "interview": null,
+      "media": null,
+      "memory": null,
+      "profile": null,
       "prompt": {
         "allowedOrigins": [],
         "appAssistant": "Example Assistant",
@@ -27,7 +46,7 @@
           "Can you tell me a joke?",
           "How do I reset my password?"
         ],
-        "appFileAttachment": false,
+        "appFileAttachment": true,
         "appInfoUrl": "https://example.com/info",
         "appName": "Example LLMClient",
         "appPlaceholder": "Type your message here...",
@@ -97,6 +116,7 @@
       "code_review",
       "image_search"
     ],
+    "sharing": null,
     "vectorsearches": [
       "example_vectorsearch"
     ]

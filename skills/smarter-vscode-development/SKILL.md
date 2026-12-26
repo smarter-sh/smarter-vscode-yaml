@@ -1,9 +1,9 @@
 ---
 name: smarter-vscode-development
-description: Start here for any change to smarter-vscode-yaml, the Smarter Manifest VS Code extension (Marketplace id Querium.smarter-manifest) that validates, completes and applies Smarter's YAML manifests. Gives the non-negotiable rules, the architecture (src/core without VS Code, the VS Code layer, the bundled api contract, PyYAML parity), the patterns for adding a command, a setting, a validation rule or a cli api call, the known traps, and an index of the narrower skills to load for each kind of work.
+description: Start here for any change to smarter-vscode-yaml, the Smarter VS Code extension (Marketplace id Querium.smarter-manifest) that validates, completes and applies Smarter's YAML manifests, and has App Builder in the sidebar. Gives the non-negotiable rules, the architecture (src/core without VS Code, the VS Code layer, the bundled api contract, PyYAML parity), the patterns for adding a command, a setting, a validation rule or a cli api call, the known traps, and an index of the narrower skills to load for each kind of work.
 ---
 
-# Smarter Manifest Extension Development
+# Smarter Extension Development
 
 The extension is to Smarter manifests what Red Hat's YAML extension is to
 Kubernetes manifests, plus the `smarter` cli's commands: it validates a manifest
@@ -20,30 +20,33 @@ the same things in the browser.
 
 ## Repository map
 
-| Path                            | What lives there                                                                           |
-| ------------------------------- | ------------------------------------------------------------------------------------------ |
-| `src/extension.ts`              | `activate()`: creates the services and registers everything with VS Code                   |
-| `src/core/`                     | **No `vscode` import.** Everything that can be unit tested in Node (ADR-005)               |
-| `src/core/yamlDoc.ts`           | Parsing (PyYAML parity), offsets ↔ paths, the completion context                          |
-| `src/core/schema.ts`            | Navigating a kind's JSON Schema: `$ref`, `anyOf`, properties at a path, hover markdown     |
-| `src/core/validate.ts`          | `validateText()`: Ajv 2020 errors grouped into `Problem`s, unknown keys, quick fix data    |
-| `src/core/completion.ts`        | Key and value suggestions, as snippet text                                                 |
-| `src/core/schemaStore.ts`       | Schemas and examples: platform first, bundled fallback, caching (ADR-004)                  |
-| `src/core/api.ts`               | `SmarterApi`, the cli api client, typed by `src/contract/openapi.d.ts`                     |
-| `src/core/cliConfig.ts`         | Reads the smarter cli's api key from `~/.smarter/config.yaml`                              |
-| `src/core/docs.ts`              | Each kind's page on docs.smarter.sh                                                        |
-| `src/diagnostics.ts`            | The two diagnostic collections, debouncing, platform validation                            |
-| `src/providers.ts`              | Completion, hover, quick fix and code lens providers                                       |
-| `src/commands.ts`               | Every `smarter.*` command                                                                  |
-| `src/platform.ts`               | The platform url, api keys (SecretStorage, cli config), the status bar item                |
-| `src/settings.ts`, `log.ts`     | Settings, read fresh on every use, and the "Smarter" log output channel                    |
-| `src/contract/openapi.d.ts`     | **Generated** from `contract/openapi.json`. Never edit by hand                             |
-| `contract/`                     | **Copied** from the platform: `openapi.json`, `sam/<Kind>.schema.json` and `.example.json` |
-| `src/test/`, `src/integration/` | Unit tests (Node's test runner) and integration tests (inside VS Code)                     |
-| `scripts/sync-contracts.sh`     | Copies the platform's contract into `contract/`                                            |
-| `esbuild.mjs`                   | Bundles `src/extension.ts` into `dist/extension.js`                                        |
-| `docs/adr/`                     | The extension's architecture decision records                                              |
-| `skills/`                       | These skills (`.claude/skills` is a symlink to it)                                         |
+| Path                            | What lives there                                                                                               |
+| ------------------------------- | -------------------------------------------------------------------------------------------------------------- |
+| `src/extension.ts`              | `activate()`: creates the services and registers everything with VS Code                                       |
+| `src/core/`                     | **No `vscode` import.** Everything that can be unit tested in Node (ADR-005)                                   |
+| `src/core/yamlDoc.ts`           | Parsing (PyYAML parity), offsets ↔ paths, the completion context                                              |
+| `src/core/schema.ts`            | Navigating a kind's JSON Schema: `$ref`, `anyOf`, properties at a path, hover markdown                         |
+| `src/core/validate.ts`          | `validateText()`: Ajv 2020 errors grouped into `Problem`s, unknown keys, quick fix data                        |
+| `src/core/completion.ts`        | Key and value suggestions, as snippet text                                                                     |
+| `src/core/schemaStore.ts`       | Schemas and examples: platform first, bundled fallback, caching (ADR-004)                                      |
+| `src/core/api.ts`               | `SmarterApi`, the cli api client, typed by `src/contract/openapi.d.ts`                                         |
+| `src/core/cliConfig.ts`         | Reads the smarter cli's api key from `~/.smarter/config.yaml`                                                  |
+| `src/core/docs.ts`              | Each kind's page on docs.smarter.sh                                                                            |
+| `src/diagnostics.ts`            | The two diagnostic collections, debouncing, platform validation                                                |
+| `src/providers.ts`              | Completion, hover, quick fix and code lens providers                                                           |
+| `src/commands.ts`               | Every `smarter.*` command                                                                                      |
+| `src/platform.ts`               | The platform url, api keys (SecretStorage, cli config), the status bar item                                    |
+| `src/appBuilder/`               | App Builder's sidebar: the webview's provider, the chat's requests, the project's events, the folder (ADR-027) |
+| `src/core/appBuilder/`          | Its parts without `vscode`: the messages, the check of the chat's requests, SSE, the cli's output              |
+| `src/webview/`                  | The page in the webview: React, Smarter Chat. Its own `tsconfig.json`, bundled into `dist/webview/`            |
+| `src/settings.ts`, `log.ts`     | Settings, read fresh on every use, and the "Smarter" log output channel                                        |
+| `src/contract/openapi.d.ts`     | **Generated** from `contract/openapi.json`. Never edit by hand                                                 |
+| `contract/`                     | **Copied** from the platform: `openapi.json`, `sam/<Kind>.schema.json` and `.example.json`                     |
+| `src/test/`, `src/integration/` | Unit tests (Node's test runner) and integration tests (inside VS Code)                                         |
+| `scripts/sync-contracts.sh`     | Copies the platform's contract into `contract/`                                                                |
+| `esbuild.mjs`                   | Bundles `src/extension.ts` into `dist/extension.js`                                                            |
+| `docs/adr/`                     | The extension's architecture decision records                                                                  |
+| `skills/`                       | These skills (`.claude/skills` is a symlink to it)                                                             |
 
 The extension's user documentation is `README.md` (it is also the Marketplace
 page) and the platform's page
@@ -78,8 +81,10 @@ page) and the platform's page
    `unknown` until a guard (`isRecord()`) or a contract type narrows it. Types
    of api responses come from `openapi.d.ts`, never hand-written shapes
    (ADR-003, which follows the platform's ADR-031).
-9. **Every platform request has a timeout, and no automatic one prompts.**
-   Validation as you type must never wait on, or nag about, the network.
+9. **The webview never gets the api key, a Secret's value or the network** (ADR-027). It shows text
+   that an LLM wrote, so treat each message from it as if a script in that text had sent it.
+10. **Every platform request has a timeout, and no automatic one prompts.**
+    Validation as you type must never wait on, or nag about, the network.
 
 ## Architecture, and why
 
@@ -109,8 +114,8 @@ and add an ADR when you make a new decision of that size.
   and delete. There are no REST writes (ADR-008).
 - **Api keys** live in VS Code's SecretStorage, one per platform url, with the
   smarter cli's config file as the fallback. Never in settings (ADR-009).
-- **One bundle** (ADR-011): esbuild writes `dist/extension.js`, and the package
-  holds only it, `contract/sam/`, the icons, the walkthrough's pages and the
+- **Two bundles** (ADR-011, ADR-027): esbuild writes `dist/extension.js` and `dist/webview/`, and the package
+  holds only them, `contract/sam/`, the icons, the walkthrough's pages and the
   docs.
 
 ## Patterns

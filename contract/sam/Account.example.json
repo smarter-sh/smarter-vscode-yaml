@@ -19,13 +19,15 @@
       "companyName": "Example Company Inc.",
       "country": "US",
       "currency": "USD",
+      "hasStudents": false,
       "language": "en-US",
       "parent": null,
       "phoneNumber": "555-123-4567",
       "postalCode": "12345",
       "shareScope": null,
       "state": "EX",
-      "timezone": "America/New_York"
+      "timezone": "America/New_York",
+      "useSharedResources": true
     }
   }
 }

@@ -1,10 +1,12 @@
 /**
- * Smarter Manifest: a VS Code extension for Smarter's YAML manifests (SAM, the Smarter Application
- * Manifest). A YAML file whose apiVersion is smarter.sh/v1 is a manifest.
+ * Smarter: a VS Code extension for Smarter's YAML manifests (SAM, the Smarter Application Manifest), and
+ * for App Builder, which designs an app in a conversation. A YAML file whose apiVersion is smarter.sh/v1
+ * is a manifest.
  */
 import * as path from "path";
 import * as vscode from "vscode";
 
+import { AppBuilderView } from "./appBuilder/view";
 import { SchemaStore } from "./core/schemaStore";
 import { registerCommands } from "./commands";
 import { ManifestDiagnostics } from "./diagnostics";
@@ -30,9 +32,7 @@ export function activate(context: vscode.ExtensionContext): void {
   const version =
     (context.extension.packageJSON as { version?: string }).version ?? "0.0.0";
   const userAgent = `smarter-vscode-yaml/${version} vscode/${vscode.version}`;
-  log.info(
-    `Smarter Manifest ${version} is active. Platform: ${settings.rootUrl()}`,
-  );
+  log.info(`Smarter ${version} is active. Platform: ${settings.rootUrl()}`);
 
   const platform = new Platform(context, userAgent);
   const schemas = new SchemaStore({
@@ -66,6 +66,7 @@ export function activate(context: vscode.ExtensionContext): void {
     documents,
     resources,
     references,
+    new AppBuilderView(context, platform, documents),
     vscode.languages.registerDefinitionProvider(SELECTOR, references),
     vscode.languages.registerReferenceProvider(SELECTOR, references),
     vscode.languages.registerRenameProvider(SELECTOR, references),
