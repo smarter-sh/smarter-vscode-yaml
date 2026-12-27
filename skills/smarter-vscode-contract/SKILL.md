@@ -46,14 +46,14 @@ git diff --stat -- contract/ src/contract/
 git diff -- contract/sam/
 ```
 
-| Change                             | What to do here                                                                                                                             |
-| ---------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
-| A new kind                         | Its docs page in `src/core/docs.ts` (`PAGES`), and the kind list nowhere else: completion, New Manifest and validation read `contract/sam/` |
-| A removed or renamed kind          | `docs.ts`; a renamed kind is a breaking change for users' manifests, say so in the commit and the README                                    |
-| A changed schema or example        | Nothing, unless a test fails. Every example must still validate with no problem                                                             |
-| A new `enum` where there was prose | Nothing: completion and quick fixes pick it up                                                                                              |
-| A new or changed cli operation     | `npm run build` shows what no longer typechecks in `src/core/api.ts`. A new operation that users want becomes a method and a command        |
-| A changed error envelope           | `SmarterApi.post()`'s error handling, and its fake-fetch tests                                                                              |
+| Change                             | What to do here                                                                                                                                                                  |
+| ---------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| A new kind                         | Its docs page in `src/core/docs.ts` (`PAGES`), for a schema without `externalDocs`, and the kind list nowhere else: completion, New Manifest and validation read `contract/sam/` |
+| A removed or renamed kind          | `docs.ts`; a renamed kind is a breaking change for users' manifests, say so in the commit and the README                                                                         |
+| A changed schema or example        | Nothing, unless a test fails. Every example must still validate with no problem                                                                                                  |
+| A new `enum` where there was prose | Nothing: completion and quick fixes pick it up                                                                                                                                   |
+| A new or changed cli operation     | `npm run build` shows what no longer typechecks in `src/core/api.ts`. A new operation that users want becomes a method and a command                                             |
+| A changed error envelope           | `SmarterApi.post()`'s error handling, and its fake-fetch tests                                                                                                                   |
 
 Then run the corpus scan (`smarter-vscode-testing`): a schema change can make
 real manifests fail.

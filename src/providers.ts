@@ -176,7 +176,7 @@ export class HoverProvider implements vscode.HoverProvider {
 
     if (kind && target.path.length === 1 && target.path[0] === "kind") {
       const markdown = new vscode.MarkdownString(
-        kindMarkdown(kind, schema, docsUrl(kind)),
+        kindMarkdown(kind, schema, docsUrl(kind, schema)),
       );
       return new vscode.Hover(markdown, range);
     }
@@ -313,8 +313,9 @@ export class ManifestCodeLensProvider implements vscode.CodeLensProvider {
         lenses.push(
           new vscode.CodeLens(range, {
             title: `$(book) ${manifest.kind} docs`,
-            command: "vscode.open",
-            arguments: [vscode.Uri.parse(docsUrl(manifest.kind))],
+            command: "smarter.openDocs",
+            // the link is in the kind's schema, which is read when the lens is clicked, not to draw it.
+            arguments: [document.uri, manifest.kind],
           }),
         );
       }

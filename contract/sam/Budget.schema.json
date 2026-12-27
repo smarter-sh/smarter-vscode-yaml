@@ -1,7 +1,7 @@
 {
   "$defs": {
     "SAMBudgetMetadata": {
-      "description": "Smarter API Budget Manifest - Metadata class.",
+      "description": "The ``metadata`` of a Budget manifest: the budget's name, description, version, tags and annotations.\n\nA budget has no owner, so its ``name`` is unique on the whole platform, not only within an account. Applying a\nmanifest with the name of an existing budget changes that budget. Annotations appear in ``get`` and ``describe``,\nand ``get`` can filter by them.",
       "properties": {
         "annotations": {
           "anyOf": [
@@ -33,11 +33,11 @@
               "type": "null"
             }
           ],
-          "description": "The description for this resource. Be brief. Keep it under 255 characters.",
+          "description": "The purpose of the resource, in fewer than 255 characters.",
           "title": "Description"
         },
         "name": {
-          "description": "The camelCase name of the manifest resource",
+          "description": "The name of the resource, in snake case, e.g. support_bot. At most 50 characters.",
           "title": "Name",
           "type": "string"
         },
@@ -53,7 +53,7 @@
               "type": "null"
             }
           ],
-          "description": "The tags of the manifest. Used for generic resource categorization and search. Example: ['tag1', 'tag2']",
+          "description": "Labels for categorizing and finding resources. Example: ['support', 'english'].",
           "title": "Tags"
         },
         "version": {
@@ -65,7 +65,7 @@
               "type": "null"
             }
           ],
-          "description": "The semantic version of the manifest. Example: 0.1.0",
+          "description": "The author's own version of the manifest, as a semantic version, e.g. 0.1.0.",
           "title": "Version"
         }
       },
@@ -78,14 +78,14 @@
       "type": "object"
     },
     "SAMBudgetSpec": {
-      "description": "Smarter API Budget Manifest Budget.spec.",
+      "description": "The ``spec`` of a Budget manifest: the limits in ``config``, and the resources to which they apply.\n\n``resources`` is the complete list. ``apply`` attaches the budget to each resource in it, and detaches the budget\nfrom every other, which also unblocks those resources. A budget without resources is valid, and limits nothing until\nsome are added.",
       "properties": {
         "config": {
           "$ref": "#/$defs/SAMBudgetSpecConfig",
-          "description": "Budget.spec.config[object]. The limits of the Budget."
+          "description": "How much may be spent, in what time, and what happens when a limit is reached."
         },
         "resources": {
-          "description": "Budget.spec.resources[list]. The resources that the Budget is enforced on. Resources that are removed from the list are detached.",
+          "description": "The resources that the Budget is enforced on. Resources that are removed from the list are detached.",
           "items": {
             "$ref": "#/$defs/SAMBudgetSpecResource"
           },
@@ -101,7 +101,7 @@
       "type": "object"
     },
     "SAMBudgetSpecConfig": {
-      "description": "Smarter API Budget Manifest Budget.spec.config: the budget's limits.",
+      "description": "The terms of a budget: how much may be spent, in what time, and what happens when a limit is reached.\n\nAn allowance of $10 a month has a limit per billing period (``periodicLimit``). A project with a fixed price has a\nlimit in total (``absoluteLimit``). A budget can have both, for example $10 a month and no more than $100\naltogether. The limits apply separately to each resource in ``spec.resources``, and a limit of 0 means that there is\nnone.\n\n**Fields**\n\n- ``unit``: ``cost`` for limits in USD, or ``tokens`` for limits in LLM tokens.\n- ``period``: the billing period, ``hour``, ``day``, ``week`` or ``month``. Weeks begin on Monday.\n- ``duration``: the number of billing periods, counted from when the budget is attached, after which it no longer\n  applies.\n- ``action``: ``block`` refuses further charges to the resource at a limit, and ``warn`` only reports it.\n- ``warningThreshold``: the percentage of a limit at which Smarter sends a warning, once per billing period.\n- ``message``: the text that a person reads when the budget blocks their request. Without one, they read a\n  description of the limit that was reached.",
       "properties": {
         "absoluteLimit": {
           "anyOf": [
@@ -114,12 +114,12 @@
             }
           ],
           "default": "0",
-          "description": "Budget.spec.config.absoluteLimit: the most that may be spent in total, from when the budget is attached, in USD to the cent, or in tokens. 0 means no limit.",
+          "description": "The most that may be spent in total, from when the budget is attached, in USD to the cent, or in tokens. 0 means no limit.",
           "title": "Absolutelimit"
         },
         "action": {
           "default": "block",
-          "description": "Budget.spec.config.action: block further charges when a limit is reached, or only warn.",
+          "description": "What happens when a limit is reached: block refuses further charges, and warn only sends a warning.",
           "enum": [
             "block",
             "warn"
@@ -129,7 +129,7 @@
         },
         "duration": {
           "default": 0,
-          "description": "Budget.spec.config.duration: the billing periods, from when the budget is attached, after which it no longer applies. 0 means never.",
+          "description": "The billing periods, from when the budget is attached, after which it no longer applies. 0 means never.",
           "minimum": 0,
           "title": "Duration",
           "type": "integer"
@@ -145,12 +145,12 @@
             }
           ],
           "default": null,
-          "description": "Budget.spec.config.message: what people are told when the budget blocks their request. Defaults to a description of the limit that was reached.",
+          "description": "What people are told when the budget blocks their request. Defaults to a description of the limit that was reached.",
           "title": "Message"
         },
         "period": {
           "default": "month",
-          "description": "Budget.spec.config.period: the billing period of periodicLimit and duration.",
+          "description": "The length of a billing period, in which periodicLimit applies and duration is counted.",
           "enum": [
             "hour",
             "day",
@@ -171,12 +171,12 @@
             }
           ],
           "default": "0",
-          "description": "Budget.spec.config.periodicLimit: the most that may be spent in a billing period, in USD to the cent, or in tokens. 0 means no limit.",
+          "description": "The most that may be spent in a billing period, in USD to the cent, or in tokens. 0 means no limit.",
           "title": "Periodiclimit"
         },
         "unit": {
           "default": "cost",
-          "description": "Budget.spec.config.unit: what the limits measure: cost in USD, or total tokens.",
+          "description": "The unit of the limits: US dollars, or tokens.",
           "enum": [
             "cost",
             "tokens"
@@ -186,7 +186,7 @@
         },
         "warningThreshold": {
           "default": 80,
-          "description": "Budget.spec.config.warningThreshold: the percentage of a limit at which a warning is sent. 0 means never.",
+          "description": "The percentage of a limit at which a warning is sent. 0 means never.",
           "maximum": 100,
           "minimum": 0,
           "title": "Warningthreshold",
@@ -197,7 +197,7 @@
       "type": "object"
     },
     "SAMBudgetSpecResource": {
-      "description": "Smarter API Budget Manifest Budget.spec.resources[]: a resource that the budget is enforced on.\n\nEither kind and name, with an optional accountNumber, or a recordLocator.",
+      "description": "One entry of a Budget manifest's ``spec.resources``: a resource on which the budget is enforced.\n\nAn entry identifies the resource in one of two ways, never both:\n\n- **By kind and name**, with an optional ``accountNumber``, which defaults to the account of whoever applies the\n  manifest. The ``name`` of an Account is its account number, and that of a User is the username.\n- **By** ``recordLocator``, such as ``llmclient-rc2x``, which identifies any resource.\n\nA User entry limits what the person spends in that one account. ``apply`` fails if the resource does not exist.",
       "properties": {
         "accountNumber": {
           "anyOf": [
@@ -209,7 +209,7 @@
             }
           ],
           "default": null,
-          "description": "Budget.spec.resources.accountNumber: the account that the resource belongs to. Defaults to your own.",
+          "description": "The account that the resource belongs to. Defaults to your own.",
           "title": "Accountnumber"
         },
         "kind": {
@@ -218,8 +218,18 @@
               "enum": [
                 "Account",
                 "User",
+                "AuthToken",
+                "SmarterAuthToken",
                 "ApiConnection",
                 "SqlConnection",
+                "StaticPlugin",
+                "ApiPlugin",
+                "SkillPlugin",
+                "SqlPlugin",
+                "WebsearchPlugin",
+                "ImageSearchPlugin",
+                "FileLibraryPlugin",
+                "Plugin",
                 "LLMClient",
                 "LLMHost",
                 "LLMHostCompute",
@@ -227,15 +237,7 @@
                 "Orchestrator",
                 "Provider",
                 "Proxy",
-                "Vectorsearch",
-                "ApiPlugin",
-                "SkillPlugin",
-                "SqlPlugin",
-                "StaticPlugin",
-                "WebsearchPlugin",
-                "ImageSearchPlugin",
-                "FileLibraryPlugin",
-                "SmarterAuthToken"
+                "Vectorsearch"
               ],
               "type": "string"
             },
@@ -244,7 +246,7 @@
             }
           ],
           "default": null,
-          "description": "Budget.spec.resources.kind: the resource's manifest kind, e.g. LLMClient.",
+          "description": "The kind of the resource, e.g. LLMClient.",
           "title": "Kind"
         },
         "name": {
@@ -257,7 +259,7 @@
             }
           ],
           "default": null,
-          "description": "Budget.spec.resources.name: the resource's name. For an Account, its account number; for a User, the username.",
+          "description": "The resource's name. For an Account, its account number; for a User, the username.",
           "title": "Name"
         },
         "recordLocator": {
@@ -270,7 +272,7 @@
             }
           ],
           "default": null,
-          "description": "Budget.spec.resources.recordLocator: any resource's record locator, e.g. llmclient-rc2x, in place of kind and name.",
+          "description": "Any resource's record locator, e.g. llmclient-rc2x, in place of kind and name.",
           "title": "Recordlocator"
         }
       },
@@ -278,10 +280,10 @@
       "type": "object"
     },
     "SAMBudgetStatus": {
-      "description": "Smarter API Budget Manifest - Status class.\n\nRead only.",
+      "description": "The ``status`` of a Budget manifest: the budget compared with the actual spending of each of its resources.\n\n``describe`` returns it for an existing budget, and ``apply`` ignores it. ``resources`` contains only the resources\nwhose budgets the user may see, so two users can receive different lists for the same budget. A superuser receives\nall of them.",
       "properties": {
         "created": {
-          "description": "The date in which this resource was created. Read only.",
+          "description": "When the resource was created. Read only.",
           "format": "date-time",
           "title": "Created",
           "type": "string"
@@ -299,22 +301,22 @@
             }
           ],
           "default": null,
-          "description": "dependencies[List]: The resources that depend on this resource, and that must be deleted, or stop referring to it, before it can be deleted. Lists only the resources that you can read. Read only.",
+          "description": "The resources that refer to this one. It can't be deleted until each of them is deleted, or no longer refers to it. Lists only the resources that you can read. Read only.",
           "title": "Dependencies"
         },
         "modified": {
-          "description": "The date in which this resource was most recently changed. Read only.",
+          "description": "When the resource was last changed. Read only.",
           "format": "date-time",
           "title": "Modified",
           "type": "string"
         },
         "recordLocator": {
-          "description": "recordLocator[String]: An optional identifier used to locate the resource record associated with this manifest. Read only.",
+          "description": "The resource's unique identifier in Smarter's reports and logs. Read only.",
           "title": "Recordlocator",
           "type": "string"
         },
         "resources": {
-          "description": "Budget.status.resources: the budget versus the actual spending of each resource. Read only.",
+          "description": "The budget versus the actual spending of each resource. Read only.",
           "items": {
             "$ref": "#/$defs/SAMBudgetStatusResource"
           },
@@ -331,7 +333,7 @@
       "type": "object"
     },
     "SAMBudgetStatusResource": {
-      "description": "The budget versus the actual spending of one of the budget's resources.\n\nRead only.",
+      "description": "What one resource has spent against a budget, and whether the budget blocks it now.\n\n``describe`` returns one for each resource to which the budget is attached and that the user may see. The amounts\nare in the budget's ``unit``, USD or tokens, and are measured when the command runs.\n\n**Fields**\n\n- ``startDate``: when the budget was attached. Earlier spending does not count.\n- ``periodicActual`` and ``periodicPercent``: the spending in the current billing period, and its percentage of\n  ``periodicLimit``. The percentage is null if there is no such limit.\n- ``absoluteActual`` and ``absolutePercent``: the same for all spending since ``startDate``, against\n  ``absoluteLimit``.\n- ``expiresAt``: when the budget ceases to apply, or null if it has no ``duration``.\n- ``isLocked`` and ``lockReason``: whether the budget refuses further charges to the resource, and which limit was\n  reached.",
       "properties": {
         "absoluteActual": {
           "anyOf": [
@@ -342,7 +344,7 @@
               "type": "string"
             }
           ],
-          "description": "Budget.status.resources.absoluteActual: spending since startDate.",
+          "description": "What the resource has spent since startDate.",
           "title": "Absoluteactual"
         },
         "absolutePercent": {
@@ -355,7 +357,7 @@
             }
           ],
           "default": null,
-          "description": "Budget.status.resources.absolutePercent: absoluteActual, as a percentage of the limit.",
+          "description": "absoluteActual as a percentage of absoluteLimit.",
           "title": "Absolutepercent"
         },
         "expiresAt": {
@@ -369,16 +371,16 @@
             }
           ],
           "default": null,
-          "description": "Budget.status.resources.expiresAt: when the budget's duration ends.",
+          "description": "When the budget stops applying to the resource.",
           "title": "Expiresat"
         },
         "isActive": {
-          "description": "Budget.status.resources.isActive: whether the budget is enforced on it.",
+          "description": "Whether the budget is enforced on the resource.",
           "title": "Isactive",
           "type": "boolean"
         },
         "isLocked": {
-          "description": "Budget.status.resources.isLocked: whether the budget refuses further charges.",
+          "description": "Whether the budget blocks further charges by the resource.",
           "title": "Islocked",
           "type": "boolean"
         },
@@ -392,7 +394,7 @@
             }
           ],
           "default": null,
-          "description": "Budget.status.resources.lockReason: which limit was reached.",
+          "description": "The limit that was reached, if the resource is blocked.",
           "title": "Lockreason"
         },
         "periodicActual": {
@@ -404,7 +406,7 @@
               "type": "string"
             }
           ],
-          "description": "Budget.status.resources.periodicActual: spending this billing period.",
+          "description": "What the resource has spent in the current billing period.",
           "title": "Periodicactual"
         },
         "periodicPercent": {
@@ -417,16 +419,16 @@
             }
           ],
           "default": null,
-          "description": "Budget.status.resources.periodicPercent: periodicActual, as a percentage of the limit.",
+          "description": "periodicActual as a percentage of periodicLimit.",
           "title": "Periodicpercent"
         },
         "recordLocator": {
-          "description": "Budget.status.resources.recordLocator: the resource's record locator.",
+          "description": "The record locator of the resource, e.g. llmclient-rc2x.",
           "title": "Recordlocator",
           "type": "string"
         },
         "startDate": {
-          "description": "Budget.status.resources.startDate: when the budget was attached.",
+          "description": "When the budget was attached to the resource.",
           "format": "date-time",
           "title": "Startdate",
           "type": "string"
@@ -444,15 +446,15 @@
       "type": "object"
     },
     "SAMDependency": {
-      "description": "A resource that depends on the resource that a manifest describes.",
+      "description": "A reference to a dependent resource, in the ``status.dependencies`` of a manifest.\n\nA resource can't be deleted while other resources refer to it. ``status.dependencies`` lists them. For example, if\nthe LLMClient ``support_bot`` lists the Guardrail ``pii_redactor`` in its ``spec.guardrails``, then ``describe``\nreturns the Guardrail with the dependency ``{\"kind\": \"LLMClient\", \"name\": \"support_bot\"}``. To delete the Guardrail,\nfirst remove it from the LLMClient's manifest, or delete the LLMClient.\n\nThe list contains only the resources that the caller may read. A deletion can therefore fail although the list is\nempty, because a resource in another account refers to this one.\n\n**Fields**\n\n- ``kind``: the dependent resource's SAM kind.\n- ``name``: the dependent resource's name.",
       "properties": {
         "kind": {
-          "description": "kind[String]: The SAM kind of the resource that depends on this resource, e.g. LLMClient. Read only.",
+          "description": "The dependent resource's SAM kind, e.g. LLMClient. Read only.",
           "title": "Kind",
           "type": "string"
         },
         "name": {
-          "description": "name[String]: The name of the resource that depends on this resource. Read only.",
+          "description": "The dependent resource's name, e.g. support_bot. Read only.",
           "title": "Name",
           "type": "string"
         }
@@ -465,25 +467,29 @@
       "type": "object"
     }
   },
-  "description": "Smarter API Manifest - Budget.",
+  "description": "The manifest of a budget: how much may be spent, over what time, and by whom.\n\nA budget might be an allowance of $10 a month for each student of a course, a limit of $10,000 for a client's\nproject, or a rate limit of 50,000 tokens an hour for an application. It is a policy, not a pot of money: each\nperson or resource to which it applies has the whole limit to itself.\n\n``smarter apply`` creates or changes the budget that a manifest describes, which only a superuser may do. ``smarter\ndescribe`` returns its manifest, with what has been spent so far. For example:\n\n.. code-block:: yaml\n\n    apiVersion: smarter.sh/v1\n    kind: Budget\n    metadata:\n      name: biology_101_allowance\n      description: Each student may spend $10 a month.\n      version: 1.0.0\n    spec:\n      config:\n        unit: cost\n        period: month\n        periodicLimit: 10.00\n        action: block\n      resources:\n        - kind: User\n          name: student1\n\n**Fields**\n\n- ``metadata``: the budget's name, which is unique on the platform, and what the budget is for.\n- ``spec``: the limits, in ``config``, and the people and resources to which they apply, in ``resources``.\n- ``status``: what each of the resources has spent, and whether the budget blocks it now. It is read-only, and\n  ignored in a manifest that is applied.\n\nA user who isn't a superuser can describe only a budget that applies to them, or to something whose budgets they may\nsee.",
+  "externalDocs": {
+    "description": "The documentation of Budget.",
+    "url": "https://docs.smarter.sh/smarter-resources/smarter-budget.html"
+  },
   "properties": {
     "apiVersion": {
-      "description": "apiVersion[String]: Required. The API version of the AbstractSAMBase.",
+      "description": "The version of the manifest's format: smarter.sh/v1.",
       "title": "Apiversion",
       "type": "string"
     },
     "kind": {
-      "description": "kind[String]: Required. The kind of resource described by the manifest.",
+      "description": "The kind of resource that the manifest declares.",
       "title": "Kind",
       "type": "string"
     },
     "metadata": {
       "$ref": "#/$defs/SAMBudgetMetadata",
-      "description": "Budget.metadata[obj]: Required, the Budget metadata."
+      "description": "The name, description, version, tags and annotations of the Budget."
     },
     "spec": {
       "$ref": "#/$defs/SAMBudgetSpec",
-      "description": "Budget.spec[obj]: Required, the Budget specification."
+      "description": "The settings of the Budget."
     },
     "status": {
       "anyOf": [
@@ -495,7 +501,7 @@
         }
       ],
       "default": null,
-      "description": "Budget.status[obj]: Optional, Read-only. Stateful status information about the Budget."
+      "description": "What Smarter reports about the Budget. Read only: it is ignored when a manifest is applied."
     }
   },
   "required": [

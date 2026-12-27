@@ -505,14 +505,19 @@ export function registerCommands(deps: Deps): vscode.Disposable[] {
 
     vscode.commands.registerCommand(
       "smarter.openDocs",
-      async (uri?: vscode.Uri) => {
-        const document = await documentFor(uri);
-        const kind = document
-          ? parseManifests(document.getText()).find((m) => m.kind)?.kind
-          : undefined;
+      async (uri?: vscode.Uri, manifestKind?: unknown) => {
+        // a code lens passes its manifest's kind. A menu passes other arguments after the uri.
+        let kind = typeof manifestKind === "string" ? manifestKind : undefined;
+        if (!kind) {
+          const document = await documentFor(uri);
+          kind = document
+            ? parseManifests(document.getText()).find((m) => m.kind)?.kind
+            : undefined;
+        }
         const chosen = kind ?? (await pickKind("The kind to read about"));
-        if (chosen)
-          await vscode.env.openExternal(vscode.Uri.parse(docsUrl(chosen)));
+        if (!chosen) return;
+        const url = docsUrl(chosen, await schemas.schema(chosen));
+        await vscode.env.openExternal(vscode.Uri.parse(url));
       },
     ),
 

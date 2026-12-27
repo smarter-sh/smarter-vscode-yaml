@@ -1,15 +1,15 @@
 {
   "$defs": {
     "SAMDependency": {
-      "description": "A resource that depends on the resource that a manifest describes.",
+      "description": "A reference to a dependent resource, in the ``status.dependencies`` of a manifest.\n\nA resource can't be deleted while other resources refer to it. ``status.dependencies`` lists them. For example, if\nthe LLMClient ``support_bot`` lists the Guardrail ``pii_redactor`` in its ``spec.guardrails``, then ``describe``\nreturns the Guardrail with the dependency ``{\"kind\": \"LLMClient\", \"name\": \"support_bot\"}``. To delete the Guardrail,\nfirst remove it from the LLMClient's manifest, or delete the LLMClient.\n\nThe list contains only the resources that the caller may read. A deletion can therefore fail although the list is\nempty, because a resource in another account refers to this one.\n\n**Fields**\n\n- ``kind``: the dependent resource's SAM kind.\n- ``name``: the dependent resource's name.",
       "properties": {
         "kind": {
-          "description": "kind[String]: The SAM kind of the resource that depends on this resource, e.g. LLMClient. Read only.",
+          "description": "The dependent resource's SAM kind, e.g. LLMClient. Read only.",
           "title": "Kind",
           "type": "string"
         },
         "name": {
-          "description": "name[String]: The name of the resource that depends on this resource. Read only.",
+          "description": "The dependent resource's name, e.g. support_bot. Read only.",
           "title": "Name",
           "type": "string"
         }
@@ -22,16 +22,16 @@
       "type": "object"
     },
     "SAMUserAccountMembership": {
-      "description": "Smarter API User Manifest User.spec.accounts[]: the user's membership of one account.",
+      "description": "One entry of a User manifest's ``spec.accounts``: the person's membership of one account.\n\nA person can belong to several accounts, and have a different role in each. For example, an instructor administers\nthe accounts of the two class sections that she teaches, and is an ordinary member of the evening course in which\nshe is a student. Her manifest then has three entries.\n\n``apply`` creates each membership that is missing, and updates the others. Removing an entry from the manifest does\nnot end the membership, because that would delete every resource that the person owns in the account. An account may\nbe listed only once.",
       "properties": {
         "accountNumber": {
-          "description": "User.spec.accounts.accountNumber[str]. The number of an account that the User belongs to.",
+          "description": "The number of an account that the User belongs to.",
           "title": "Accountnumber",
           "type": "string"
         },
         "isAccountAdmin": {
           "default": false,
-          "description": "User.spec.accounts.isAccountAdmin[bool]. Optional. Whether the User administers this account, and only this one: manages every resource in it. Default: false.",
+          "description": "Whether the User administers this account, and only this one: manages every resource in it. Default: false.",
           "title": "Isaccountadmin",
           "type": "boolean"
         }
@@ -43,7 +43,7 @@
       "type": "object"
     },
     "SAMUserMetadata": {
-      "description": "Smarter API User Manifest - Metadata class.",
+      "description": "The ``metadata`` of a User manifest: the identity of the user that the manifest describes.\n\n``username`` is the name with which the person signs in. ``apply`` updates the user who has it, or creates them, and\nnever changes a username. The other commands receive only a name, which they compare with the username, so give\n``name`` and ``username`` the same value.\n\nA user has no description, version, tags or annotations of their own. Smarter stores these with each of the user's\nmemberships of an account.",
       "properties": {
         "annotations": {
           "anyOf": [
@@ -75,11 +75,11 @@
               "type": "null"
             }
           ],
-          "description": "The description for this resource. Be brief. Keep it under 255 characters.",
+          "description": "The purpose of the resource, in fewer than 255 characters.",
           "title": "Description"
         },
         "name": {
-          "description": "The camelCase name of the manifest resource",
+          "description": "The name of the resource, in snake case, e.g. support_bot. At most 50 characters.",
           "title": "Name",
           "type": "string"
         },
@@ -95,11 +95,11 @@
               "type": "null"
             }
           ],
-          "description": "The tags of the manifest. Used for generic resource categorization and search. Example: ['tag1', 'tag2']",
+          "description": "Labels for categorizing and finding resources. Example: ['support', 'english'].",
           "title": "Tags"
         },
         "username": {
-          "description": "User.metadata.username[str]. Required. The Django username of the user.",
+          "description": "The username with which the person signs in.",
           "title": "Username",
           "type": "string"
         },
@@ -112,7 +112,7 @@
               "type": "null"
             }
           ],
-          "description": "The semantic version of the manifest. Example: 0.1.0",
+          "description": "The author's own version of the manifest, as a semantic version, e.g. 0.1.0.",
           "title": "Version"
         }
       },
@@ -126,7 +126,7 @@
       "type": "object"
     },
     "SAMUserSpec": {
-      "description": "Smarter API User Manifest User.spec.",
+      "description": "The ``spec`` of a User manifest: who the person is, and to which accounts they belong.\n\n``config`` is required, and describes the person. ``accounts`` is optional: without it, the user becomes a member of\nthe account of whoever applies the manifest.\n\n``describe`` includes ``accounts`` only for a superuser, so that the administrators of one account cannot see to\nwhich others a user belongs.",
       "properties": {
         "accounts": {
           "anyOf": [
@@ -141,12 +141,12 @@
             }
           ],
           "default": null,
-          "description": "User.spec.accounts[list]. Optional. The accounts that the User belongs to, e.g. the departments of an organization, each with whether the user administers it. Omitted, the user belongs to the account of whoever applies the manifest. Apply adds each membership that is missing and updates the others, but never removes one, which would delete every resource that the user owns in that account. A superuser may list any account; anyone else only accounts that they administer.",
+          "description": "The accounts that the User belongs to, e.g. the departments of an organization, each with whether the user administers it. Omitted, the user belongs to the account of whoever applies the manifest. Apply adds each membership that is missing and updates the others, but never removes one, which would delete every resource that the user owns in that account. A superuser may list any account; anyone else only accounts that they administer.",
           "title": "Accounts"
         },
         "config": {
           "$ref": "#/$defs/SAMUserSpecConfig",
-          "description": "User.spec.config[object]. The configuration for the User."
+          "description": "The person's name, email address, status and password."
         }
       },
       "required": [
@@ -156,10 +156,10 @@
       "type": "object"
     },
     "SAMUserSpecConfig": {
-      "description": "Smarter API User Manifest User.spec.config.",
+      "description": "The ``spec.config`` of a User manifest: the person's name, email address, status and password.\n\n``apply`` copies these values onto the user, so a value that the manifest omits is replaced by its default.\n\n- ``isActive``: whether the user may sign in. The ``deploy`` and ``undeploy`` commands set the same value.\n- ``isStaff``: whether the user has access to the Django admin site, and administers every account to which they\n  belong. To give someone authority over one account only, use ``isAccountAdmin`` in ``spec.accounts``.\n- ``passwordSecret``: the name of a Secret whose value becomes the user's password each time the manifest is\n  applied. Omit it to leave the password unchanged. ``describe`` always returns null, and never shows which Secret\n  was used.",
       "properties": {
         "email": {
-          "description": "User.spec.configuration.email[str]. The email address of the User.",
+          "description": "The person's email address.",
           "title": "Email",
           "type": "string"
         },
@@ -173,11 +173,11 @@
             }
           ],
           "default": null,
-          "description": "User.spec.configuration.firstName[str]. Optional. The first name of the User.",
+          "description": "The person's first name.",
           "title": "Firstname"
         },
         "isActive": {
-          "description": "User.spec.configuration.isActive[bool]. Designates whether this User should be treated as active.",
+          "description": "Whether the person can sign in.",
           "title": "Isactive",
           "type": "boolean"
         },
@@ -191,7 +191,7 @@
             }
           ],
           "default": false,
-          "description": "User.spec.configuration.isStaff[bool]. Optional. Designates whether the User has admin permissions.",
+          "description": "Whether the person can use the Django admin site, and administers every account to which they belong.",
           "title": "Isstaff"
         },
         "lastName": {
@@ -204,7 +204,7 @@
             }
           ],
           "default": null,
-          "description": "User.spec.configuration.lastName[str]. Optional. The last name of the User.",
+          "description": "The person's last name.",
           "title": "Lastname"
         },
         "passwordSecret": {
@@ -217,7 +217,7 @@
             }
           ],
           "default": null,
-          "description": "User.spec.configuration.passwordSecret[str]. Optional. The name of a Secret whose value becomes the User's password, each time the manifest is applied, e.g. the published password of a demonstration user. A manifest never holds a password itself. Only a superuser may set it.",
+          "description": "The name of a Secret whose value becomes the User's password, each time the manifest is applied, e.g. the published password of a demonstration user. A manifest never holds a password itself. Only a superuser may set it.",
           "title": "Passwordsecret"
         }
       },
@@ -229,15 +229,15 @@
       "type": "object"
     },
     "SAMUserStatus": {
-      "description": "Smarter API User Manifest - Status class.",
+      "description": "The ``status`` of a User manifest: facts about the user that a manifest cannot set.\n\n``describe`` returns it for an existing user, and ``apply`` ignores it.\n\n**Fields**\n\n- ``account_number``: the number of an account to which the user belongs. A user may belong to several, all of which\n  a superuser sees in ``spec.accounts``.\n- ``username``: the username of the user that the manifest describes.\n- ``created``: the date and time at which the user joined the platform.\n- ``modified``: the user's last sign-in, or the same as ``created`` if they have never signed in.",
       "properties": {
         "account_number": {
-          "description": "User.status.account_number: The account owner of this User. Read only.",
+          "description": "The number of an account to which the user belongs. Read only.",
           "title": "Account Number",
           "type": "string"
         },
         "created": {
-          "description": "The date in which this resource was created. Read only.",
+          "description": "When the resource was created. Read only.",
           "format": "date-time",
           "title": "Created",
           "type": "string"
@@ -255,22 +255,22 @@
             }
           ],
           "default": null,
-          "description": "dependencies[List]: The resources that depend on this resource, and that must be deleted, or stop referring to it, before it can be deleted. Lists only the resources that you can read. Read only.",
+          "description": "The resources that refer to this one. It can't be deleted until each of them is deleted, or no longer refers to it. Lists only the resources that you can read. Read only.",
           "title": "Dependencies"
         },
         "modified": {
-          "description": "The date in which this resource was most recently changed. Read only.",
+          "description": "When the resource was last changed. Read only.",
           "format": "date-time",
           "title": "Modified",
           "type": "string"
         },
         "recordLocator": {
-          "description": "recordLocator[String]: An optional identifier used to locate the resource record associated with this manifest. Read only.",
+          "description": "The resource's unique identifier in Smarter's reports and logs. Read only.",
           "title": "Recordlocator",
           "type": "string"
         },
         "username": {
-          "description": "User.status.account_number: The Smarter user who created this User. Read only.",
+          "description": "The username with which the user signs in. Read only.",
           "title": "Username",
           "type": "string"
         }
@@ -286,25 +286,29 @@
       "type": "object"
     }
   },
-  "description": "Smarter API Manifest - User.",
+  "description": "The manifest of a user: a person who can sign in to Smarter, and the accounts to which they belong.\n\nA person has one user on a platform, however many groups they belong to. An instructor who teaches two class\nsections has one User manifest, which lists the accounts of both sections.\n\n``smarter apply`` creates or changes the user that a manifest describes, which only a superuser may do, and\n``smarter describe`` returns the manifest of an existing user. For example:\n\n.. code-block:: yaml\n\n    apiVersion: smarter.sh/v1\n    kind: User\n    metadata:\n      name: maria\n      username: maria\n      description: Teaches Biology 101\n      version: 1.0.0\n    spec:\n      config:\n        firstName: Maria\n        lastName: Example\n        email: maria@example.com\n        isActive: true\n      accounts:\n        - accountNumber: \"1234-5678-9012\"\n          isAccountAdmin: true\n\n**Fields**\n\n- ``metadata``: the username, and a description of the person's role.\n- ``spec``: the person's name, email address and permissions, in ``config``, and the accounts to which they belong,\n  in ``accounts``.\n- ``status``: what Smarter reports about the user, such as when they joined. It is read-only, and ignored in a\n  manifest that is applied.\n\nA manifest never contains a password. ``spec.config.passwordSecret`` can name a Secret that contains one.",
+  "externalDocs": {
+    "description": "The documentation of User.",
+    "url": "https://docs.smarter.sh/smarter-resources/smarter-account.html"
+  },
   "properties": {
     "apiVersion": {
-      "description": "apiVersion[String]: Required. The API version of the AbstractSAMBase.",
+      "description": "The version of the manifest's format: smarter.sh/v1.",
       "title": "Apiversion",
       "type": "string"
     },
     "kind": {
-      "description": "kind[String]: Required. The kind of resource described by the manifest.",
+      "description": "The kind of resource that the manifest declares.",
       "title": "Kind",
       "type": "string"
     },
     "metadata": {
       "$ref": "#/$defs/SAMUserMetadata",
-      "description": "User.metadata[obj]: Required, the User metadata."
+      "description": "The name, description, version, tags and annotations of the User."
     },
     "spec": {
       "$ref": "#/$defs/SAMUserSpec",
-      "description": "User.spec[obj]: Required, the User specification."
+      "description": "The settings of the User."
     },
     "status": {
       "anyOf": [
@@ -316,7 +320,7 @@
         }
       ],
       "default": null,
-      "description": "User.status[obj]: Optional, Read-only. Stateful status information about the User."
+      "description": "What Smarter reports about the User. Read only: it is ignored when a manifest is applied."
     }
   },
   "required": [

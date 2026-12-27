@@ -24,14 +24,14 @@ the same things in the browser.
 | ------------------------------- | -------------------------------------------------------------------------------------------------------------- |
 | `src/extension.ts`              | `activate()`: creates the services and registers everything with VS Code                                       |
 | `src/core/`                     | **No `vscode` import.** Everything that can be unit tested in Node (ADR-005)                                   |
-| `src/core/yamlDoc.ts`           | Parsing (PyYAML parity), offsets ↔ paths, the completion context                                              |
+| `src/core/yamlDoc.ts`           | Parsing (PyYAML parity), offsets ↔ paths, the completion context                                               |
 | `src/core/schema.ts`            | Navigating a kind's JSON Schema: `$ref`, `anyOf`, properties at a path, hover markdown                         |
 | `src/core/validate.ts`          | `validateText()`: Ajv 2020 errors grouped into `Problem`s, unknown keys, quick fix data                        |
 | `src/core/completion.ts`        | Key and value suggestions, as snippet text                                                                     |
 | `src/core/schemaStore.ts`       | Schemas and examples: platform first, bundled fallback, caching (ADR-004)                                      |
 | `src/core/api.ts`               | `SmarterApi`, the cli api client, typed by `src/contract/openapi.d.ts`                                         |
 | `src/core/cliConfig.ts`         | Reads the smarter cli's api key from `~/.smarter/config.yaml`                                                  |
-| `src/core/docs.ts`              | Each kind's page on docs.smarter.sh                                                                            |
+| `src/core/docs.ts`              | Each kind's page on docs.smarter.sh: its schema's `externalDocs`, else the `PAGES` table                       |
 | `src/diagnostics.ts`            | The two diagnostic collections, debouncing, platform validation                                                |
 | `src/providers.ts`              | Completion, hover, quick fix and code lens providers                                                           |
 | `src/commands.ts`               | Every `smarter.*` command                                                                                      |

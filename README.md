@@ -4,7 +4,7 @@
 [![VS Marketplace](https://vsmarketplacebadges.dev/version-short/Querium.smarter-manifest.svg)](https://marketplace.visualstudio.com/items?itemName=Querium.smarter-manifest)
 [![Installs](https://vsmarketplacebadges.dev/installs-short/Querium.smarter-manifest.svg)](https://marketplace.visualstudio.com/items?itemName=Querium.smarter-manifest)
 [![Latest Release](https://img.shields.io/github/v/release/smarter-sh/smarter-vscode-yaml?label=release)](https://github.com/smarter-sh/smarter-vscode-yaml/releases)
-[![Docs](https://img.shields.io/badge/Read%20the%20Docs-smarter.sh-blue?logo=readthedocs)](https://docs.smarter.sh/en/latest/smarter-framework/vs-code-extension.html)
+[![Docs](https://img.shields.io/badge/Read%20the%20Docs-smarter.sh-blue?logo=readthedocs)](https://docs.smarter.sh/smarter-framework/vs-code-extension.html)
 [![Website](https://img.shields.io/badge/official%20web%20site-smarter.sh-blue?logo=google-chrome)](https://smarter.sh)
 [![License: GNU AGPL v3](https://img.shields.io/badge/License-AGPL_v3-blue.svg)](https://www.gnu.org/licenses/agpl-3.0)
 [![Slack](https://img.shields.io/badge/Slack-The%20Smarter%20Project-4A154B?logo=slack&logoColor=white)](https://join.slack.com/t/thesmarterproject/shared_invite/zt-4f0t6v46q-e2c5Of4hS4fBr_XwfQARCw)
@@ -29,7 +29,7 @@ spec:
 
 Describe the AI app that you want, and App Builder designs it with you and writes its manifests. It is in the right sidebar: run **Smarter: Open App Builder**. Your apps are the same ones as in the web console, so a conversation that you start in one goes on in the other.
 
-- **Connect a folder** to have the app's files on your computer. What App Builder writes appears there, and what you change reaches App Builder. This needs the [smarter cli](https://docs.smarter.sh/en/latest/smarter-framework/smarter-cli.html). App Builder runs a command there only if a rule in the folder's `.claude/settings.local.json` allows it, or you do in the conversation.
+- **Connect a folder** to have the app's files on your computer. What App Builder writes appears there, and what you change reaches App Builder. This needs the [smarter cli](https://docs.smarter.sh/smarter-framework/smarter-cli.html). App Builder runs a command there only if a rule in the folder's `.claude/settings.local.json` allows it, or you do in the conversation.
 - **Follow the work**: the plan of App Builder's team and how far it is, the app's design document, and each manifest's state on the platform.
 - **Apply** the app's manifests to your platform, after you confirm.
 - **Enter a Secret** that the app needs in an input box. It goes to your platform encrypted, and App Builder never sees it.

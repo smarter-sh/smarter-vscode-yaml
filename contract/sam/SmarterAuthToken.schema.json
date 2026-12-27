@@ -1,28 +1,7 @@
 {
   "$defs": {
-    "SAMDependency": {
-      "description": "A resource that depends on the resource that a manifest describes.",
-      "properties": {
-        "kind": {
-          "description": "kind[String]: The SAM kind of the resource that depends on this resource, e.g. LLMClient. Read only.",
-          "title": "Kind",
-          "type": "string"
-        },
-        "name": {
-          "description": "name[String]: The name of the resource that depends on this resource. Read only.",
-          "title": "Name",
-          "type": "string"
-        }
-      },
-      "required": [
-        "kind",
-        "name"
-      ],
-      "title": "SAMDependency",
-      "type": "object"
-    },
-    "SAMSmarterAuthTokenMetadata": {
-      "description": "Smarter API SmarterAuthToken Manifest - Metadata class.",
+    "SAMAuthTokenMetadata": {
+      "description": "The ``metadata`` of an API key's manifest: its name, and what the key is for.\n\nA good name says which program has the key, such as ``website_chat`` or ``nightly_backup``, because the token itself\ncan't be shown again. Together with the owner's username, the name identifies the key: applying a manifest with a\nname that the owner already uses changes that key, and applying one with a new name creates another.\n\n**Fields**\n\n- ``name``: in snake case.\n- ``description``: what the key is for.\n- ``version``: the author's own version of the manifest, e.g. ``1.0.0``.\n- ``tags`` and ``annotations``: for organizing keys, for example by team or client.",
       "properties": {
         "annotations": {
           "anyOf": [
@@ -54,11 +33,11 @@
               "type": "null"
             }
           ],
-          "description": "The description for this resource. Be brief. Keep it under 255 characters.",
+          "description": "The purpose of the resource, in fewer than 255 characters.",
           "title": "Description"
         },
         "name": {
-          "description": "The camelCase name of the manifest resource",
+          "description": "The name of the resource, in snake case, e.g. support_bot. At most 50 characters.",
           "title": "Name",
           "type": "string"
         },
@@ -74,7 +53,7 @@
               "type": "null"
             }
           ],
-          "description": "The tags of the manifest. Used for generic resource categorization and search. Example: ['tag1', 'tag2']",
+          "description": "Labels for categorizing and finding resources. Example: ['support', 'english'].",
           "title": "Tags"
         },
         "version": {
@@ -86,7 +65,7 @@
               "type": "null"
             }
           ],
-          "description": "The semantic version of the manifest. Example: 0.1.0",
+          "description": "The author's own version of the manifest, as a semantic version, e.g. 0.1.0.",
           "title": "Version"
         }
       },
@@ -95,28 +74,28 @@
         "description",
         "version"
       ],
-      "title": "SAMSmarterAuthTokenMetadata",
+      "title": "SAMAuthTokenMetadata",
       "type": "object"
     },
-    "SAMSmarterAuthTokenSpec": {
-      "description": "Smarter API SmarterAuthToken Manifest SmarterAuthToken.spec.",
+    "SAMAuthTokenSpec": {
+      "description": "The ``spec`` of an API key's manifest: how the author wants the key to be set up.\n\nIt has one section, ``config``, with the key's owner, whether the key is active, and the networks from which it may\nbe used. ``smarter apply`` changes the key to match it, and ``smarter describe`` returns the key's current settings\nin the same form.\n\nA key can't be shared, so its spec has no ``sharing`` field. Everyone who needs access to Smarter has a key of their\nown.",
       "properties": {
         "config": {
-          "$ref": "#/$defs/SAMSmarterAuthTokenSpecConfig",
-          "description": "SmarterAuthToken.spec.config[object]. The configuration for the SmarterAuthToken."
+          "$ref": "#/$defs/SAMAuthTokenSpecConfig",
+          "description": "The owner of the API key, whether it works, and the networks from which it can be used."
         }
       },
       "required": [
         "config"
       ],
-      "title": "SAMSmarterAuthTokenSpec",
+      "title": "SAMAuthTokenSpec",
       "type": "object"
     },
-    "SAMSmarterAuthTokenSpecConfig": {
-      "description": "Smarter API SmarterAuthToken Manifest SmarterAuthToken.spec.config.",
+    "SAMAuthTokenSpecConfig": {
+      "description": "The settings of an API key: who owns it, whether it works, and from which networks.\n\nThe key acts as its owner, with the owner's permissions. Users can manage their own keys, and an account's\nadministrator can also manage those of the account's other users.\n\n**Fields**\n\n- ``username``: the owner's Smarter username.\n- ``isActive``: whether requests with the key are accepted. The default is false, so a manifest that omits it\n  creates a key that doesn't work yet, or turns an existing one off. In an account for students, activating a key\n  deletes the student's other keys in that account.\n- ``allowedNetworks``: the networks from which the key may be used, such as ``203.0.113.0/24``. A single address is\n  accepted, and becomes a network of one address. If the list is empty or omitted, the key may be used from\n  anywhere.",
       "properties": {
         "allowedNetworks": {
-          "description": "SmarterAuthToken.spec.configuration.allowedNetworks[list]. Optional. The networks, as CIDR ranges such as 203.0.113.0/24 or 2001:db8::/32, that the key may be used from. A request from any other address is refused with 403. Empty for anywhere.",
+          "description": "The networks, as CIDR ranges such as 203.0.113.0/24 or 2001:db8::/32, that the key may be used from. A request from any other address is refused with 403. Empty for anywhere.",
           "examples": [
             [
               "203.0.113.0/24",
@@ -131,12 +110,12 @@
         },
         "isActive": {
           "default": false,
-          "description": "SmarterAuthToken.spec.configuration.isActive[bool]. Required. Whether the SmarterAuthToken is activated.",
+          "description": "Whether the API key works. A request with an inactive key is refused.",
           "title": "Isactive",
           "type": "boolean"
         },
         "username": {
-          "description": "SmarterAuthToken.spec.configuration.username[str]. The Smarter username to which this SmarterAuthToken is attached.",
+          "description": "The username of the key's owner. The key acts with the owner's permissions.",
           "title": "Username",
           "type": "string"
         }
@@ -144,14 +123,14 @@
       "required": [
         "username"
       ],
-      "title": "SAMSmarterAuthTokenSpecConfig",
+      "title": "SAMAuthTokenSpecConfig",
       "type": "object"
     },
-    "SAMSmarterAuthTokenStatus": {
-      "description": "Smarter API SmarterAuthToken Manifest - Status class.",
+    "SAMAuthTokenStatus": {
+      "description": "What Smarter reports about an API key: when it was created, changed and last used.\n\n``smarter describe`` returns it in the manifest of the key. It is read-only: a status in a manifest that is applied\nis ignored.\n\n**Fields**\n\n- ``lastUsedAt``: when the key last authenticated a request, to within a minute, or null if it never did. A key that\n  wasn't used for months can probably be deleted.\n- ``recordLocator``: identifies the key in Smarter's reports, budgets and journal. It contains the key's public id,\n  not its token.\n- ``created`` and ``modified``: when the key was created, and when it last changed.\n- ``dependencies``: the LLMClients that list the key, which must be changed or deleted before the key can be.",
       "properties": {
         "created": {
-          "description": "The date in which this resource was created. Read only.",
+          "description": "When the resource was created. Read only.",
           "format": "date-time",
           "title": "Created",
           "type": "string"
@@ -169,7 +148,7 @@
             }
           ],
           "default": null,
-          "description": "dependencies[List]: The resources that depend on this resource, and that must be deleted, or stop referring to it, before it can be deleted. Lists only the resources that you can read. Read only.",
+          "description": "The resources that refer to this one. It can't be deleted until each of them is deleted, or no longer refers to it. Lists only the resources that you can read. Read only.",
           "title": "Dependencies"
         },
         "lastUsedAt": {
@@ -183,17 +162,17 @@
             }
           ],
           "default": null,
-          "description": "SmarterAuthToken.status.modified: The date in which this SmarterAuthToken was most recently used for authentication. Read only.",
+          "description": "When the API key was last used. Read only.",
           "title": "Lastusedat"
         },
         "modified": {
-          "description": "The date in which this resource was most recently changed. Read only.",
+          "description": "When the resource was last changed. Read only.",
           "format": "date-time",
           "title": "Modified",
           "type": "string"
         },
         "recordLocator": {
-          "description": "recordLocator[String]: An optional identifier used to locate the resource record associated with this manifest. Read only.",
+          "description": "The resource's unique identifier in Smarter's reports and logs. Read only.",
           "title": "Recordlocator",
           "type": "string"
         }
@@ -203,41 +182,67 @@
         "created",
         "modified"
       ],
-      "title": "SAMSmarterAuthTokenStatus",
+      "title": "SAMAuthTokenStatus",
+      "type": "object"
+    },
+    "SAMDependency": {
+      "description": "A reference to a dependent resource, in the ``status.dependencies`` of a manifest.\n\nA resource can't be deleted while other resources refer to it. ``status.dependencies`` lists them. For example, if\nthe LLMClient ``support_bot`` lists the Guardrail ``pii_redactor`` in its ``spec.guardrails``, then ``describe``\nreturns the Guardrail with the dependency ``{\"kind\": \"LLMClient\", \"name\": \"support_bot\"}``. To delete the Guardrail,\nfirst remove it from the LLMClient's manifest, or delete the LLMClient.\n\nThe list contains only the resources that the caller may read. A deletion can therefore fail although the list is\nempty, because a resource in another account refers to this one.\n\n**Fields**\n\n- ``kind``: the dependent resource's SAM kind.\n- ``name``: the dependent resource's name.",
+      "properties": {
+        "kind": {
+          "description": "The dependent resource's SAM kind, e.g. LLMClient. Read only.",
+          "title": "Kind",
+          "type": "string"
+        },
+        "name": {
+          "description": "The dependent resource's name, e.g. support_bot. Read only.",
+          "title": "Name",
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind",
+        "name"
+      ],
+      "title": "SAMDependency",
       "type": "object"
     }
   },
-  "description": "Smarter API Manifest - SmarterAuthToken.",
+  "deprecated": true,
+  "description": "The manifest of an API key, under the former name of its kind, ``SmarterAuthToken``.\n\n.. deprecated:: 1.15.0\n    Deprecated on 2027-01-01. Maintenance of this kind stops on that date, and it is planned to be removed on\n    2028-01-01. Use the kind ``AuthToken`` instead.\n\nThe two kinds have the same fields and declare the same resource. To migrate a manifest, change its ``kind`` to\n``AuthToken``. The API keys themselves don't change.",
+  "externalDocs": {
+    "description": "The documentation of SmarterAuthToken.",
+    "url": "https://docs.smarter.sh/smarter-resources/smarter-authtoken.html"
+  },
   "properties": {
     "apiVersion": {
-      "description": "apiVersion[String]: Required. The API version of the AbstractSAMBase.",
+      "description": "The version of the manifest's format: smarter.sh/v1.",
       "title": "Apiversion",
       "type": "string"
     },
     "kind": {
-      "description": "kind[String]: Required. The kind of resource described by the manifest.",
+      "description": "The kind of resource that the manifest declares.",
       "title": "Kind",
       "type": "string"
     },
     "metadata": {
-      "$ref": "#/$defs/SAMSmarterAuthTokenMetadata",
-      "description": "SmarterAuthToken.metadata[obj]: Required, the SmarterAuthToken metadata."
+      "$ref": "#/$defs/SAMAuthTokenMetadata",
+      "description": "The name, description, version, tags and annotations of the AuthToken."
     },
     "spec": {
-      "$ref": "#/$defs/SAMSmarterAuthTokenSpec",
-      "description": "SmarterAuthToken.spec[obj]: Required, the SmarterAuthToken specification."
+      "$ref": "#/$defs/SAMAuthTokenSpec",
+      "description": "The settings of the AuthToken."
     },
     "status": {
       "anyOf": [
         {
-          "$ref": "#/$defs/SAMSmarterAuthTokenStatus"
+          "$ref": "#/$defs/SAMAuthTokenStatus"
         },
         {
           "type": "null"
         }
       ],
       "default": null,
-      "description": "SmarterAuthToken.status[obj]: Optional, Read-only. Stateful status information about the SmarterAuthToken."
+      "description": "What Smarter reports about the AuthToken. Read only: it is ignored when a manifest is applied."
     }
   },
   "required": [
