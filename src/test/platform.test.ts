@@ -6,10 +6,10 @@ import { describe, it } from "node:test";
 
 import { SmarterApi, SmarterApiError } from "../core/api";
 import { cliEnvironment, readCliApiKey } from "../core/cliConfig";
-import { docsUrl } from "../core/docs";
+import { DOCS_ROOT, docsUrl } from "../core/docs";
 import { SchemaStore } from "../core/schemaStore";
 import { closest } from "../core/strings";
-import { KINDS, SAM_DIR } from "./helpers";
+import { KINDS, SAM_DIR, schemaOf } from "./helpers";
 
 type Call = { url: string; init: RequestInit };
 
@@ -261,12 +261,28 @@ describe("helpers", () => {
 
   it("links every kind to a documentation page", () => {
     for (const kind of KINDS)
-      assert.match(
-        docsUrl(kind),
-        /\/smarter-resources\/smarter-[\w-]+\.html$/,
-        kind,
-      );
+      // without a schema, the page is the one that the kind's bundled schema names.
+      assert.equal(docsUrl(kind), docsUrl(kind, schemaOf(kind)), kind);
     assert.match(docsUrl("Unknown"), /search\.html\?q=Unknown$/);
+  });
+
+  it("prefers the documentation link of the kind's schema", () => {
+    const url = `${DOCS_ROOT}/smarter-resources/a-newer-page.html`;
+    const description = "The documentation of Plugin.";
+    assert.equal(
+      docsUrl("Plugin", { externalDocs: { description, url } }),
+      url,
+    );
+    // a schema of an older platform has no link, and only a page of the documentation is opened.
+    const page = docsUrl("Plugin");
+    assert.equal(docsUrl("Plugin", { type: "object" }), page);
+    for (const other of [
+      "https://example.com/plugin.html",
+      "https://docs.smarter.sh.example.com/plugin.html",
+      "command:workbench.action.quit",
+      7,
+    ])
+      assert.equal(docsUrl("Plugin", { externalDocs: { url: other } }), page);
   });
 });
 

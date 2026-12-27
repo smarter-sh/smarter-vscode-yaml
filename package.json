@@ -439,7 +439,7 @@
           "type": "string",
           "default": "smarter",
           "scope": "machine",
-          "markdownDescription": "The path of the [smarter cli](https://docs.smarter.sh/en/latest/smarter-framework/smarter-cli.html), with which App Builder connects a folder. By default, the `smarter` that your `PATH` has."
+          "markdownDescription": "The path of the [smarter cli](https://docs.smarter.sh/smarter-framework/smarter-cli.html), with which App Builder connects a folder. By default, the `smarter` that your `PATH` has."
         }
       }
     },

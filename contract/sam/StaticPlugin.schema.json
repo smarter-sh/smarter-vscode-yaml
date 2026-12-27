@@ -1,0 +1,340 @@
+{
+  "$defs": {
+    "SAMDependency": {
+      "description": "A reference to a dependent resource, in the ``status.dependencies`` of a manifest.\n\nA resource can't be deleted while other resources refer to it. ``status.dependencies`` lists them. For example, if\nthe LLMClient ``support_bot`` lists the Guardrail ``pii_redactor`` in its ``spec.guardrails``, then ``describe``\nreturns the Guardrail with the dependency ``{\"kind\": \"LLMClient\", \"name\": \"support_bot\"}``. To delete the Guardrail,\nfirst remove it from the LLMClient's manifest, or delete the LLMClient.\n\nThe list contains only the resources that the caller may read. A deletion can therefore fail although the list is\nempty, because a resource in another account refers to this one.\n\n**Fields**\n\n- ``kind``: the dependent resource's SAM kind.\n- ``name``: the dependent resource's name.",
+      "properties": {
+        "kind": {
+          "description": "The dependent resource's SAM kind, e.g. LLMClient. Read only.",
+          "title": "Kind",
+          "type": "string"
+        },
+        "name": {
+          "description": "The dependent resource's name, e.g. support_bot. Read only.",
+          "title": "Name",
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind",
+        "name"
+      ],
+      "title": "SAMDependency",
+      "type": "object"
+    },
+    "SAMPluginCommonMetadata": {
+      "description": "The ``metadata`` of a plugin.\n\nAn LLMClient lists the plugin by ``name`` in its ``spec.plugins``.",
+      "properties": {
+        "annotations": {
+          "anyOf": [
+            {
+              "additionalProperties": {
+                "type": "string"
+              },
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Annotations, as in Kubernetes: a map of keys to string values that clients and integrations attach to a resource for their own purposes, e.g. to associate it with a resource in another system. A key is an optional DNS-subdomain prefix that names its owner, then a slash and a name of one or more slash-separated segments, e.g. 'acme.com/crm-account-id'. The prefix 'smarter.sh' and its subdomains are reserved for the Smarter Project. Values are strings: unquoted YAML scalars such as true, 42 or dates are converted to strings, and structured data belongs in a JSON string. All annotations together are limited to 256 KiB. The list of one-key maps of older manifests, e.g. [{'acme.com/crm-account-id': 'A-10042'}], is also accepted.",
+          "examples": [
+            {
+              "acme.com/crm-account-id": "A-10042",
+              "smarter.sh/llmclient/use-case": "customer support"
+            }
+          ],
+          "title": "Annotations"
+        },
+        "description": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "The purpose of the resource, in fewer than 255 characters.",
+          "title": "Description"
+        },
+        "name": {
+          "description": "The name of the resource, in snake case, e.g. support_bot. At most 50 characters.",
+          "title": "Name",
+          "type": "string"
+        },
+        "pluginClass": {
+          "description": "The class of the plugin. One of: ['static', 'api', 'skill', 'sql', 'websearch', 'imagesearch', 'filelibrary'].",
+          "title": "Pluginclass",
+          "type": "string"
+        },
+        "tags": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Labels for categorizing and finding resources. Example: ['support', 'english'].",
+          "title": "Tags"
+        },
+        "version": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "The author's own version of the manifest, as a semantic version, e.g. 0.1.0.",
+          "title": "Version"
+        }
+      },
+      "required": [
+        "name",
+        "description",
+        "version",
+        "pluginClass"
+      ],
+      "title": "SAMPluginCommonMetadata",
+      "type": "object"
+    },
+    "SAMPluginCommonSpecPrompt": {
+      "description": "The LLM, and the settings, with which a prompt that uses the plugin is answered.",
+      "properties": {
+        "maxTokens": {
+          "default": 2048,
+          "description": "The largest number of tokens in the LLM's answer. Defaults to 2048.",
+          "exclusiveMinimum": 0,
+          "title": "Maxtokens",
+          "type": "integer"
+        },
+        "model": {
+          "default": "gpt-6-luna",
+          "description": "The model that answers the prompt. Defaults to gpt-6-luna. One of: ['chat-latest', 'gpt-4.1', 'gpt-4.1-2025-04-14', 'gpt-4.1-mini', 'gpt-4.1-mini-2025-04-14', 'gpt-4o', 'gpt-4o-2024-08-06', 'gpt-4o-2024-11-20', 'gpt-4o-mini', 'gpt-4o-mini-2024-07-18', 'gpt-5-search-api', 'gpt-5-search-api-2025-10-14', 'gpt-5.2', 'gpt-5.2-2025-12-11', 'gpt-5.4', 'gpt-5.4-2026-03-05', 'gpt-5.4-mini', 'gpt-5.4-mini-2026-03-17', 'gpt-5.5', 'gpt-5.5-2026-04-23', 'gpt-5.6-luna', 'gpt-5.6-sol', 'gpt-5.6-terra', 'gpt-6-astra', 'gpt-6-luna', 'gpt-6-sol', 'gpt-6.1-sol'].",
+          "title": "Model",
+          "type": "string"
+        },
+        "provider": {
+          "default": "openai",
+          "description": "The name of the Provider whose LLM answers the prompt, e.g. openai. Defaults to openai.",
+          "title": "Provider",
+          "type": "string"
+        },
+        "systemRole": {
+          "description": "The instructions that tell the LLM how to use the data that the plugin returns. Specific instructions give better answers. At most 32768 characters.",
+          "maxLength": 32768,
+          "title": "Systemrole",
+          "type": "string"
+        },
+        "temperature": {
+          "default": 1.0,
+          "description": "How much the LLM's answers vary, from 0, the most predictable, to 1, the most creative. Defaults to 1.0.",
+          "maximum": 1.0,
+          "minimum": 0,
+          "title": "Temperature",
+          "type": "number"
+        }
+      },
+      "required": [
+        "systemRole"
+      ],
+      "title": "SAMPluginCommonSpecPrompt",
+      "type": "object"
+    },
+    "SAMPluginCommonSpecSelector": {
+      "description": "When a plugin's tool is offered to the LLM: always, or only for prompts that contain a search term.",
+      "properties": {
+        "directive": {
+          "description": "When the plugin's tool is offered to the LLM. One of: ['search_terms', 'always'].",
+          "title": "Directive",
+          "type": "string"
+        },
+        "searchTerms": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "The words that offer the tool to the LLM when one of them is in the prompt. Only with the directive search_terms. Terms of one or two words work best, in a list of a few dozen at most.",
+          "title": "Searchterms"
+        }
+      },
+      "required": [
+        "directive"
+      ],
+      "title": "SAMPluginCommonSpecSelector",
+      "type": "object"
+    },
+    "SAMPluginCommonStatus": {
+      "description": "The owner of a plugin, as ``smarter describe`` reports it.",
+      "properties": {
+        "accountNumber": {
+          "description": "The account number of the Plugin's owner. Read only.",
+          "title": "Accountnumber",
+          "type": "string"
+        },
+        "created": {
+          "description": "When the resource was created. Read only.",
+          "format": "date-time",
+          "title": "Created",
+          "type": "string"
+        },
+        "dependencies": {
+          "anyOf": [
+            {
+              "items": {
+                "$ref": "#/$defs/SAMDependency"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "The resources that refer to this one. It can't be deleted until each of them is deleted, or no longer refers to it. Lists only the resources that you can read. Read only.",
+          "title": "Dependencies"
+        },
+        "modified": {
+          "description": "When the resource was last changed. Read only.",
+          "format": "date-time",
+          "title": "Modified",
+          "type": "string"
+        },
+        "recordLocator": {
+          "description": "The resource's unique identifier in Smarter's reports and logs. Read only.",
+          "title": "Recordlocator",
+          "type": "string"
+        },
+        "username": {
+          "description": "The username of the Plugin's owner. Read only.",
+          "title": "Username",
+          "type": "string"
+        }
+      },
+      "required": [
+        "recordLocator",
+        "created",
+        "modified",
+        "accountNumber",
+        "username"
+      ],
+      "title": "SAMPluginCommonStatus",
+      "type": "object"
+    },
+    "SAMPluginStaticSpec": {
+      "description": "The ``spec`` of a StaticPlugin manifest: the plugin fields, and the data that the tool returns.",
+      "properties": {
+        "data": {
+          "$ref": "#/$defs/SAMPluginStaticSpecData",
+          "description": "The data that the tool returns to the LLM."
+        },
+        "prompt": {
+          "$ref": "#/$defs/SAMPluginCommonSpecPrompt"
+        },
+        "selector": {
+          "$ref": "#/$defs/SAMPluginCommonSpecSelector",
+          "description": "When the plugin's tool is offered to the LLM."
+        },
+        "sharing": {
+          "anyOf": [
+            {
+              "enum": [
+                "private",
+                "shared"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Who may see the resource: private or shared. A private resource is visible to its owner only, not even to the admins of the owner's account. A shared resource is also visible to the members of the owner's account, and of the accounts that it shares its resources with. Optional. The default is private, so applying a manifest without it makes the resource private. Only the Smarter account's own resources default to shared. Example: shared.",
+          "title": "Sharing"
+        }
+      },
+      "required": [
+        "selector",
+        "prompt",
+        "data"
+      ],
+      "title": "SAMPluginStaticSpec",
+      "type": "object"
+    },
+    "SAMPluginStaticSpecData": {
+      "description": "The facts that a StaticPlugin returns to the LLM.",
+      "properties": {
+        "staticData": {
+          "additionalProperties": true,
+          "description": "The facts that the tool returns to the LLM, as a JSON object. Specific, well-named keys help the LLM to find the right one.",
+          "title": "Staticdata",
+          "type": "object"
+        }
+      },
+      "required": [
+        "staticData"
+      ],
+      "title": "SAMPluginStaticSpecData",
+      "type": "object"
+    }
+  },
+  "description": "The manifest of a StaticPlugin: a tool that returns facts written in the manifest itself.",
+  "externalDocs": {
+    "description": "The documentation of StaticPlugin.",
+    "url": "https://docs.smarter.sh/smarter-resources/llmtool/plugin/static.html"
+  },
+  "properties": {
+    "apiVersion": {
+      "description": "The version of the manifest's format: smarter.sh/v1.",
+      "title": "Apiversion",
+      "type": "string"
+    },
+    "kind": {
+      "description": "The kind of resource that the manifest declares.",
+      "title": "Kind",
+      "type": "string"
+    },
+    "metadata": {
+      "$ref": "#/$defs/SAMPluginCommonMetadata",
+      "description": "The name, description, version, tags and annotations of the Plugin."
+    },
+    "spec": {
+      "$ref": "#/$defs/SAMPluginStaticSpec",
+      "description": "The settings of the StaticPlugin."
+    },
+    "status": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/SAMPluginCommonStatus"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "What Smarter reports about the Plugin. Read only: it is ignored when a manifest is applied."
+    }
+  },
+  "required": [
+    "apiVersion",
+    "kind",
+    "metadata",
+    "spec"
+  ],
+  "title": "SAMStaticPlugin",
+  "type": "object"
+}

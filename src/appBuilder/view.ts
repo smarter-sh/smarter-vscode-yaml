@@ -34,8 +34,7 @@ const PENDING_FOLDER_MILLISECONDS = 5 * 60 * 1000;
 /** The file in which the smarter cli remembers which project a folder belongs to. */
 const MARKER_PATH = [".smarter", "app.json"];
 
-const CLI_URL =
-  "https://docs.smarter.sh/en/latest/smarter-framework/smarter-cli.html";
+const CLI_URL = "https://docs.smarter.sh/smarter-framework/smarter-cli.html";
 
 const MAXIMUM_NAME_LENGTH = 100;
 

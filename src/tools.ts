@@ -149,15 +149,14 @@ export function registerTools(deps: {
         }
         const kind = await canonicalKind(options.input.kind);
         const { example, description } = await describe(kind);
+        const schema = await schemas.schema(kind);
         return result(
           kindReport({
             kind,
             description,
-            docsUrl: docsUrl(kind),
+            docsUrl: docsUrl(kind, schema),
             exampleYaml: example ? manifestYaml(example) : undefined,
-            schema: options.input.includeSchema
-              ? await schemas.schema(kind)
-              : undefined,
+            schema: options.input.includeSchema ? schema : undefined,
           }),
         );
       },
