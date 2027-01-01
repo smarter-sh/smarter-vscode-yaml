@@ -6,6 +6,12 @@ The format is based on [Keep a Changelog](http://keepachangelog.com/) and this p
 
 
 
+## [0.5.1](https://github.com/smarter-sh/smarter-vscode-yaml/compare/v0.5.0...v0.5.1) (2027-01-01)
+
+### Bug Fixes
+
+* **contract:** sync with smarter 3e782e22d and fix documentation links ([#86](https://github.com/smarter-sh/smarter-vscode-yaml/issues/86)) ([97c1a10](https://github.com/smarter-sh/smarter-vscode-yaml/commit/97c1a10bc32cb58a06c88937c8647fba1cd8f1c2)), closes [#smarterValidate](https://github.com/smarter-sh/smarter-vscode-yaml/issues/smarterValidate) [#smarterKind](https://github.com/smarter-sh/smarter-vscode-yaml/issues/smarterKind) [#smarterResources](https://github.com/smarter-sh/smarter-vscode-yaml/issues/smarterResources) [#smarterDescribe](https://github.com/smarter-sh/smarter-vscode-yaml/issues/smarterDescribe) [#80](https://github.com/smarter-sh/smarter-vscode-yaml/issues/80) [#81](https://github.com/smarter-sh/smarter-vscode-yaml/issues/81)
+
 ## [0.5.0](https://github.com/smarter-sh/smarter-vscode-yaml/compare/v0.4.0...v0.5.0) (2026-12-26)
 
 ### Features
