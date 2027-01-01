@@ -3,7 +3,7 @@
     "rootDir": "./src",
     "target": "ES2022",
     "module": "CommonJS",
-    "moduleResolution": "node10",
+    "moduleResolution": "bundler",
     "lib": ["ES2022"],
     "types": ["node", "vscode"],
     "strict": true,
@@ -11,7 +11,6 @@
     "skipLibCheck": true,
     "forceConsistentCasingInFileNames": true,
     "resolveJsonModule": true,
-    "ignoreDeprecations": "6.0",
     "noEmit": true
   },
   "include": ["src/**/*"],
