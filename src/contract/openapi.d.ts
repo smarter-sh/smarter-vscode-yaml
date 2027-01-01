@@ -18217,7 +18217,7 @@ export interface components {
             base_url: string | null;
             /**
              * Connectivity Test Path
-             * @description The path, below base_url, that Smarter requests to test the connection.
+             * @description The path, below base_url, that Smarter requests to test the connection and the API key, e.g. /models. It must answer a GET request with status 200.
              * @default
              */
             connectivity_test_path: string | null;
